@@ -59,20 +59,20 @@
       "developerName": "laimao570"
     },
     {
-      "name": "源一下",
+      "name": "yuan 一下",
       "bundleIdentifier": "com.yuanyixia.app",
       "type": "1",
-      "version": "1.0.4",
-      "versionDate": "2026-12-22T20:00:42+08:00",
-      "versionDescription": "源一下 1.0.4 · 缺图标不再卡同步 + 上传不限量\n\n修复\n- 缺图标卡死同步（1.0.3 实测）：IPA 上传成功进了草稿，但包内提取不到图标（如图标只在 Assets.car 里）时 iconURL 为空，生成校验把整个源同步卡死。现在提取不到自动生成渐变首字图标随上传一起传到 docs/icons/ 并填 iconURL，绝不留空；生成图标会如实标注，不冒充包内原图。\n- 已在草稿里缺 iconURL 的条目：源页校验卡新增「一键补齐图标」，点同步时也会先自动补齐再校验，不再只报错卡死；补不齐时给出中文原因（网络/令牌）和手动填图标链接的入口。\n- 图标提取更全：声明名变体（@2x/@3x/~ipad/带不带 .png）都试；.app 根目录 png 更宽扫描（排除启动图）；CgBI 支持 RGB 型与 CgBI chunk 不在首位的情况。\n- 上传卡死无报错：关闭 waitsForConnectivity（网络不通时任务会无限期停在等待连接），API/上传/下载超时收紧为有界值（空闲 120 秒、资源 2 小时封顶）；上传 90 秒无进度看门狗自动取消并重试，不再停在「上传中」装死。\n- 图标不阻塞成功：IPA 传完即标记成功进草稿，图标后台补齐后自动填回；图标慢或失败不再拖住上传成功，同步前自动补齐兜底。\n- 失败诊断：队列项失败时显示具体阶段 + HTTP 状态 + GitHub 返回 message（中文说明），诊断全文可复制（不含令牌），方便定位是令牌/权限/同名/网络哪一类。\n- 令牌粘贴混入空格/换行自动去掉；owner/仓库留空自动用默认值；解析途中取消不再复活上传；包里缺 bundle ID/版本号直接报清；选文件后移动而非复制，大文件不占双倍空间。\n\n优化\n- 上传不限同时数量：选多少 IPA 同时传多少，不再最多 3 个排队；每项仍独立状态/进度/速度/剩余时间，可取消/重试/移除，同名资产确认后删旧传新，切换页签不中断。（下载仍最多 3 个并行，未改。）\n- 401/403/404 直接报清令牌/权限/仓库问题，不再浪费时间核对资产；GitHub 错误明细（errors）拼全显示。\n\n边界：只管理自己的统一软件源 laimao570/yixia-source，不抓别人的源、不聚合第三方应用；不做签名和安装，安装在 AltStore / 全能签里完成；令牌只存本机钥匙串。未签名 IPA，需要自备证书签名。非官方应用，仅供个人使用。",
+      "version": "1.0.6",
+      "versionDate": "2026-12-22T22:47:48+08:00",
+      "versionDescription": "yuan 一下 1.0.6 · 修复画面比例与左右裁切\n\n修复\n- 画面比例不对、内容比屏幕宽左右被裁切：根因是主题背景 460/420pt 氛围光晕圆放在 ZStack 里参与布局，把根视图撑宽到 460pt 后整体居中裁切。光晕改为只做背景绘制不参与测量，根视图锁定屏宽，三主题、四页与详情页内容统一收进屏宽减边距内。\n- 品牌图标、未同步胶囊、更新横幅、搜索框、卡片图标、底栏胶囊不再出屏；底栏居中完整显示；搜索框与下载入口一行放得下（下载入口改为图标+「下载」，无障碍标签仍为下载管理）；小屏与大字体下标题/按钮可缩小、文本可截断，不横向溢出。\n- 品牌副标题改为完整文案「统一软件源管理 · N 款应用」。\n- 旧草稿里本应用条目名「源一下」自动迁移为 yuan 一下（只改名，版本/直链/大小等真实数据不覆盖，改名标未同步，同步仍走差异预览确认）；内置预置条目更新为 yuan 一下 1.0.6。\n\n边界：只管理自己的统一软件源 laimao570/yixia-source，不抓别人的源；不做签名和安装，安装在 AltStore / 全能签里完成；令牌只存本机钥匙串。未签名 IPA，需要自备证书签名。非官方应用，仅供个人使用。",
       "subtitle": "统一软件源管理，自己加软件进源",
-      "localizedDescription": "源一下：统一软件源管理工具。应用列表预置 dou一下/dou 两下/guo一下/源一下，粘贴 GitHub Release 链接自动填版本/大小/直链，本地生成 AltStore/全能签兼容 source.json，差异预览后同步到自己的 GitHub 仓库；令牌只存本机钥匙串。安装包为未签名 IPA，需要用自己的证书签名。非官方应用，仅供个人使用。",
+      "localizedDescription": "yuan 一下：统一软件源管理工具。三套主题（液态玻璃/极简杂志/彩色活力）可切换，更新检测与一键更新全部、拖拽排序、下载管理、搜索 GitHub 添加、同步记录回滚、草稿备份恢复；应用列表预置 dou一下/dou 两下/guo一下/yuan 一下，粘贴 GitHub Release 链接或上传 IPA 进源，本地生成 AltStore/全能签兼容 source.json，差异预览后同步到自己的 GitHub 仓库；令牌只存本机钥匙串。安装包为未签名 IPA，需要用自己的证书签名。非官方应用，仅供个人使用。",
       "lock": "0",
-      "downloadURL": "https://github.com/laimao570/yuan-yixia/releases/download/v1.0.4/yuan-yixia-1.0.4-unsigned.ipa",
+      "downloadURL": "https://github.com/laimao570/yuan-yixia/releases/download/v1.0.6/yuan-yixia-1.0.6-unsigned.ipa",
       "isLanZouCloud": "0",
       "iconURL": "https://raw.githubusercontent.com/laimao570/yuan-yixia/main/docs/brand/app-icon.png",
       "tintColor": "5E5CE6",
-      "size": "6155426",
+      "size": "4446048",
       "developerName": "laimao570"
     },
     {
