@@ -3,7 +3,7 @@
   "identifier": "com.yixia.source",
   "sourceURL": "https://raw.githubusercontent.com/laimao570/yixia-source/main/source.json",
   "sourceicon": "https://raw.githubusercontent.com/laimao570/dou-yixia/main/dou-yixia/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
-  "message": "一下软件源：dou一下、抖两下、guo一下、源一下、Loon统一订阅，只保留各应用最新版。安装包来自各仓库 GitHub Releases，为未签名 IPA，需要自备证书签名后安装。非官方应用，仅供个人学习交流。",
+  "message": "一下软件源：dou一下、dou 两下、guo一下、源一下、Loon统一订阅，只保留各应用最新版。安装包来自各仓库 GitHub Releases，为未签名 IPA，需要自备证书签名后安装。非官方应用，仅供个人学习交流。",
   "payURL": "",
   "unlockURL": "",
   "apps": [
@@ -34,14 +34,14 @@
       ]
     },
     {
-      "name": "抖两下",
+      "name": "dou 两下",
       "bundleIdentifier": "com.douliangxia.app",
       "type": "1",
       "version": "1.0.1",
       "versionDate": "2026-12-21T04:24:37Z",
-      "versionDescription": "抖两下 1.0.1\n修复：主页标题首字裁边、大小画幅不一致、群聊分享视频打不开、消息页顶距与底部白带、设置开关拉宽、点直播预览串房、海报点击无响应、直播封面与内容不匹配。\n优化：热搜海报全部显示且封面匹配、海报内视频全屏铺满、直播预览真实画面与官方在线人数、启动加速、布局图标单色描边、删我的页搜索按钮。\n未签名 IPA，需要自行签名安装。非抖音官方，仅供个人学习交流。",
+      "versionDescription": "dou 两下 1.0.1\n修复：主页标题首字裁边、大小画幅不一致、群聊分享视频打不开、消息页顶距与底部白带、设置开关拉宽、点直播预览串房、海报点击无响应、直播封面与内容不匹配。\n优化：热搜海报全部显示且封面匹配、海报内视频全屏铺满、直播预览真实画面与官方在线人数、启动加速、布局图标单色描边、删我的页搜索按钮。\n未签名 IPA，需要自行签名安装。非抖音官方，仅供个人学习交流。",
       "subtitle": "多种方式刷抖音 · 兼容 iOS 15",
-      "localizedDescription": "抖两下：多种方式刷抖音。Netflix、Bilibili、YouTube 三种首页布局，真实官方数据，兼容 iOS 15 起。安装包为未签名 IPA，需要用自己的证书签名后安装。非抖音官方，仅供个人学习交流。",
+      "localizedDescription": "dou 两下：多种方式刷抖音。Netflix、Bilibili、YouTube 三种首页布局，真实官方数据，兼容 iOS 15 起。安装包为未签名 IPA，需要用自己的证书签名后安装。非抖音官方，仅供个人学习交流。",
       "lock": "0",
       "downloadURL": "https://github.com/laimao570/dou-liangxia/releases/download/v1.0.1/dou-liangxia-1.0.1-unsigned.ipa",
       "isLanZouCloud": "0",
@@ -53,7 +53,7 @@
         {
           "version": "1.0.1",
           "date": "2026-12-21T04:24:37Z",
-          "localizedDescription": "抖两下 1.0.1\n修复：主页标题首字裁边、大小画幅不一致、群聊分享视频打不开、消息页顶距与底部白带、设置开关拉宽、点直播预览串房、海报点击无响应、直播封面与内容不匹配。\n优化：热搜海报全部显示且封面匹配、海报内视频全屏铺满、直播预览真实画面与官方在线人数、启动加速、布局图标单色描边、删我的页搜索按钮。\n未签名 IPA，需要自行签名安装。非抖音官方，仅供个人学习交流。",
+          "localizedDescription": "dou 两下 1.0.1\n修复：主页标题首字裁边、大小画幅不一致、群聊分享视频打不开、消息页顶距与底部白带、设置开关拉宽、点直播预览串房、海报点击无响应、直播封面与内容不匹配。\n优化：热搜海报全部显示且封面匹配、海报内视频全屏铺满、直播预览真实画面与官方在线人数、启动加速、布局图标单色描边、删我的页搜索按钮。\n未签名 IPA，需要自行签名安装。非抖音官方，仅供个人学习交流。",
           "downloadURL": "https://github.com/laimao570/dou-liangxia/releases/download/v1.0.1/dou-liangxia-1.0.1-unsigned.ipa",
           "size": 21558934
         }
@@ -93,7 +93,7 @@
       "versionDate": "2026-12-22T09:22:13Z",
       "versionDescription": "源一下 1.0.2 · 修复依旧无法导入 IPA\n\n修复\n- 无法导入 IPA（真机反馈 1.0.1 依旧点不了）：文件选择器从 SwiftUI 文件导入器 换成系统原生 UIDocumentPickerViewController，放行最宽的文件类型，.ipa 可直接点选；选中文件以副本进沙盒，解析和上传不再依赖安全作用域。选错文件仍会明确提示「选的不是 IPA 文件」，取消选择无副作用，可重复打开重选。\n- 移除 Info.plist 里自声明的 ipa 导入类型，避免干扰系统对 .ipa 文件的类型匹配。\n\n边界：只管理自己的统一软件源 laimao570/yixia-source，不抓别人的源、不聚合第三方应用；不做签名和安装，安装在 AltStore / 全能签里完成；令牌只存本机钥匙串。未签名 IPA，需要自备证书签名。非官方应用，仅供个人使用。",
       "subtitle": "统一软件源管理，自己加软件进源",
-      "localizedDescription": "源一下：统一软件源管理工具。应用列表预置 dou一下/抖两下/guo一下/源一下，粘贴 GitHub Release 链接自动填版本/大小/直链，本地生成 AltStore/全能签兼容 source.json，差异预览后同步到自己的 GitHub 仓库；令牌只存本机钥匙串。安装包为未签名 IPA，需要用自己的证书签名。非官方应用，仅供个人使用。",
+      "localizedDescription": "源一下：统一软件源管理工具。应用列表预置 dou一下/dou 两下/guo一下/源一下，粘贴 GitHub Release 链接自动填版本/大小/直链，本地生成 AltStore/全能签兼容 source.json，差异预览后同步到自己的 GitHub 仓库；令牌只存本机钥匙串。安装包为未签名 IPA，需要用自己的证书签名。非官方应用，仅供个人使用。",
       "lock": "0",
       "downloadURL": "https://github.com/laimao570/yuan-yixia/releases/download/v1.0.2/yuan-yixia-1.0.2-unsigned.ipa",
       "isLanZouCloud": "0",
