@@ -62,17 +62,17 @@
       "name": "源一下",
       "bundleIdentifier": "com.yuanyixia.app",
       "type": "1",
-      "version": "1.0.1",
-      "versionDate": "2026-12-22T07:15:10Z",
-      "versionDescription": "源一下 1.0.1 · 修复选不了 IPA + UI 优化\n\n修复\n- 无法选择 IPA 文件：在「文件」里 .ipa 灰色点不了。原因是 ipa 没有系统注册类型，动态类型与文件实际类型对不上。改为放行所有文件、选中后再校验扩展名，选错文件会明确提示「选的不是 IPA 文件」；同时在 Info.plist 声明 ipa 导入类型，文件选择器能正确识别。\n\n优化\n- 四页 UI 统一：卡片圆角、描边、阴影统一，间距层级更整齐，页面底色与卡片拉开层次，深浅色跟随系统全亮或全暗。\n- 上传 IPA 区域改大点击区：未选是虚线框、解析成功变绿框打勾、选错红框报错，状态一眼分明；解析结果加 build / 最低系统 / 大小标签。\n- 输入框、文本域与卡片分层，玻璃上文字更清楚；错误与成功提示改带图标的横幅。\n- 底部胶囊：清透玻璃、每按钮独立轮廓不融成一团，选中渐变加阴影，未选文字可读性加强。\n- 应用列表图标略放大加轻阴影，bundle ID 等宽字体，版本胶囊保留。\n- 预置数据与统一源一致：dou一下 / 抖两下 / guo一下 / 源一下。\n\n边界：只管理自己的统一软件源 laimao570/yixia-source，不抓别人的源、不聚合第三方应用；不做签名和安装，安装在 AltStore / 全能签里完成；令牌只存本机钥匙串。未签名 IPA，需要自备证书签名。非官方应用，仅供个人使用。",
+      "version": "1.0.2",
+      "versionDate": "2026-12-22T09:22:13Z",
+      "versionDescription": "源一下 1.0.2 · 修复依旧无法导入 IPA\n\n修复\n- 无法导入 IPA（真机反馈 1.0.1 依旧点不了）：文件选择器从 SwiftUI 文件导入器 换成系统原生 UIDocumentPickerViewController，放行最宽的文件类型，.ipa 可直接点选；选中文件以副本进沙盒，解析和上传不再依赖安全作用域。选错文件仍会明确提示「选的不是 IPA 文件」，取消选择无副作用，可重复打开重选。\n- 移除 Info.plist 里自声明的 ipa 导入类型，避免干扰系统对 .ipa 文件的类型匹配。\n\n边界：只管理自己的统一软件源 laimao570/yixia-source，不抓别人的源、不聚合第三方应用；不做签名和安装，安装在 AltStore / 全能签里完成；令牌只存本机钥匙串。未签名 IPA，需要自备证书签名。非官方应用，仅供个人使用。",
       "subtitle": "统一软件源管理，自己加软件进源",
       "localizedDescription": "源一下：统一软件源管理工具。应用列表预置 dou一下/抖两下/guo一下/源一下，粘贴 GitHub Release 链接自动填版本/大小/直链，本地生成 AltStore/全能签兼容 source.json，差异预览后同步到自己的 GitHub 仓库；令牌只存本机钥匙串。安装包为未签名 IPA，需要用自己的证书签名。非官方应用，仅供个人使用。",
       "lock": "0",
-      "downloadURL": "https://github.com/laimao570/yuan-yixia/releases/download/v1.0.1/yuan-yixia-1.0.1-unsigned.ipa",
+      "downloadURL": "https://github.com/laimao570/yuan-yixia/releases/download/v1.0.2/yuan-yixia-1.0.2-unsigned.ipa",
       "isLanZouCloud": "0",
       "iconURL": "https://raw.githubusercontent.com/laimao570/yuan-yixia/main/docs/brand/app-icon.png",
       "tintColor": "5E5CE6",
-      "size": "496623",
+      "size": "500095",
       "developerName": "laimao570"
     }
   ]
