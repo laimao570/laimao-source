@@ -4,7 +4,7 @@
   "sourceURL": "https://raw.githubusercontent.com/laimao570/yixia-source/main/source.json",
   "sourceicon": "https://avatars.githubusercontent.com/u/350686935?v=4",
   "iconURL": "https://avatars.githubusercontent.com/u/350686935?v=4",
-  "message": "赖猫软件源：dou一下、dou 两下、guo一下、tin一下、Loon统一订阅，只保留各应用最新版。安装包来自各仓库 GitHub Releases，为未签名 IPA，需要自备证书签名后安装。非官方应用，仅供个人学习交流。",
+  "message": "赖猫软件源：dou一下、dou 两下、猫果、tin一下、Loon统一订阅，只保留各应用最新版。安装包来自各仓库 GitHub Releases，为未签名 IPA，需要自备证书签名后安装。非官方应用，仅供个人学习交流。",
   "payURL": "",
   "unlockURL": "",
   "apps": [
@@ -35,28 +35,28 @@
       ]
     },
     {
-      "name": "guo一下",
-      "bundleIdentifier": "com.guoyixia.app",
+      "name": "猫果",
+      "bundleIdentifier": "com.maoguo.app",
       "type": "1",
-      "version": "1.0.6",
-      "versionDate": "2026-12-22T17:34:00Z",
-      "versionDescription": "## 优化\n- 去掉底部布局悬浮按钮右上角的红点（原为当前页提示，容易误认为未读消息）；展开后当前页仍有高亮，其余不变。\n\n未签名 IPA（5,800,662 字节，SHA256 b735dbcbb9613dc63e0479dc9422b27c27c217a1cd3877b723cf1cb55231759a），iOS 18.4 起，需要自备证书签名。数据来自红果平台接口（非官方），接口随时可能失效。GPL-3.0 开源，基于 GuoDuo 二次开发。",
+      "version": "1.0.7",
+      "versionDate": "2026-12-22T18:35:05Z",
+      "versionDescription": "## 优化\n- 全面改名统一：显示名改为猫果，GitHub 标题用 maoguo；bundle 改为 com.maoguo.app，仓库改为 laimao570/maoguo，软件源与 IPA 文件名同步（maoguo-1.0.7-unsigned.ipa）。新包名与旧版数据不互通，书架、历史与登录需重新建立。\n- 首页三布局改名：布局一 / 布局二 / 布局三，排列与功能不变。\n- 对外文案统一「基于 GuoDuo 二次开发」，借鉴项目在致谢中提及，许可证保留。\n\n未签名 IPA（build 8，5,802,937 字节，SHA256 b140f03ed73aa3b30c4c953c46a6d0fde674dd02cd4797a90de4e8d4e75b5c10），iOS 18.4 起，需要自备证书签名。数据来自红果平台接口（非官方），接口随时可能失效。GPL-3.0 开源，基于 GuoDuo 二次开发。",
       "subtitle": "原生 SwiftUI 红果短剧客户端，三布局首页，适配折叠屏与 iPad",
-      "localizedDescription": "guo一下：基于 GuoDuo 二次开发的红果短剧客户端（非官方），原生 SwiftUI，Netflix / Bilibili / YouTube 三布局首页，适配 iPhone Duo 折叠屏、iPad 与普通 iPhone。数据来自红果平台接口（非官方）。安装包为未签名 IPA，需要用自己的证书签名。仅供个人学习交流。",
+      "localizedDescription": "猫果：基于 GuoDuo 二次开发的红果短剧客户端（非官方），原生 SwiftUI，布局一 / 布局二 / 布局三首页，适配 iPhone Duo 折叠屏、iPad 与普通 iPhone。数据来自红果平台接口（非官方）。安装包为未签名 IPA，需要用自己的证书签名。仅供个人学习交流。",
       "lock": "0",
-      "downloadURL": "https://github.com/laimao570/guo-yixia/releases/download/v1.0.6/guo-yixia-1.0.6-unsigned.ipa",
+      "downloadURL": "https://github.com/laimao570/maoguo/releases/download/v1.0.7/maoguo-1.0.7-unsigned.ipa",
       "isLanZouCloud": "0",
-      "iconURL": "https://raw.githubusercontent.com/laimao570/guo-yixia/main/docs/brand/app-icon.png",
+      "iconURL": "https://raw.githubusercontent.com/laimao570/maoguo/main/docs/brand/app-icon.png",
       "tintColor": "1A6EE0",
-      "size": "5800662",
+      "size": "5802937",
       "developerName": "laimao570",
       "versions": [
         {
-          "version": "1.0.5",
-          "date": "2026-12-22T15:41:00Z",
-          "localizedDescription": "## 优化\n- 拖动跟手性全改：底部布局胶囊移动即拖（不用等长按）、视频圆圈起拖不跳变，两者都 1:1 跟手指无动画滞后，松手吸附回弹自然；点按展开、长按扇形、滑动触发、自动回收不变。\n- 视频圆圈扇形展开后 3 秒无操作自动回收（带收起动画）；手指按着/滑动中不计时，松手没触发重新计时，点选触发立即收回。\n\n## 修复\n- 视频右侧长按加速恢复：右半屏长按一律 2 倍速（松手恢复、顶部有倍速提示、下滑可锁定），播放设置改到左下长按，左上长按仍是 2 倍速；圆圈长按展开、双击点赞、上下滑切集不变。\n- 布局菜单里 YouTube 不再折行成两行：Netflix / Bilibili / YouTube 三项都单行显示，菜单加宽，勾选不挤压文字。\n\n未签名 IPA（5,804,692 字节，SHA256 5196c28d17f7f41377c85494139e15ce5f5cae1f36ecef35e6d2f5ab1e3c1fa8），iOS 18.4 起，需要自备证书签名。数据来自红果平台接口（非官方），接口随时可能失效。GPL-3.0 开源，基于 GuoDuo 修改。",
-          "downloadURL": "https://github.com/laimao570/guo-yixia/releases/download/v1.0.5/guo-yixia-1.0.5-unsigned.ipa",
-          "size": 5804692
+          "version": "1.0.7",
+          "date": "2026-12-22T18:35:05Z",
+          "localizedDescription": "## 优化\n- 全面改名统一：显示名改为猫果，GitHub 标题用 maoguo；bundle 改为 com.maoguo.app，仓库改为 laimao570/maoguo，软件源与 IPA 文件名同步（maoguo-1.0.7-unsigned.ipa）。新包名与旧版数据不互通，书架、历史与登录需重新建立。\n- 首页三布局改名：布局一 / 布局二 / 布局三，排列与功能不变。\n- 对外文案统一「基于 GuoDuo 二次开发」，借鉴项目在致谢中提及，许可证保留。\n\n未签名 IPA（build 8，5,802,937 字节，SHA256 b140f03ed73aa3b30c4c953c46a6d0fde674dd02cd4797a90de4e8d4e75b5c10），iOS 18.4 起，需要自备证书签名。数据来自红果平台接口（非官方），接口随时可能失效。GPL-3.0 开源，基于 GuoDuo 二次开发。",
+          "downloadURL": "https://github.com/laimao570/maoguo/releases/download/v1.0.7/maoguo-1.0.7-unsigned.ipa",
+          "size": 5802937
         }
       ]
     },
