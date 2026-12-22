@@ -1,9 +1,10 @@
 {
-  "name": "一下软件源",
+  "name": "赖猫软件源",
   "identifier": "com.yixia.source",
   "sourceURL": "https://raw.githubusercontent.com/laimao570/yixia-source/main/source.json",
-  "sourceicon": "https://raw.githubusercontent.com/laimao570/dou-yixia/main/dou-yixia/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
-  "message": "一下软件源：dou一下、dou 两下、guo一下、tin一下、Loon统一订阅，只保留各应用最新版。安装包来自各仓库 GitHub Releases，为未签名 IPA，需要自备证书签名后安装。非官方应用，仅供个人学习交流。",
+  "sourceicon": "https://avatars.githubusercontent.com/u/350686935?v=4",
+  "iconURL": "https://avatars.githubusercontent.com/u/350686935?v=4",
+  "message": "赖猫软件源：dou一下、dou 两下、guo一下、tin一下、Loon统一订阅，只保留各应用最新版。安装包来自各仓库 GitHub Releases，为未签名 IPA，需要自备证书签名后安装。非官方应用，仅供个人学习交流。",
   "payURL": "",
   "unlockURL": "",
   "apps": [
