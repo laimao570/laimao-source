@@ -63,25 +63,25 @@
       "name": "guo一下",
       "bundleIdentifier": "com.guoyixia.app",
       "type": "1",
-      "version": "1.0.0",
-      "versionDate": "2026-12-21T04:59:17Z",
-      "versionDescription": "guo一下 1.0.0 · 首个版本，基于 GuoDuo 修改\n\n新增\n- 首页三布局：Netflix 大海报轮播 + 横排（默认）、Bilibili 双列网格、YouTube 大卡纵列，共用同一份数据。\n- 底部居中胶囊：首页 / 推荐 / 搜索 / 我的 / 布局，清透玻璃独立轮廓。\n\n优化\n- 显示名 guo一下、bundle com.guoyixia.app，颜色默认跟随系统。\n- 检查更新指向 laimao570/guo-yixia，问题反馈走 GitHub Issues。\n\n数据来自红果平台接口（非官方），接口随时可能失效。GPL-3.0 开源，致谢 GuoDuo 原作者。",
+      "version": "1.0.1",
+      "versionDate": "2026-12-22T18:41:00+08:00",
+      "versionDescription": "# guo一下 1.0.1\n\nguo一下第二个版本，基于 GuoDuo 修改（GPL-3.0，LICENSE 与 NOTICE 原样保留）。这一版加三样我们自己的功能。数据来自红果平台接口（非官方），部分片源来自西饭 / 河马接口，接口随时可能失效。\n\n## 新增\n\n- 开屏动画：冷启动蓝底开屏，图标居中轻晃一下，下方「guo一下 / 刷短剧也有很多种方式」居中对齐，约 1.2 秒淡出，点按任意处跳过；不挡启动加载，长按图标快捷菜单进来时自动跳过；「我的 → 设置 → 开屏动画」可关。\n- Netflix 顶部每日壁纸：顶部海报换成全宽 16:9 横屏壁纸横幅，每日按日期随机 40 张、6 秒一张循环、无文字；原竖版海报的播放 / 追剧点击随之去掉（榜单行里照常能点）。壁纸清单复用 dou一下壁纸仓库索引，拉不到时回退公开图源，再失败回退渐变垫底。\n- 追剧更新本地提醒：「我的 → 设置 → 追剧更新提醒」开关默认关，打开才请求通知权限；首次打开先记当前集数不刷屏，之后打开 App / 回到前台时节流检查（6 小时一次、最多 30 部，只查红果来源），有新集发本地通知，「我的追剧」挂「+N集」角标。本地提醒不是后台实时推送，App 一直不打开就不会查。\n\n## 优化\n\n- 壁纸只预载当前 + 下一张，降采样解码并复用图片磁盘缓存，页面不可见时暂停轮播，省流量和电。\n- 首页布局说明同步为壁纸横幅口径；软件源与更新说明只保留最新版。\n\n## 修复\n\n- 本版无单独修复项；播放、推荐、搜索、账号、电视联动（果多 TV）功能沿用 GuoDuo，取源核心热更新保留原通道。",
       "subtitle": "原生 SwiftUI 红果短剧客户端，三布局首页，适配折叠屏与 iPad",
       "localizedDescription": "guo一下：基于 GuoDuo 修改的红果短剧客户端（非官方），原生 SwiftUI，Netflix / Bilibili / YouTube 三布局首页，适配 iPhone Duo 折叠屏、iPad 与普通 iPhone。数据来自红果平台接口（非官方）。安装包为未签名 IPA，需要用自己的证书签名。仅供个人学习交流。",
       "lock": "0",
-      "downloadURL": "https://github.com/laimao570/guo-yixia/releases/download/v1.0.0/guo-yixia-1.0.0-unsigned.ipa",
+      "downloadURL": "https://github.com/laimao570/guo-yixia/releases/download/v1.0.1/guo-yixia-1.0.1-unsigned.ipa",
       "isLanZouCloud": "0",
       "iconURL": "https://raw.githubusercontent.com/laimao570/guo-yixia/main/docs/brand/app-icon.png",
       "tintColor": "1A6EE0",
-      "size": "6518086",
+      "size": "6535467",
       "developerName": "laimao570",
       "versions": [
         {
-          "version": "1.0.0",
-          "date": "2026-12-21T04:59:17Z",
-          "localizedDescription": "guo一下 1.0.0 · 首个版本，基于 GuoDuo 修改\n\n新增\n- 首页三布局：Netflix 大海报轮播 + 横排（默认）、Bilibili 双列网格、YouTube 大卡纵列，共用同一份数据。\n- 底部居中胶囊：首页 / 推荐 / 搜索 / 我的 / 布局，清透玻璃独立轮廓。\n\n优化\n- 显示名 guo一下、bundle com.guoyixia.app，颜色默认跟随系统。\n- 检查更新指向 laimao570/guo-yixia，问题反馈走 GitHub Issues。\n\n数据来自红果平台接口（非官方），接口随时可能失效。GPL-3.0 开源，致谢 GuoDuo 原作者。",
-          "downloadURL": "https://github.com/laimao570/guo-yixia/releases/download/v1.0.0/guo-yixia-1.0.0-unsigned.ipa",
-          "size": 6518086
+          "version": "1.0.1",
+          "date": "2026-12-22T18:41:00+08:00",
+          "localizedDescription": "# guo一下 1.0.1\n\nguo一下第二个版本，基于 GuoDuo 修改（GPL-3.0，LICENSE 与 NOTICE 原样保留）。这一版加三样我们自己的功能。数据来自红果平台接口（非官方），部分片源来自西饭 / 河马接口，接口随时可能失效。\n\n## 新增\n\n- 开屏动画：冷启动蓝底开屏，图标居中轻晃一下，下方「guo一下 / 刷短剧也有很多种方式」居中对齐，约 1.2 秒淡出，点按任意处跳过；不挡启动加载，长按图标快捷菜单进来时自动跳过；「我的 → 设置 → 开屏动画」可关。\n- Netflix 顶部每日壁纸：顶部海报换成全宽 16:9 横屏壁纸横幅，每日按日期随机 40 张、6 秒一张循环、无文字；原竖版海报的播放 / 追剧点击随之去掉（榜单行里照常能点）。壁纸清单复用 dou一下壁纸仓库索引，拉不到时回退公开图源，再失败回退渐变垫底。\n- 追剧更新本地提醒：「我的 → 设置 → 追剧更新提醒」开关默认关，打开才请求通知权限；首次打开先记当前集数不刷屏，之后打开 App / 回到前台时节流检查（6 小时一次、最多 30 部，只查红果来源），有新集发本地通知，「我的追剧」挂「+N集」角标。本地提醒不是后台实时推送，App 一直不打开就不会查。\n\n## 优化\n\n- 壁纸只预载当前 + 下一张，降采样解码并复用图片磁盘缓存，页面不可见时暂停轮播，省流量和电。\n- 首页布局说明同步为壁纸横幅口径；软件源与更新说明只保留最新版。\n\n## 修复\n\n- 本版无单独修复项；播放、推荐、搜索、账号、电视联动（果多 TV）功能沿用 GuoDuo，取源核心热更新保留原通道。",
+          "downloadURL": "https://github.com/laimao570/guo-yixia/releases/download/v1.0.1/guo-yixia-1.0.1-unsigned.ipa",
+          "size": 6535467
         }
       ]
     },
