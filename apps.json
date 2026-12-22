@@ -4,7 +4,7 @@
     "identifier": "com.yixia.source",
     "sourceURL": "https://raw.githubusercontent.com/laimao570/yixia-source/main/source.json",
     "sourceicon": "https://raw.githubusercontent.com/laimao570/dou-yixia/main/dou-yixia/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
-    "message": "一下软件源：dou一下、dou 两下、guo一下、Loon统一订阅，只保留各应用最新版。安装包来自各仓库 GitHub Releases，为未签名 IPA，需要自备证书签名后安装。非官方应用，仅供个人学习交流。"
+    "message": "一下软件源：dou一下、dou 两下、guo一下、tin一下、Loon统一订阅，只保留各应用最新版。安装包来自各仓库 GitHub Releases，为未签名 IPA，需要自备证书签名后安装。非官方应用，仅供个人学习交流。"
   },
   "apps": [
     {
@@ -39,6 +39,23 @@
       "iconURL": "https://raw.githubusercontent.com/laimao570/guo-yixia/main/docs/brand/app-icon.png",
       "tintColor": "1A6EE0",
       "size": "5804692",
+      "developerName": "laimao570"
+    },
+    {
+      "name": "tin一下",
+      "bundleIdentifier": "com.tinyixia.app",
+      "type": "1",
+      "version": "1.0.0",
+      "versionDate": "2026-12-22T16:30:00Z",
+      "versionDescription": "## 新增\n- tin一下 首个版本，基于 Heartbeat 修改，保留其全部功能：网易云音乐、QQ 音乐、酷狗音乐、汽水音乐、波点音乐五平台聚合、同步歌词与流光背景。\n- 真动态封面：按歌曲、歌手与专辑匹配动态封面，播放页全屏播放封面本身的动画。\n- 锁屏动态封面：iOS 26 起动态封面同步到锁屏与「正在播放」；低版本系统自动回退静态封面。\n- 空间场景兜底：没有真动态封面时，用设备端空间场景让静态封面带轻微景深层次，锁屏同样生效。\n- MV 高光循环：没有真动态封面时，自动找 MV 截取 8–12 秒高光片段静音无缝循环并缓存，独立开关，默认开启。封面优先级：真动态封面 > 空间场景 > MV 高光循环 > 静态封面。\n- 全新蓝色图标，应用名 tin一下，包名 com.tinyixia.app。\n\n未签名 IPA（11,415,664 字节，SHA256 5538b8e11b6b5aef80bee17d9025099faf96fd3d62536944babe66911f560805），iOS 16.0 起，需要自备证书签名后安装。基于 Heartbeat 修改，AGPL-3.0 开源。非官方应用，仅供个人学习交流。",
+      "subtitle": "多平台原生音乐客户端 · 真动态封面与锁屏动态封面",
+      "localizedDescription": "tin一下：基于 Heartbeat 修改的原生音乐客户端，支持网易云音乐、QQ 音乐、酷狗音乐、汽水音乐与波点音乐，各平台能力不同，并支持真动态封面、空间场景、MV 高光循环与锁屏动态封面。安装包为未签名 IPA，需要用自己的证书签名。仅供个人学习交流。",
+      "lock": "0",
+      "downloadURL": "https://github.com/laimao570/tin-yixia/releases/download/v1.0.0/tin-yixia-1.0.0-unsigned.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/laimao570/tin-yixia/main/docs/assets/icon.png",
+      "tintColor": "1A6EE0",
+      "size": "11415664",
       "developerName": "laimao570"
     },
     {

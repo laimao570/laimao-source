@@ -3,7 +3,7 @@
   "identifier": "com.yixia.source",
   "sourceURL": "https://raw.githubusercontent.com/laimao570/yixia-source/main/source.json",
   "sourceicon": "https://raw.githubusercontent.com/laimao570/dou-yixia/main/dou-yixia/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
-  "message": "一下软件源：dou一下、dou 两下、guo一下、Loon统一订阅，只保留各应用最新版。安装包来自各仓库 GitHub Releases，为未签名 IPA，需要自备证书签名后安装。非官方应用，仅供个人学习交流。",
+  "message": "一下软件源：dou一下、dou 两下、guo一下、tin一下、Loon统一订阅，只保留各应用最新版。安装包来自各仓库 GitHub Releases，为未签名 IPA，需要自备证书签名后安装。非官方应用，仅供个人学习交流。",
   "payURL": "",
   "unlockURL": "",
   "apps": [
@@ -56,6 +56,32 @@
           "localizedDescription": "## 优化\n- 拖动跟手性全改：底部布局胶囊移动即拖（不用等长按）、视频圆圈起拖不跳变，两者都 1:1 跟手指无动画滞后，松手吸附回弹自然；点按展开、长按扇形、滑动触发、自动回收不变。\n- 视频圆圈扇形展开后 3 秒无操作自动回收（带收起动画）；手指按着/滑动中不计时，松手没触发重新计时，点选触发立即收回。\n\n## 修复\n- 视频右侧长按加速恢复：右半屏长按一律 2 倍速（松手恢复、顶部有倍速提示、下滑可锁定），播放设置改到左下长按，左上长按仍是 2 倍速；圆圈长按展开、双击点赞、上下滑切集不变。\n- 布局菜单里 YouTube 不再折行成两行：Netflix / Bilibili / YouTube 三项都单行显示，菜单加宽，勾选不挤压文字。\n\n未签名 IPA（5,804,692 字节，SHA256 5196c28d17f7f41377c85494139e15ce5f5cae1f36ecef35e6d2f5ab1e3c1fa8），iOS 18.4 起，需要自备证书签名。数据来自红果平台接口（非官方），接口随时可能失效。GPL-3.0 开源，基于 GuoDuo 修改。",
           "downloadURL": "https://github.com/laimao570/guo-yixia/releases/download/v1.0.5/guo-yixia-1.0.5-unsigned.ipa",
           "size": 5804692
+        }
+      ]
+    },
+    {
+      "name": "tin一下",
+      "bundleIdentifier": "com.tinyixia.app",
+      "type": "1",
+      "version": "1.0.0",
+      "versionDate": "2026-12-22T16:30:00Z",
+      "versionDescription": "## 新增\n- tin一下 首个版本，基于 Heartbeat 修改，保留其全部功能：网易云音乐、QQ 音乐、酷狗音乐、汽水音乐、波点音乐五平台聚合、同步歌词与流光背景。\n- 真动态封面：按歌曲、歌手与专辑匹配动态封面，播放页全屏播放封面本身的动画。\n- 锁屏动态封面：iOS 26 起动态封面同步到锁屏与「正在播放」；低版本系统自动回退静态封面。\n- 空间场景兜底：没有真动态封面时，用设备端空间场景让静态封面带轻微景深层次，锁屏同样生效。\n- MV 高光循环：没有真动态封面时，自动找 MV 截取 8–12 秒高光片段静音无缝循环并缓存，独立开关，默认开启。封面优先级：真动态封面 > 空间场景 > MV 高光循环 > 静态封面。\n- 全新蓝色图标，应用名 tin一下，包名 com.tinyixia.app。\n\n未签名 IPA（11,415,664 字节，SHA256 5538b8e11b6b5aef80bee17d9025099faf96fd3d62536944babe66911f560805），iOS 16.0 起，需要自备证书签名后安装。基于 Heartbeat 修改，AGPL-3.0 开源。非官方应用，仅供个人学习交流。",
+      "subtitle": "多平台原生音乐客户端 · 真动态封面与锁屏动态封面",
+      "localizedDescription": "tin一下：基于 Heartbeat 修改的原生音乐客户端，支持网易云音乐、QQ 音乐、酷狗音乐、汽水音乐与波点音乐，各平台能力不同，并支持真动态封面、空间场景、MV 高光循环与锁屏动态封面。安装包为未签名 IPA，需要用自己的证书签名。仅供个人学习交流。",
+      "lock": "0",
+      "downloadURL": "https://github.com/laimao570/tin-yixia/releases/download/v1.0.0/tin-yixia-1.0.0-unsigned.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/laimao570/tin-yixia/main/docs/assets/icon.png",
+      "tintColor": "1A6EE0",
+      "size": "11415664",
+      "developerName": "laimao570",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22T16:30:00Z",
+          "localizedDescription": "## 新增\n- tin一下 首个版本，基于 Heartbeat 修改，保留其全部功能：网易云音乐、QQ 音乐、酷狗音乐、汽水音乐、波点音乐五平台聚合、同步歌词与流光背景。\n- 真动态封面：按歌曲、歌手与专辑匹配动态封面，播放页全屏播放封面本身的动画。\n- 锁屏动态封面：iOS 26 起动态封面同步到锁屏与「正在播放」；低版本系统自动回退静态封面。\n- 空间场景兜底：没有真动态封面时，用设备端空间场景让静态封面带轻微景深层次，锁屏同样生效。\n- MV 高光循环：没有真动态封面时，自动找 MV 截取 8–12 秒高光片段静音无缝循环并缓存，独立开关，默认开启。封面优先级：真动态封面 > 空间场景 > MV 高光循环 > 静态封面。\n- 全新蓝色图标，应用名 tin一下，包名 com.tinyixia.app。\n\n未签名 IPA（11,415,664 字节，SHA256 5538b8e11b6b5aef80bee17d9025099faf96fd3d62536944babe66911f560805），iOS 16.0 起，需要自备证书签名后安装。基于 Heartbeat 修改，AGPL-3.0 开源。非官方应用，仅供个人学习交流。",
+          "downloadURL": "https://github.com/laimao570/tin-yixia/releases/download/v1.0.0/tin-yixia-1.0.0-unsigned.ipa",
+          "size": 11415664
         }
       ]
     },
