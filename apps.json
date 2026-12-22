@@ -4,7 +4,7 @@
     "identifier": "com.yixia.source",
     "sourceURL": "https://raw.githubusercontent.com/laimao570/yixia-source/main/source.json",
     "sourceicon": "https://raw.githubusercontent.com/laimao570/dou-yixia/main/dou-yixia/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
-    "message": "一下软件源：dou一下、dou 两下、guo一下、源一下、Loon统一订阅，只保留各应用最新版。安装包来自各仓库 GitHub Releases，为未签名 IPA，需要自备证书签名后安装。非官方应用，仅供个人学习交流。"
+    "message": "一下软件源：dou一下、dou 两下、guo一下、Loon统一订阅，只保留各应用最新版。安装包来自各仓库 GitHub Releases，为未签名 IPA，需要自备证书签名后安装。非官方应用，仅供个人学习交流。"
   },
   "apps": [
     {
@@ -39,23 +39,6 @@
       "iconURL": "https://raw.githubusercontent.com/laimao570/guo-yixia/main/docs/brand/app-icon.png",
       "tintColor": "1A6EE0",
       "size": "5804692",
-      "developerName": "laimao570"
-    },
-    {
-      "name": "yuan 一下",
-      "bundleIdentifier": "com.yuanyixia.app",
-      "type": "1",
-      "version": "1.0.6",
-      "versionDate": "2026-12-22T14:47:46Z",
-      "versionDescription": "yuan 一下 1.0.6 · 修复画面比例与左右裁切\r\n\r\n修复\r\n- 画面比例不对、内容比屏幕宽左右被裁切：根因是主题背景 460/420pt 氛围光晕圆放在 ZStack 里参与布局，把根视图撑宽到 460pt 后整体居中裁切。光晕改为只做背景绘制不参与测量，根视图锁定屏宽，三主题、四页与详情页内容统一收进屏宽减边距内。\r\n- 品牌图标、未同步胶囊、更新横幅、搜索框、卡片图标、底栏胶囊不再出屏；底栏居中完整显示；搜索框与下载入口一行放得下（下载入口改为图标+「下载」，无障碍标签仍为下载管理）；小屏与大字体下标题/按钮可缩小、文本可截断，不横向溢出。\r\n- 品牌副标题改为完整文案「统一软件源管理 · N 款应用」。\r\n- 旧草稿里本应用条目名「源一下」自动迁移为 yuan 一下（只改名，版本/直链/大小等真实数据不覆盖，改名标未同步，同步仍走差异预览确认）；内置预置条目更新为 yuan 一下 1.0.6。\r\n\r\n边界：只管理自己的统一软件源 laimao570/yixia-source，不抓别人的源；不做签名和安装，安装在 AltStore / 全能签里完成；令牌只存本机钥匙串。未签名 IPA，需要自备证书签名。非官方应用，仅供个人使用。\r\n",
-      "subtitle": "统一软件源管理，自己加软件进源",
-      "localizedDescription": "源一下：统一软件源管理工具。应用列表预置 dou一下/dou 两下/guo一下/源一下，粘贴 GitHub Release 链接自动填版本/大小/直链，本地生成 AltStore/全能签兼容 source.json，差异预览后同步到自己的 GitHub 仓库；令牌只存本机钥匙串。安装包为未签名 IPA，需要用自己的证书签名。非官方应用，仅供个人使用。",
-      "lock": "0",
-      "downloadURL": "https://github.com/laimao570/yuan-yixia/releases/download/v1.0.6/yuan-yixia-1.0.6-unsigned.ipa",
-      "isLanZouCloud": "0",
-      "iconURL": "https://raw.githubusercontent.com/laimao570/yuan-yixia/main/docs/brand/app-icon.png",
-      "tintColor": "5E5CE6",
-      "size": "4446048",
       "developerName": "laimao570"
     },
     {
