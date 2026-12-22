@@ -1,6 +1,6 @@
 # 一下软件源
 
-dou一下、抖两下、guo一下、pin一下 的统一苹果软件源，一个链接订阅全部，只保留各应用最新版。兼容 AltStore / SideStore / 全能签等软件源格式。
+dou一下、抖两下、guo一下 的统一苹果软件源，一个链接订阅全部，只保留各应用最新版。兼容 AltStore / SideStore / 全能签等软件源格式。
 
 ## 订阅链接
 
@@ -17,7 +17,6 @@ https://raw.githubusercontent.com/laimao570/yixia-source/main/source.json
 | dou一下 | 1.3.8 | 多种方式刷抖音 · Netflix / Bilibili / YouTube 三布局 |
 | 抖两下 | 1.0.1 | 多种方式刷抖音 · 兼容 iOS 15 |
 | guo一下 | 1.0.0 | 红果短剧客户端，三布局首页，基于 GuoDuo 修改 |
-| pin一下 | 1.0.0 | 收藏刷货，三布局刷自己存的货，点开跳官方下单 |
 
 安装包来自各应用仓库的 GitHub Releases，为未签名 IPA，需要自备证书签名后安装。非官方应用，仅供个人学习交流。
 

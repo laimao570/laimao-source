@@ -4,7 +4,7 @@
     "identifier": "com.yixia.source",
     "sourceURL": "https://raw.githubusercontent.com/laimao570/yixia-source/main/source.json",
     "sourceicon": "https://raw.githubusercontent.com/laimao570/dou-yixia/main/dou-yixia/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
-    "message": "一下软件源：dou一下、抖两下、guo一下、pin一下、源一下统一订阅，只保留各应用最新版。安装包来自各仓库 GitHub Releases，为未签名 IPA，需要自备证书签名后安装。非官方应用，仅供个人学习交流。"
+    "message": "一下软件源：dou一下、抖两下、guo一下、源一下统一订阅，只保留各应用最新版。安装包来自各仓库 GitHub Releases，为未签名 IPA，需要自备证书签名后安装。非官方应用，仅供个人学习交流。"
   },
   "apps": [
     {
@@ -59,31 +59,14 @@
       "developerName": "laimao570"
     },
     {
-      "name": "pin一下",
-      "bundleIdentifier": "com.pinyixia.app",
-      "type": "1",
-      "version": "1.0.1",
-      "versionDate": "2026-12-22T05:04:55Z",
-      "versionDescription": "pin一下 1.0.1 · 自动匹配封面和标题\n\n新增\n- 分享 / 粘贴商品链接后自动匹配封面和标题：先从分享文案里提取标题和价格，再读链接公开页的标题/封面信息填进表单，确认后存进收藏。\n- 存货表单新增「自动匹配封面和标题」按钮和匹配状态提示（匹配中 / 已填好哪几项 / 没匹配到回退手填）。\n\n优化\n- 图标换成拼多多官方心形图形 + dou一下蓝色底，浅深两版，正常比例。\n- 分享扩展把分享文案一并传给主 App，文案里带标题价格时打开表单就已预填。\n- 自动匹配只填空字段，不覆盖自己手填的内容；主动点自动匹配才会重新匹配覆盖。\n\n修复\n- 修复存货要全部手填封面标题的问题（洋洋反馈）。\n\n边界不变：不抓拼多多非公开接口，不登录账号，不下单支付；链接页面要求验证或被拦时匹配失败回退手填，不绕过验证。价格是备注，匹配到的也以官方 App 为准。未签名 IPA，需要自备证书签名，最低 iOS 17。",
-      "subtitle": "收藏刷货，三布局刷自己存的货，点开跳官方下单",
-      "localizedDescription": "pin一下：收藏刷货工具。分享/粘贴商品链接存进本机，自动匹配封面和标题（分享文案+链接公开页信息），价格备注和分类自己记，用 Netflix/Bilibili/YouTube 三布局刷货，点开跳官方 App 收藏下单。不抓拼多多接口、不登录账号、不做支付，数据为用户自存、只存本机。安装包为未签名 IPA，需要用自己的证书签名。非官方应用，仅供个人使用。",
-      "lock": "0",
-      "downloadURL": "https://github.com/laimao570/pin-yixia/releases/download/v1.0.1/pin-yixia-1.0.1-unsigned.ipa",
-      "isLanZouCloud": "0",
-      "iconURL": "https://raw.githubusercontent.com/laimao570/pin-yixia/main/docs/brand/app-icon.png",
-      "tintColor": "1A6EE0",
-      "size": "1133128",
-      "developerName": "laimao570"
-    },
-    {
       "name": "源一下",
       "bundleIdentifier": "com.yuanyixia.app",
       "type": "1",
       "version": "1.0.0",
       "versionDate": "2026-12-22T05:00:35Z",
-      "versionDescription": "源一下 1.0.0 · 首个版本，统一软件源管理\n\n新增\n- 应用列表：dou一下 / 抖两下 / guo一下 / pin一下 预置，首次拉线上 apps.json，拉不到用内置真实数据兜底；图标、名称、版本、大小、bundle ID、副标题一目了然，可搜索。\n- 添加软件：粘贴 GitHub Release 链接自动填版本、IPA 直链、大小、发布时间、更新说明；多个 .ipa 资产可选；按 bundle ID 防重复，已在源里的更新那一条。\n- 上传 IPA：从「文件」选 .ipa 本地解析名称、bundle ID、版本、大小，上传到目标仓库（默认 yixia-source，可改）Release，带进度可取消、失败可重试、同名资产先确认；成功后直链自动填表，保存同步仍走差异预览。图标能从包内提取就一并上传，提不出来会提示自己填链接。\n- 编辑 / 删除：全部字段可改，左滑删除先确认、删错可撤销。\n- 生成 source.json：本地按统一源规则生成（补 versions 数组、校验必填与 bundle 不重复），AltStore / 全能签兼容，可预览全文。\n- 复制 / 分享订阅链接：一键复制或系统分享统一源订阅链接。\n- 同步到 GitHub：拉线上 apps.json 带 sha，本地生成 source.json，两份差异预览（红删绿增）确认后一个 commit 原子提交；线上被改过停下提示重拉，不硬覆盖。\n- 令牌只存本机钥匙串，界面掩码显示，可删可换；草稿本地保存，未同步改动有标记。\n- 底部居中胶囊：应用 / 添加 / 源 / 我的，清透玻璃独立轮廓，颜色跟随系统。\n\n优化\n- 图标靛蓝到青绿渐变底 + 白色「源」字 + 轨道环，浅深两版，正常比例。\n\n修复\n- 首个版本，无修复项。\n\n边界：只管理自己的统一软件源 laimao570/yixia-source，不抓别人的源、不聚合第三方应用；不做签名和安装，安装在 AltStore / 全能签里完成。未签名 IPA，需要自备证书签名。非官方应用，仅供个人使用。",
+      "versionDescription": "源一下 1.0.0 · 首个版本，统一软件源管理\n\n新增\n- 应用列表：dou一下 / 抖两下 / guo一下 预置，首次拉线上 apps.json，拉不到用内置真实数据兜底；图标、名称、版本、大小、bundle ID、副标题一目了然，可搜索。\n- 添加软件：粘贴 GitHub Release 链接自动填版本、IPA 直链、大小、发布时间、更新说明；多个 .ipa 资产可选；按 bundle ID 防重复，已在源里的更新那一条。\n- 上传 IPA：从「文件」选 .ipa 本地解析名称、bundle ID、版本、大小，上传到目标仓库（默认 yixia-source，可改）Release，带进度可取消、失败可重试、同名资产先确认；成功后直链自动填表，保存同步仍走差异预览。图标能从包内提取就一并上传，提不出来会提示自己填链接。\n- 编辑 / 删除：全部字段可改，左滑删除先确认、删错可撤销。\n- 生成 source.json：本地按统一源规则生成（补 versions 数组、校验必填与 bundle 不重复），AltStore / 全能签兼容，可预览全文。\n- 复制 / 分享订阅链接：一键复制或系统分享统一源订阅链接。\n- 同步到 GitHub：拉线上 apps.json 带 sha，本地生成 source.json，两份差异预览（红删绿增）确认后一个 commit 原子提交；线上被改过停下提示重拉，不硬覆盖。\n- 令牌只存本机钥匙串，界面掩码显示，可删可换；草稿本地保存，未同步改动有标记。\n- 底部居中胶囊：应用 / 添加 / 源 / 我的，清透玻璃独立轮廓，颜色跟随系统。\n\n优化\n- 图标靛蓝到青绿渐变底 + 白色「源」字 + 轨道环，浅深两版，正常比例。\n\n修复\n- 首个版本，无修复项。\n\n边界：只管理自己的统一软件源 laimao570/yixia-source，不抓别人的源、不聚合第三方应用；不做签名和安装，安装在 AltStore / 全能签里完成。未签名 IPA，需要自备证书签名。非官方应用，仅供个人使用。",
       "subtitle": "统一软件源管理，自己加软件进源",
-      "localizedDescription": "源一下：统一软件源管理工具。应用列表预置 dou一下/抖两下/guo一下/pin一下，粘贴 GitHub Release 链接自动填版本/大小/直链，本地生成 AltStore/全能签兼容 source.json，差异预览后同步到自己的 GitHub 仓库；令牌只存本机钥匙串。安装包为未签名 IPA，需要用自己的证书签名。非官方应用，仅供个人使用。",
+      "localizedDescription": "源一下：统一软件源管理工具。应用列表预置 dou一下/抖两下/guo一下，粘贴 GitHub Release 链接自动填版本/大小/直链，本地生成 AltStore/全能签兼容 source.json，差异预览后同步到自己的 GitHub 仓库；令牌只存本机钥匙串。安装包为未签名 IPA，需要用自己的证书签名。非官方应用，仅供个人使用。",
       "lock": "0",
       "downloadURL": "https://github.com/laimao570/yuan-yixia/releases/download/v1.0.0/yuan-yixia-1.0.0-unsigned.ipa",
       "isLanZouCloud": "0",
