@@ -3,7 +3,7 @@
   "identifier": "com.yixia.source",
   "sourceURL": "https://raw.githubusercontent.com/laimao570/yixia-source/main/source.json",
   "sourceicon": "https://raw.githubusercontent.com/laimao570/dou-yixia/main/dou-yixia/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
-  "message": "一下软件源：dou一下、抖两下、guo一下、源一下统一订阅，只保留各应用最新版。安装包来自各仓库 GitHub Releases，为未签名 IPA，需要自备证书签名后安装。非官方应用，仅供个人学习交流。",
+  "message": "一下软件源：dou一下、抖两下、guo一下、源一下、Loon统一订阅，只保留各应用最新版。安装包来自各仓库 GitHub Releases，为未签名 IPA，需要自备证书签名后安装。非官方应用，仅供个人学习交流。",
   "payURL": "",
   "unlockURL": "",
   "apps": [
@@ -108,6 +108,32 @@
           "localizedDescription": "源一下 1.0.2 · 修复依旧无法导入 IPA\n\n修复\n- 无法导入 IPA（真机反馈 1.0.1 依旧点不了）：文件选择器从 SwiftUI 文件导入器 换成系统原生 UIDocumentPickerViewController，放行最宽的文件类型，.ipa 可直接点选；选中文件以副本进沙盒，解析和上传不再依赖安全作用域。选错文件仍会明确提示「选的不是 IPA 文件」，取消选择无副作用，可重复打开重选。\n- 移除 Info.plist 里自声明的 ipa 导入类型，避免干扰系统对 .ipa 文件的类型匹配。\n\n边界：只管理自己的统一软件源 laimao570/yixia-source，不抓别人的源、不聚合第三方应用；不做签名和安装，安装在 AltStore / 全能签里完成；令牌只存本机钥匙串。未签名 IPA，需要自备证书签名。非官方应用，仅供个人使用。",
           "downloadURL": "https://github.com/laimao570/yuan-yixia/releases/download/v1.0.2/yuan-yixia-1.0.2-unsigned.ipa",
           "size": 500095
+        }
+      ]
+    },
+    {
+      "name": "Loon",
+      "bundleIdentifier": "com.ruikq.decar",
+      "type": "1",
+      "version": "3.5.2",
+      "versionDate": "2026-12-22T09:42:27Z",
+      "versionDescription": "Loon 3.5.2\n\n未签名 IPA，需要自备证书签名后安装。非官方应用，仅供个人学习交流。",
+      "subtitle": "Loon 3.5.2",
+      "localizedDescription": "Loon 3.5.2。安装包为未签名 IPA，需要用自己的证书签名后安装。非官方应用，仅供个人学习交流。",
+      "lock": "0",
+      "downloadURL": "https://github.com/laimao570/yixia-source/releases/download/com.ruikq.decar-v3.5.2/yuan-yixia-upload-Loon_3.5.2_20261115_151126.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/laimao570/yixia-source/main/docs/icons/com.ruikq.decar.svg",
+      "tintColor": "5E5CE6",
+      "size": "54359800",
+      "developerName": "",
+      "versions": [
+        {
+          "version": "3.5.2",
+          "date": "2026-12-22T09:42:27Z",
+          "localizedDescription": "Loon 3.5.2\n\n未签名 IPA，需要自备证书签名后安装。非官方应用，仅供个人学习交流。",
+          "downloadURL": "https://github.com/laimao570/yixia-source/releases/download/com.ruikq.decar-v3.5.2/yuan-yixia-upload-Loon_3.5.2_20261115_151126.ipa",
+          "size": 54359800
         }
       ]
     }

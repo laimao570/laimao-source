@@ -4,7 +4,7 @@
     "identifier": "com.yixia.source",
     "sourceURL": "https://raw.githubusercontent.com/laimao570/yixia-source/main/source.json",
     "sourceicon": "https://raw.githubusercontent.com/laimao570/dou-yixia/main/dou-yixia/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
-    "message": "一下软件源：dou一下、抖两下、guo一下、源一下统一订阅，只保留各应用最新版。安装包来自各仓库 GitHub Releases，为未签名 IPA，需要自备证书签名后安装。非官方应用，仅供个人学习交流。"
+    "message": "一下软件源：dou一下、抖两下、guo一下、源一下、Loon统一订阅，只保留各应用最新版。安装包来自各仓库 GitHub Releases，为未签名 IPA，需要自备证书签名后安装。非官方应用，仅供个人学习交流。"
   },
   "apps": [
     {
@@ -74,6 +74,23 @@
       "tintColor": "5E5CE6",
       "size": "500095",
       "developerName": "laimao570"
+    },
+    {
+      "name": "Loon",
+      "bundleIdentifier": "com.ruikq.decar",
+      "type": "1",
+      "version": "3.5.2",
+      "versionDate": "2026-12-22T09:42:27Z",
+      "versionDescription": "Loon 3.5.2\n\n未签名 IPA，需要自备证书签名后安装。非官方应用，仅供个人学习交流。",
+      "subtitle": "Loon 3.5.2",
+      "localizedDescription": "Loon 3.5.2。安装包为未签名 IPA，需要用自己的证书签名后安装。非官方应用，仅供个人学习交流。",
+      "lock": "0",
+      "downloadURL": "https://github.com/laimao570/yixia-source/releases/download/com.ruikq.decar-v3.5.2/yuan-yixia-upload-Loon_3.5.2_20261115_151126.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/laimao570/yixia-source/main/docs/icons/com.ruikq.decar.svg",
+      "tintColor": "5E5CE6",
+      "size": "54359800",
+      "developerName": ""
     }
   ]
 }
