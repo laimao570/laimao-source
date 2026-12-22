@@ -111,6 +111,32 @@
           "size": 54359800
         }
       ]
+    },
+    {
+      "name": "猫搜",
+      "bundleIdentifier": "com.maosou.app",
+      "type": "1",
+      "version": "1.0.0",
+      "versionDate": "2026-12-22T18:07:31Z",
+      "versionDescription": "## 新增\n- 布局一/布局二/布局三首页，冷启动默认布局一，底部液态玻璃胶囊（首页/分类/收藏/布局），颜色跟随系统\n- 内置 34 条真实目录（Jithub 公开数据 + GitHub iOS 相关仓库），中文介绍、分类、关键词搜索\n- 搜索：本地目录 + GitHub 公开仓库搜索 + 作者/仓库直达\n- 详情页：中文介绍、README 截图、更新日志、许可证、仓库链接，星标与版本由 GitHub API 实时核对\n- 安装包筛选：只列真实 .ipa 附件，没有显示未提供；下载进度/取消/重试，SHA-256 校验，分享到签名工具\n- 收藏本机保存\n\n未签名 IPA（249,676 字节，SHA256 1db6beae85efc30019c111a1c46aa98d84c061f7d45459db9293f7c4ee7524ad），iOS 17+，需要自备证书签名。借鉴 Jithub 二次开发（MIT）。",
+      "subtitle": "像逛应用商店一样逛 GitHub · 中文介绍、截图、IPA 筛选",
+      "localizedDescription": "猫搜：像逛应用商店一样逛 GitHub。布局一/布局二/布局三首页，中文介绍、截图和适合 iPhone 的安装包放在同一页；只列项目 Release 里真实存在的 .ipa，没有显示未提供，下载后分享到自己的签名工具安装。安装包为未签名 IPA，需要用自己的证书签名。仅供个人学习交流。",
+      "lock": "0",
+      "downloadURL": "https://github.com/laimao570/maosou/releases/download/v1.0.0/maosou-1.0.0-unsigned.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://github.com/laimao570/maosou/releases/download/v1.0.0/app-icon.png",
+      "tintColor": "1677FF",
+      "size": "249676",
+      "developerName": "laimao570",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22T18:07:31Z",
+          "localizedDescription": "## 新增\n- 布局一/布局二/布局三首页，冷启动默认布局一，底部液态玻璃胶囊（首页/分类/收藏/布局），颜色跟随系统\n- 内置 34 条真实目录（Jithub 公开数据 + GitHub iOS 相关仓库），中文介绍、分类、关键词搜索\n- 搜索：本地目录 + GitHub 公开仓库搜索 + 作者/仓库直达\n- 详情页：中文介绍、README 截图、更新日志、许可证、仓库链接，星标与版本由 GitHub API 实时核对\n- 安装包筛选：只列真实 .ipa 附件，没有显示未提供；下载进度/取消/重试，SHA-256 校验，分享到签名工具\n- 收藏本机保存\n\n未签名 IPA（249,676 字节，SHA256 1db6beae85efc30019c111a1c46aa98d84c061f7d45459db9293f7c4ee7524ad），iOS 17+，需要自备证书签名。借鉴 Jithub 二次开发（MIT）。",
+          "downloadURL": "https://github.com/laimao570/maosou/releases/download/v1.0.0/maosou-1.0.0-unsigned.ipa",
+          "size": 249676
+        }
+      ]
     }
   ],
   "news": []
