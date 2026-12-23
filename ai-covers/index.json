@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "album": "果实",
+      "albumID": 0,
+      "artist": "陈粒",
+      "aspect": "3:4",
+      "coverSHA256": "15efcf44132816c55a5204f444d97f637bde9a8bd6933332c2692ebe159ce193",
+      "durationSeconds": 8.0,
+      "key": "陈粒|果实",
+      "sample": false,
+      "sha256": "63eb141fd0b0dfd43ced0175ed732e7b3c84403ab3e0ad9e3bcf27855c437959",
+      "videoURL": "https://raw.githubusercontent.com/laimao570/yixia-source/main/ai-covers/videos/chenli-guoshi.mp4"
+    }
+  ]
+}
