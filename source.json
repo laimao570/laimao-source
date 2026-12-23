@@ -142,25 +142,25 @@
       "name": "猫搜",
       "bundleIdentifier": "com.maosou.app",
       "type": "1",
-      "version": "1.0.0",
-      "versionDate": "2026-12-22T18:07:31Z",
-      "versionDescription": "## 新增\n- 布局一/布局二/布局三首页，冷启动默认布局一，底部液态玻璃胶囊（首页/分类/收藏/布局），颜色跟随系统\n- 内置 34 条真实目录（Jithub 公开数据 + GitHub iOS 相关仓库），中文介绍、分类、关键词搜索\n- 搜索：本地目录 + GitHub 公开仓库搜索 + 作者/仓库直达\n- 详情页：中文介绍、README 截图、更新日志、许可证、仓库链接，星标与版本由 GitHub API 实时核对\n- 安装包筛选：只列真实 .ipa 附件，没有显示未提供；下载进度/取消/重试，SHA-256 校验，分享到签名工具\n- 收藏本机保存\n\n未签名 IPA（249,676 字节，SHA256 1db6beae85efc30019c111a1c46aa98d84c061f7d45459db9293f7c4ee7524ad），iOS 17+，需要自备证书签名。借鉴 Jithub 二次开发（MIT）。",
-      "subtitle": "像逛应用商店一样逛 GitHub · 中文介绍、截图、IPA 筛选",
-      "localizedDescription": "猫搜：像逛应用商店一样逛 GitHub。布局一/布局二/布局三首页，中文介绍、截图和适合 iPhone 的安装包放在同一页；只列项目 Release 里真实存在的 .ipa，没有显示未提供，下载后分享到自己的签名工具安装。安装包为未签名 IPA，需要用自己的证书签名。仅供个人学习交流。",
+      "version": "1.0.1",
+      "versionDate": "2026-12-23T05:48:03Z",
+      "versionDescription": "猫搜 1.0.1\n新增：原版精选分区（Jithub 完整中文目录 2681 条，中文介绍 2232 条，离线可逛）；八个来源独立分区、各逛各的（原版精选/GitHub/Gitee/软件源/GitLab/F-Droid/Flathub/Homebrew），搜索只搜当前来源；GitHub/GitLab/Flathub/Homebrew 官方 API 分页搜索，软件源订阅直接下 IPA，F-Droid 目录 826 条；GitHub/Gitee 令牌自填（只存钥匙串）；下载双通道（软件内直接下载+浏览器下载，下载中心进度/暂停/继续/取消/重试，SHA-256 校验，IPA 分享到签名工具）。\n优化：卡片三布局真实封面与应用图标、详情截图画廊；液态玻璃主视觉；底部两种样式设置切换（胶囊可隐藏/内外圈悬浮自动退散），底部纯小图标；新图标蓝底 #1A6EE0。\n修复：1.0.0 卡片只有作者头像、没有封面的问题。\n未签名 IPA（build 2，1,397,932 字节，SHA256 cfa9834097a7b7de7c5ac41c5d9a8c62e95ccc61eba14899cd7f8e17dfeaea01），iOS 17+，需要自备证书签名。借鉴 Jithub 二次开发（MIT）。",
+      "subtitle": "像逛应用商店一样逛 GitHub · 八来源独立分区、中文介绍、封面、安装包筛选",
+      "localizedDescription": "猫搜：像逛应用商店一样逛 GitHub。原版精选 2681 条中文目录，GitHub/Gitee/软件源/GitLab/F-Droid/Flathub/Homebrew 八来源独立分区，布局一/布局二/布局三首页，液态玻璃界面，真实封面与图标，只列真实存在的安装包，没有显示未提供，软件内或浏览器下载，IPA 分享到自己的签名工具。安装包为未签名 IPA，需要用自己的证书签名。仅供个人学习交流。",
       "lock": "0",
-      "downloadURL": "https://github.com/laimao570/maosou/releases/download/v1.0.0/maosou-1.0.0-unsigned.ipa",
+      "downloadURL": "https://github.com/laimao570/maosou/releases/download/v1.0.1/maosou-1.0.1-unsigned.ipa",
       "isLanZouCloud": "0",
-      "iconURL": "https://github.com/laimao570/maosou/releases/download/v1.0.0/app-icon.png",
-      "tintColor": "1677FF",
-      "size": "249676",
+      "iconURL": "https://github.com/laimao570/maosou/releases/download/v1.0.1/app-icon.png",
+      "tintColor": "1A6EE0",
+      "size": "1397932",
       "developerName": "laimao570",
       "versions": [
         {
-          "version": "1.0.0",
-          "date": "2026-12-22T18:07:31Z",
-          "localizedDescription": "## 新增\n- 布局一/布局二/布局三首页，冷启动默认布局一，底部液态玻璃胶囊（首页/分类/收藏/布局），颜色跟随系统\n- 内置 34 条真实目录（Jithub 公开数据 + GitHub iOS 相关仓库），中文介绍、分类、关键词搜索\n- 搜索：本地目录 + GitHub 公开仓库搜索 + 作者/仓库直达\n- 详情页：中文介绍、README 截图、更新日志、许可证、仓库链接，星标与版本由 GitHub API 实时核对\n- 安装包筛选：只列真实 .ipa 附件，没有显示未提供；下载进度/取消/重试，SHA-256 校验，分享到签名工具\n- 收藏本机保存\n\n未签名 IPA（249,676 字节，SHA256 1db6beae85efc30019c111a1c46aa98d84c061f7d45459db9293f7c4ee7524ad），iOS 17+，需要自备证书签名。借鉴 Jithub 二次开发（MIT）。",
-          "downloadURL": "https://github.com/laimao570/maosou/releases/download/v1.0.0/maosou-1.0.0-unsigned.ipa",
-          "size": 249676
+          "version": "1.0.1",
+          "date": "2026-12-23T05:48:03Z",
+          "localizedDescription": "猫搜 1.0.1\n新增：原版精选分区（Jithub 完整中文目录 2681 条，中文介绍 2232 条，离线可逛）；八个来源独立分区、各逛各的（原版精选/GitHub/Gitee/软件源/GitLab/F-Droid/Flathub/Homebrew），搜索只搜当前来源；GitHub/GitLab/Flathub/Homebrew 官方 API 分页搜索，软件源订阅直接下 IPA，F-Droid 目录 826 条；GitHub/Gitee 令牌自填（只存钥匙串）；下载双通道（软件内直接下载+浏览器下载，下载中心进度/暂停/继续/取消/重试，SHA-256 校验，IPA 分享到签名工具）。\n优化：卡片三布局真实封面与应用图标、详情截图画廊；液态玻璃主视觉；底部两种样式设置切换（胶囊可隐藏/内外圈悬浮自动退散），底部纯小图标；新图标蓝底 #1A6EE0。\n修复：1.0.0 卡片只有作者头像、没有封面的问题。\n未签名 IPA（build 2，1,397,932 字节，SHA256 cfa9834097a7b7de7c5ac41c5d9a8c62e95ccc61eba14899cd7f8e17dfeaea01），iOS 17+，需要自备证书签名。借鉴 Jithub 二次开发（MIT）。",
+          "downloadURL": "https://github.com/laimao570/maosou/releases/download/v1.0.1/maosou-1.0.1-unsigned.ipa",
+          "size": 1397932
         }
       ]
     }
