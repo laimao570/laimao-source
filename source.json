@@ -4,7 +4,7 @@
   "sourceURL": "https://raw.githubusercontent.com/laimao570/yixia-source/main/source.json",
   "sourceicon": "https://avatars.githubusercontent.com/u/350686935?v=4",
   "iconURL": "https://avatars.githubusercontent.com/u/350686935?v=4",
-  "message": "赖猫软件源：猫抖、猫抖 for iOS15、猫果、tin一下、Loon统一订阅，只保留各应用最新版。安装包来自各仓库 GitHub Releases，为未签名 IPA，需要自备证书签名后安装。非官方应用，仅供个人学习交流。",
+  "message": "赖猫软件源：猫抖、猫抖 for iOS15、猫果、猫乐、Loon统一订阅，只保留各应用最新版。安装包来自各仓库 GitHub Releases，为未签名 IPA，需要自备证书签名后安装。非官方应用，仅供个人学习交流。",
   "payURL": "",
   "unlockURL": "",
   "apps": [
@@ -87,28 +87,28 @@
       ]
     },
     {
-      "name": "tin一下",
-      "bundleIdentifier": "com.tinyixia.app",
+      "name": "猫乐",
+      "bundleIdentifier": "com.maoyue.app",
       "type": "1",
-      "version": "1.0.1",
-      "versionDate": "2026-12-22T18:37:00Z",
-      "versionDescription": "tin一下 1.0.1\n修复：锁屏动态封面未成功交给系统、锁屏不自动全屏，改为层层渐进挂载与超时兜底（真动态封面 > 空间场景 > MV 高光循环 > 保底渲染），保证每首歌都有一份动态视频，iOS 26 起锁屏自动全屏播放；播放页空间场景手机不动时也会持续缓扫动，暂停时停住；清理原 Heartbeat 残留，欢迎页、免责声明、关于页、存储占用、更新文件名等可见文案全部改为 tin一下。\n优化：真动态封面查找期间先显示空间场景，找到后再升级替换；专辑信息不全的歌曲也能走动态封面兜底；锁屏进度刷新节流，不再冲掉已挂载的动态封面。\n新增：无新增功能，本版为修复与优化。\ntin一下 基于 Heartbeat 二次开发，许可证与归属保留。未签名 IPA（11,514,505 字节，SHA256 ca8ba2bdc44c50a83e489e6a8e7e4e9fff77d5ecc9f2e3aa099f342de2a931ef），iOS 16.0 起，需要自备证书签名后安装。非官方应用，仅供个人学习交流。",
+      "version": "1.1.0",
+      "versionDate": "2026-12-23T04:56:00Z",
+      "versionDescription": "猫乐 1.1.0\n修复：锁屏封面切割/糊成一团——方图完整放入 3:4，主体头发文字不切割，上下同图延展模糊填充、主体永不模糊；去掉整图晃动，只让元素动。\n优化：锁屏渲染码率提升，旧缓存强制重渲；封面动态优先级为真动态 > 元素动态 > 空间清晰 > MV > 静态。\n新增：改名猫乐（显示名「猫乐」、包名 com.maoyue.app，为新 App、数据不继承，图标蓝底 #1A6EE0）；封面元素动态（火焰/水面/云/光斑局部流动、眼睛眨动，其余清晰不动）；主屏与锁屏小组件、听歌报告、Cover Flow 立体封面墙、本地音频导入与 WebDAV 服务器、皮肤与主题、音源节点测速、巨魔一键更新与 iCloud 播放接力说明入口。\n猫乐基于 Heartbeat 二次开发，并借鉴 Coda 等开源项目，许可证与归属保留。未签名 IPA（build 101，12,005,641 字节，SHA256 58616bd654f55ac749c8d8df292e5f8f37d075f960359bc9e86eb297f5feebbe），iOS 16.0 起，需要自备证书签名后安装。非官方应用，仅供个人学习交流。",
       "subtitle": "多平台原生音乐客户端 · 真动态封面与锁屏动态封面",
-      "localizedDescription": "tin一下：基于 Heartbeat 二次开发的原生音乐客户端，支持网易云音乐、QQ 音乐、酷狗音乐、汽水音乐与波点音乐，各平台能力不同，并支持真动态封面、空间场景、MV 高光循环与锁屏动态封面。安装包为未签名 IPA，需要用自己的证书签名。仅供个人学习交流。",
+      "localizedDescription": "猫乐：基于 Heartbeat 二次开发的原生音乐客户端，支持网易云音乐、QQ 音乐、酷狗音乐、汽水音乐与波点音乐，各平台能力不同，并支持真动态封面、封面元素动态、空间场景、MV 高光循环与锁屏动态封面。安装包为未签名 IPA，需要用自己的证书签名。仅供个人学习交流。",
       "lock": "0",
-      "downloadURL": "https://github.com/laimao570/tin-yixia/releases/download/v1.0.1/tin-yixia-1.0.1-unsigned.ipa",
+      "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.1.0/maoyue-1.1.0-unsigned.ipa",
       "isLanZouCloud": "0",
-      "iconURL": "https://raw.githubusercontent.com/laimao570/tin-yixia/main/docs/assets/icon.png",
+      "iconURL": "https://raw.githubusercontent.com/laimao570/maoyue/main/docs/assets/icon.png",
       "tintColor": "1A6EE0",
-      "size": "11514505",
+      "size": "12005641",
       "developerName": "laimao570",
       "versions": [
         {
-          "version": "1.0.1",
-          "date": "2026-12-22T18:37:00Z",
-          "localizedDescription": "tin一下 1.0.1\n修复：锁屏动态封面未成功交给系统、锁屏不自动全屏，改为层层渐进挂载与超时兜底（真动态封面 > 空间场景 > MV 高光循环 > 保底渲染），保证每首歌都有一份动态视频，iOS 26 起锁屏自动全屏播放；播放页空间场景手机不动时也会持续缓扫动，暂停时停住；清理原 Heartbeat 残留，欢迎页、免责声明、关于页、存储占用、更新文件名等可见文案全部改为 tin一下。\n优化：真动态封面查找期间先显示空间场景，找到后再升级替换；专辑信息不全的歌曲也能走动态封面兜底；锁屏进度刷新节流，不再冲掉已挂载的动态封面。\n新增：无新增功能，本版为修复与优化。\ntin一下 基于 Heartbeat 二次开发，许可证与归属保留。未签名 IPA（11,514,505 字节，SHA256 ca8ba2bdc44c50a83e489e6a8e7e4e9fff77d5ecc9f2e3aa099f342de2a931ef），iOS 16.0 起，需要自备证书签名后安装。非官方应用，仅供个人学习交流。",
-          "downloadURL": "https://github.com/laimao570/tin-yixia/releases/download/v1.0.1/tin-yixia-1.0.1-unsigned.ipa",
-          "size": 11514505
+          "version": "1.1.0",
+          "date": "2026-12-23T04:56:00Z",
+          "localizedDescription": "猫乐 1.1.0\n修复：锁屏封面切割/糊成一团——方图完整放入 3:4，主体头发文字不切割，上下同图延展模糊填充、主体永不模糊；去掉整图晃动，只让元素动。\n优化：锁屏渲染码率提升，旧缓存强制重渲；封面动态优先级为真动态 > 元素动态 > 空间清晰 > MV > 静态。\n新增：改名猫乐（显示名「猫乐」、包名 com.maoyue.app，为新 App、数据不继承，图标蓝底 #1A6EE0）；封面元素动态（火焰/水面/云/光斑局部流动、眼睛眨动，其余清晰不动）；主屏与锁屏小组件、听歌报告、Cover Flow 立体封面墙、本地音频导入与 WebDAV 服务器、皮肤与主题、音源节点测速、巨魔一键更新与 iCloud 播放接力说明入口。\n猫乐基于 Heartbeat 二次开发，并借鉴 Coda 等开源项目，许可证与归属保留。未签名 IPA（build 101，12,005,641 字节，SHA256 58616bd654f55ac749c8d8df292e5f8f37d075f960359bc9e86eb297f5feebbe），iOS 16.0 起，需要自备证书签名后安装。非官方应用，仅供个人学习交流。",
+          "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.1.0/maoyue-1.1.0-unsigned.ipa",
+          "size": 12005641
         }
       ]
     },
