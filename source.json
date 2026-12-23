@@ -90,25 +90,25 @@
       "name": "猫乐",
       "bundleIdentifier": "com.maoyue.app",
       "type": "1",
-      "version": "1.1.0",
-      "versionDate": "2026-12-23T04:56:00Z",
-      "versionDescription": "猫乐 1.1.0\n修复：锁屏封面切割/糊成一团——方图完整放入 3:4，主体头发文字不切割，上下同图延展模糊填充、主体永不模糊；去掉整图晃动，只让元素动。\n优化：锁屏渲染码率提升，旧缓存强制重渲；封面动态优先级为真动态 > 元素动态 > 空间清晰 > MV > 静态。\n新增：改名猫乐（显示名「猫乐」、包名 com.maoyue.app，为新 App、数据不继承，图标蓝底 #1A6EE0）；封面元素动态（火焰/水面/云/光斑局部流动、眼睛眨动，其余清晰不动）；主屏与锁屏小组件、听歌报告、Cover Flow 立体封面墙、本地音频导入与 WebDAV 服务器、皮肤与主题、音源节点测速、巨魔一键更新与 iCloud 播放接力说明入口。\n猫乐基于 Heartbeat 二次开发，并借鉴 Coda 等开源项目，许可证与归属保留。未签名 IPA（build 101，12,005,641 字节，SHA256 58616bd654f55ac749c8d8df292e5f8f37d075f960359bc9e86eb297f5feebbe），iOS 16.0 起，需要自备证书签名后安装。非官方应用，仅供个人学习交流。",
+      "version": "1.1.1",
+      "versionDate": "2026-12-23T09:15:00Z",
+      "versionDescription": "猫乐 1.1.1\n修复：音源本地文件无法导入（放宽文件类型、多选批量导入、iCloud 未下载先下载、GBK/BOM/UTF-16 正确解码、失败给出明确中文原因）；MV 高光循环永远出不来（元素弱或没有时 MV 能落下来替换占位，取流失败 6 小时后重试）；锁屏/播放页元素动态看不见（火焰/海浪识别放宽、遮罩扩张与位移大幅提升、粒子减为少量火星、缓存升级强制重渲）。\n优化：动态封面优先级定版为真动态封面 > AI 预生成库 > AI 现生成 > MV 高光循环 > 封面元素扭曲 > 空间场景 > 静态封面，端侧扭曲保留兜底。\n新增：AI 动态封面双路线（预生成库免费按歌手与专辑匹配下载、默认开；现生成接万相/海螺图生视频接口、用自己的 Key、每张专辑只生成一次并缓存、默认关，Key 只存本机钥匙串）；彩虹进度环（灵动岛展开/收起与播放页封面外围环形彩虹进度，设置可分别开关）。\n猫乐基于 Heartbeat 二次开发，并借鉴 Coda 等开源项目，许可证与归属保留。未签名 IPA（build 102，12,111,348 字节，SHA256 ceb4e2292c5e004c462bae70e27fca37c5ac0ad3839d0c19e9b68231d21855e3），iOS 16.0 起，需要自备证书签名后安装。非官方应用，仅供个人学习交流。",
       "subtitle": "多平台原生音乐客户端 · 真动态封面与锁屏动态封面",
       "localizedDescription": "猫乐：基于 Heartbeat 二次开发的原生音乐客户端，支持网易云音乐、QQ 音乐、酷狗音乐、汽水音乐与波点音乐，各平台能力不同，并支持真动态封面、封面元素动态、空间场景、MV 高光循环与锁屏动态封面。安装包为未签名 IPA，需要用自己的证书签名。仅供个人学习交流。",
       "lock": "0",
-      "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.1.0/maoyue-1.1.0-unsigned.ipa",
+      "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.1.1/maoyue-1.1.1-unsigned.ipa",
       "isLanZouCloud": "0",
       "iconURL": "https://raw.githubusercontent.com/laimao570/maoyue/main/docs/assets/icon.png",
       "tintColor": "1A6EE0",
-      "size": "12005641",
+      "size": "12111348",
       "developerName": "laimao570",
       "versions": [
         {
-          "version": "1.1.0",
-          "date": "2026-12-23T04:56:00Z",
-          "localizedDescription": "猫乐 1.1.0\n修复：锁屏封面切割/糊成一团——方图完整放入 3:4，主体头发文字不切割，上下同图延展模糊填充、主体永不模糊；去掉整图晃动，只让元素动。\n优化：锁屏渲染码率提升，旧缓存强制重渲；封面动态优先级为真动态 > 元素动态 > 空间清晰 > MV > 静态。\n新增：改名猫乐（显示名「猫乐」、包名 com.maoyue.app，为新 App、数据不继承，图标蓝底 #1A6EE0）；封面元素动态（火焰/水面/云/光斑局部流动、眼睛眨动，其余清晰不动）；主屏与锁屏小组件、听歌报告、Cover Flow 立体封面墙、本地音频导入与 WebDAV 服务器、皮肤与主题、音源节点测速、巨魔一键更新与 iCloud 播放接力说明入口。\n猫乐基于 Heartbeat 二次开发，并借鉴 Coda 等开源项目，许可证与归属保留。未签名 IPA（build 101，12,005,641 字节，SHA256 58616bd654f55ac749c8d8df292e5f8f37d075f960359bc9e86eb297f5feebbe），iOS 16.0 起，需要自备证书签名后安装。非官方应用，仅供个人学习交流。",
-          "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.1.0/maoyue-1.1.0-unsigned.ipa",
-          "size": 12005641
+          "version": "1.1.1",
+          "date": "2026-12-23T09:15:00Z",
+          "localizedDescription": "猫乐 1.1.1\n修复：音源本地文件无法导入（放宽文件类型、多选批量导入、iCloud 未下载先下载、GBK/BOM/UTF-16 正确解码、失败给出明确中文原因）；MV 高光循环永远出不来（元素弱或没有时 MV 能落下来替换占位，取流失败 6 小时后重试）；锁屏/播放页元素动态看不见（火焰/海浪识别放宽、遮罩扩张与位移大幅提升、粒子减为少量火星、缓存升级强制重渲）。\n优化：动态封面优先级定版为真动态封面 > AI 预生成库 > AI 现生成 > MV 高光循环 > 封面元素扭曲 > 空间场景 > 静态封面，端侧扭曲保留兜底。\n新增：AI 动态封面双路线（预生成库免费按歌手与专辑匹配下载、默认开；现生成接万相/海螺图生视频接口、用自己的 Key、每张专辑只生成一次并缓存、默认关，Key 只存本机钥匙串）；彩虹进度环（灵动岛展开/收起与播放页封面外围环形彩虹进度，设置可分别开关）。\n猫乐基于 Heartbeat 二次开发，并借鉴 Coda 等开源项目，许可证与归属保留。未签名 IPA（build 102，12,111,348 字节，SHA256 ceb4e2292c5e004c462bae70e27fca37c5ac0ad3839d0c19e9b68231d21855e3），iOS 16.0 起，需要自备证书签名后安装。非官方应用，仅供个人学习交流。",
+          "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.1.1/maoyue-1.1.1-unsigned.ipa",
+          "size": 12111348
         }
       ]
     },
