@@ -2,7 +2,7 @@
   "source": {
     "name": "一下软件源",
     "identifier": "com.yixia.source",
-    "sourceURL": "https://raw.githubusercontent.com/laimao570/yixia-source/main/source.json",
+    "sourceURL": "https://raw.githubusercontent.com/laimao570/laimao-source/main/source.json",
     "sourceicon": "https://raw.githubusercontent.com/laimao570/dou-yixia/main/dou-yixia/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
     "message": "一下软件源：猫抖、猫抖 for iOS15、猫果、猫乐、Loon统一订阅，只保留各应用最新版。安装包来自各仓库 GitHub Releases，为未签名 IPA，需要自备证书签名后安装。非官方应用，仅供个人学习交流。"
   },
