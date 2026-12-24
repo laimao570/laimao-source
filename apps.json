@@ -62,25 +62,26 @@
       "name": "猫乐",
       "bundleIdentifier": "com.maoyue.app",
       "type": "1",
-      "version": "1.1.7",
-      "versionDate": "2026-12-24T10:48:21Z",
-      "versionDescription": "猫乐 1.1.7\n新增：迷你条左右滑动切歌；歌词海报分享；副歌直达标记；锁屏歌词氛围光晕；双人合唱左右分列；睡眠定时渐弱停播；AMLL 社区逐词歌词补全；交叉淡化与响度均衡；罗马音/假名副行；画中画悬浮歌词；跳过静音与无缝播放；波形进度条；自定义音源按测速一键排序。\n优化：关于页品牌化美化；歌词简繁跟随歌曲本身（简体歌简体、繁体歌繁体，不强制转换）；官方动态封面按封面海报匹配、尊重官方版本，原版不再串重录版动态。\n修复：无官方动态时锁屏歌词列迟到近一分钟（歌词层先行、官方并行查找迟到升级）；歌手行长句尾巴被截断（分段完整显示）；JS 音源文件无法导入；小组件拉进度条歌词跟不上；灵动岛点按跳别的软件。\n致谢：基于 Heartbeat 二次开发，并借鉴 Coda、mihua17/Coda、zhay1/Coda-Public、Musify、Spotube、MeloX、AMLL 等开源项目思路，许可证与归属保留。\n未签名 IPA（build 108，12,588,795 字节，SHA256 499d769705b5e5deb0fd8e8c9d1e31edbe83128269fcb6a55bf11ba951dd9bd0），iOS 16.0 起，需要自备证书签名后安装。非官方应用，仅供个人学习交流。",
+      "version": "1.1.8",
+      "versionDate": "2026-12-24T12:00:00Z",
+      "versionDescription": "猫乐 1.1.8\n修复：JS 音源无法导入（学落雪桌面/安卓与 MusicFree：后台异步读取、脚本逐个串行初始化、补齐 atob/btoa/TextEncoder/URL/zlib 桌面全局）；锁屏封面歌词依旧无（迟到段不再丢弃、立即挂载，加挂载诊断）；灵动岛点按跳别的软件（音频会话显式激活+播放归属心跳重申）。\n优化：波形进度条进页即跟着音乐节奏跳动，不再先正常条后变波形。\n致谢：基于 Heartbeat 二次开发，并借鉴 Coda、lx-music-desktop、MusicFree 等开源项目思路，许可证与归属保留。\n未签名 IPA（build 109，12,609,208 字节，SHA256 32959b295db464f6bb31139603cf737d6ca03de2455760473f6c7fdccea12dd9），iOS 16.0 起，需要自备证书签名后安装。非官方应用，仅供个人学习交流。",
       "subtitle": "多平台原生音乐客户端 · 真动态封面与锁屏动态封面",
       "localizedDescription": "猫乐：基于 Heartbeat 二次开发的原生 SwiftUI 音乐客户端，支持网易云音乐、QQ 音乐、酷狗音乐、汽水音乐与波点音乐，各平台能力不同。锁屏两层动态封面：官方动态封面、虚化封面加歌词列（带翻译）；播放页官方 MV 完整播放；桌面小组件点封面切大海报。安装包为未签名 IPA，需要用自己的证书签名后安装。仅供个人学习交流。",
       "lock": "0",
-      "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.1.7/maoyue-1.1.7-unsigned.ipa",
+      "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.1.8/maoyue-1.1.8-unsigned.ipa",
       "isLanZouCloud": "0",
       "iconURL": "https://raw.githubusercontent.com/laimao570/maoyue/main/docs/assets/icon.png",
       "tintColor": "1A6EE0",
-      "size": "12588795",
+      "size": 12609208,
       "developerName": "laimao570",
       "versions": [
         {
-          "version": "1.1.7",
+          "version": "1.1.8",
           "date": "2026-12-24T10:48:21Z",
           "localizedDescription": "猫乐 1.1.7\n新增：迷你条左右滑动切歌；歌词海报分享；副歌直达标记；锁屏歌词氛围光晕；双人合唱左右分列；睡眠定时渐弱停播；AMLL 社区逐词歌词补全；交叉淡化与响度均衡；罗马音/假名副行；画中画悬浮歌词；跳过静音与无缝播放；波形进度条；自定义音源按测速一键排序。\n优化：关于页品牌化美化；歌词简繁跟随歌曲本身（简体歌简体、繁体歌繁体，不强制转换）；官方动态封面按封面海报匹配、尊重官方版本，原版不再串重录版动态。\n修复：无官方动态时锁屏歌词列迟到近一分钟（歌词层先行、官方并行查找迟到升级）；歌手行长句尾巴被截断（分段完整显示）；JS 音源文件无法导入；小组件拉进度条歌词跟不上；灵动岛点按跳别的软件。\n致谢：基于 Heartbeat 二次开发，并借鉴 Coda、mihua17/Coda、zhay1/Coda-Public、Musify、Spotube、MeloX、AMLL 等开源项目思路，许可证与归属保留。\n未签名 IPA（build 108，12,588,795 字节，SHA256 499d769705b5e5deb0fd8e8c9d1e31edbe83128269fcb6a55bf11ba951dd9bd0），iOS 16.0 起，需要自备证书签名后安装。非官方应用，仅供个人学习交流。",
-          "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.1.7/maoyue-1.1.7-unsigned.ipa",
-          "size": 12588795
+          "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.1.8/maoyue-1.1.8-unsigned.ipa",
+          "size": 12609208,
+          "versionDescription": "猫乐 1.1.8\n修复：JS 音源无法导入（学落雪桌面/安卓与 MusicFree：后台异步读取、脚本逐个串行初始化、补齐 atob/btoa/TextEncoder/URL/zlib 桌面全局）；锁屏封面歌词依旧无（迟到段不再丢弃、立即挂载，加挂载诊断）；灵动岛点按跳别的软件（音频会话显式激活+播放归属心跳重申）。\n优化：波形进度条进页即跟着音乐节奏跳动，不再先正常条后变波形。\n致谢：基于 Heartbeat 二次开发，并借鉴 Coda、lx-music-desktop、MusicFree 等开源项目思路，许可证与归属保留。\n未签名 IPA（build 109，12,609,208 字节，SHA256 32959b295db464f6bb31139603cf737d6ca03de2455760473f6c7fdccea12dd9），iOS 16.0 起，需要自备证书签名后安装。非官方应用，仅供个人学习交流。"
         }
       ]
     },
