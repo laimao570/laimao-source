@@ -90,25 +90,25 @@
       "name": "猫乐",
       "bundleIdentifier": "com.maoyue.app",
       "type": "1",
-      "version": "1.1.5",
-      "versionDate": "2026-12-24T04:47:00Z",
-      "versionDescription": "猫乐 1.1.5\n新增：锁屏系统卡歌手行显示歌词，播放时逐句显示当前歌词句、没歌词或暂停恢复歌手（设置开关默认开）；自定义音源「全部节点测速」总按钮，一次测全部已启用音源并汇总；切换音质改播放页快捷浮层，不再弹 sheet。\n优化：自定义音源改二级菜单，设置主页只留一行入口；锁屏去掉黑卡与灵动岛、封面外围彩虹进度环，恢复系统播放卡片；锁屏不再全屏封面，只挂方形动态封面。\n修复：锁屏歌词封面进度不匹配、易乱跳，改为方形 8 秒分段准时挂载、迟到段丢弃重排。\n致谢：基于 Heartbeat 二次开发，并借鉴 Coda、mihua17/Coda、zhay1/Coda-Public 等开源项目思路，许可证与归属保留。\n未签名 IPA（build 106，12,317,511 字节，SHA256 1fbb123621204d31da64e981896dc963cfd060cf497f7b83b3d7c69944f8f064），iOS 16.0 起，需要自备证书签名后安装。非官方应用，仅供个人学习交流。",
+      "version": "1.1.6",
+      "versionDate": "2026-12-24T07:36:05Z",
+      "versionDescription": "猫乐 1.1.6\n新增：锁屏封面歌词列（Apple Music 式多行排布、当前句大字逐字点亮、整列平滑上滚），外语歌每句中文译文跟在原文下方，播放页翻译按钮常驻左下；桌面小组件点封面切大海报（封面铺满、歌名歌词浮层），再点切回。\n优化：锁屏只剩两层——官方动态封面、虚化原封面加歌词列；官方 MV 完整播放只保留在播放页。\n修复：锁屏官方动态与歌词封面消失（恢复竖版 3:4 挂载，方形官方动态转竖版虚化填充不裁不拉伸，点按封面展开全屏）；桌面小组件切歌跟不上（切歌立即发布、刷新合并，一首歌约两次刷新）。\n致谢：基于 Heartbeat 二次开发，并借鉴 Coda、mihua17/Coda、zhay1/Coda-Public 等开源项目思路，许可证与归属保留。\n未签名 IPA（build 107，12,362,980 字节，SHA256 4ca47d0dab959cc194f9d929a75e247b09276010ccd20966d39d913e2ab8d585），iOS 16.0 起，需要自备证书签名后安装。非官方应用，仅供个人学习交流。",
       "subtitle": "多平台原生音乐客户端 · 真动态封面与锁屏动态封面",
-      "localizedDescription": "猫乐：基于 Heartbeat 二次开发的原生 SwiftUI 音乐客户端，支持网易云音乐、QQ 音乐、酷狗音乐、汽水音乐与波点音乐，各平台能力不同。动态封面三层：官方动态封面、官方 MV 完整播放、动态歌词封面；锁屏系统卡歌手行显示歌词。安装包为未签名 IPA，需要用自己的证书签名后安装。仅供个人学习交流。",
+      "localizedDescription": "猫乐：基于 Heartbeat 二次开发的原生 SwiftUI 音乐客户端，支持网易云音乐、QQ 音乐、酷狗音乐、汽水音乐与波点音乐，各平台能力不同。锁屏两层动态封面：官方动态封面、虚化封面加歌词列（带翻译）；播放页官方 MV 完整播放；桌面小组件点封面切大海报。安装包为未签名 IPA，需要用自己的证书签名后安装。仅供个人学习交流。",
       "lock": "0",
-      "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.1.5/maoyue-1.1.5-unsigned.ipa",
+      "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.1.6/maoyue-1.1.6-unsigned.ipa",
       "isLanZouCloud": "0",
       "iconURL": "https://raw.githubusercontent.com/laimao570/maoyue/main/docs/assets/icon.png",
       "tintColor": "1A6EE0",
-      "size": "12317511",
+      "size": "12362980",
       "developerName": "laimao570",
       "versions": [
         {
-          "version": "1.1.5",
-          "date": "2026-12-24T04:47:00Z",
-          "localizedDescription": "猫乐 1.1.5\n新增：锁屏系统卡歌手行显示歌词，播放时逐句显示当前歌词句、没歌词或暂停恢复歌手（设置开关默认开）；自定义音源「全部节点测速」总按钮，一次测全部已启用音源并汇总；切换音质改播放页快捷浮层，不再弹 sheet。\n优化：自定义音源改二级菜单，设置主页只留一行入口；锁屏去掉黑卡与灵动岛、封面外围彩虹进度环，恢复系统播放卡片；锁屏不再全屏封面，只挂方形动态封面。\n修复：锁屏歌词封面进度不匹配、易乱跳，改为方形 8 秒分段准时挂载、迟到段丢弃重排。\n致谢：基于 Heartbeat 二次开发，并借鉴 Coda、mihua17/Coda、zhay1/Coda-Public 等开源项目思路，许可证与归属保留。\n未签名 IPA（build 106，12,317,511 字节，SHA256 1fbb123621204d31da64e981896dc963cfd060cf497f7b83b3d7c69944f8f064），iOS 16.0 起，需要自备证书签名后安装。非官方应用，仅供个人学习交流。",
-          "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.1.5/maoyue-1.1.5-unsigned.ipa",
-          "size": 12317511
+          "version": "1.1.6",
+          "date": "2026-12-24T07:36:05Z",
+          "localizedDescription": "猫乐 1.1.6\n新增：锁屏封面歌词列（Apple Music 式多行排布、当前句大字逐字点亮、整列平滑上滚），外语歌每句中文译文跟在原文下方，播放页翻译按钮常驻左下；桌面小组件点封面切大海报（封面铺满、歌名歌词浮层），再点切回。\n优化：锁屏只剩两层——官方动态封面、虚化原封面加歌词列；官方 MV 完整播放只保留在播放页。\n修复：锁屏官方动态与歌词封面消失（恢复竖版 3:4 挂载，方形官方动态转竖版虚化填充不裁不拉伸，点按封面展开全屏）；桌面小组件切歌跟不上（切歌立即发布、刷新合并，一首歌约两次刷新）。\n致谢：基于 Heartbeat 二次开发，并借鉴 Coda、mihua17/Coda、zhay1/Coda-Public 等开源项目思路，许可证与归属保留。\n未签名 IPA（build 107，12,362,980 字节，SHA256 4ca47d0dab959cc194f9d929a75e247b09276010ccd20966d39d913e2ab8d585），iOS 16.0 起，需要自备证书签名后安装。非官方应用，仅供个人学习交流。",
+          "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.1.6/maoyue-1.1.6-unsigned.ipa",
+          "size": 12362980
         }
       ]
     },
