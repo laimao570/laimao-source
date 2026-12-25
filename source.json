@@ -4,7 +4,7 @@
   "sourceURL": "https://raw.githubusercontent.com/laimao570/laimao-source/main/source.json",
   "sourceicon": "https://avatars.githubusercontent.com/u/350686935?v=4",
   "iconURL": "https://avatars.githubusercontent.com/u/350686935?v=4",
-  "message": "赖猫软件源：猫抖、猫抖 for iOS15、猫果、猫乐、音理、Loon统一订阅，只保留各应用最新版。安装包来自各仓库 GitHub Releases，为未签名 IPA，需要自备证书签名后安装。非官方应用，仅供个人学习交流。",
+  "message": "赖猫软件源：猫抖、猫抖 for iOS15、猫果、猫乐、音理、Loon、VocaLume统一订阅，只保留各应用最新版。安装包来自各仓库 GitHub Releases，为未签名 IPA，需要自备证书签名后安装。非官方应用，仅供个人学习交流。",
   "payURL": "",
   "unlockURL": "",
   "apps": [
@@ -161,6 +161,32 @@
           "localizedDescription": "音理 1.0.0 首版发布。\n新增：本地媒体库（布局一/二/三）、歌单、逐字歌词、情绪波形、均衡器与音效、下载缓存、同步备份、一起听、小组件与灵动岛。\n新增：在线源接口链路（网易云/QQ 音乐/哔哩哔哩/YouTube Music/Navidrome，待账号真机验证）、洛雪音源导入、跨源兜底。\niOS 17+，未签名 IPA，需要自行签名安装。借鉴并基于 NeriPlayer 二次开发，GPL-3.0。",
           "downloadURL": "https://github.com/laimao570/neriplayer-ios/releases/download/v1.0.0/neriplayer-1.0.0-unsigned.ipa",
           "size": 2847085
+        }
+      ]
+    },
+    {
+      "name": "VocaLume",
+      "bundleIdentifier": "org.jtl.vocalume.iphone",
+      "type": "1",
+      "version": "0.1.0",
+      "versionDate": "2026-12-24T23:38:00Z",
+      "versionDescription": "VocaLume 0.1.0 iPhone 版（非官方）\n新增：日语实时字幕（Haas-ja 本地识别）+ PLaMo 3 本地翻译，文字翻译与即时字幕双模式，音频与文字都在手机本地处理。\n首次使用在 App 内下载模型合计约 925MB。iOS 18 起，仅 iPhone。未签名 IPA，需要自行签名安装。借鉴 VocaLume（Clark / 4yuying）二次开发打包，非官方版本，仅供非商业学习交流。",
+      "subtitle": "日语实时字幕 + 本地翻译 · 非官方 iPhone 版",
+      "localizedDescription": "VocaLume iPhone 版：日语语音实时转字幕并本地翻译，另有文字翻译模式，模型在手机本地运行。Based on VocaLume by Clark (4yuying) — https://github.com/4yuying/VocaLume。非官方版本，借鉴上游二次开发打包；首次下载模型约 925MB，iOS 18 起。安装包为未签名 IPA，需要用自己的证书签名后安装。仅供非商业学习交流。",
+      "lock": "0",
+      "downloadURL": "https://github.com/laimao570/VocaLume/releases/download/v0.1.0/VocaLume-0.1.0-unsigned.ipa",
+      "isLanZouCloud": "0",
+      "iconURL": "https://raw.githubusercontent.com/laimao570/VocaLume/main/docs/brand/VocaLume-icon-original.png",
+      "tintColor": "2563EB",
+      "size": "3234544",
+      "developerName": "Clark (4yuying)",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-24T23:38:00Z",
+          "localizedDescription": "VocaLume 0.1.0 iPhone 版（非官方）\n新增：日语实时字幕（Haas-ja 本地识别）+ PLaMo 3 本地翻译，文字翻译与即时字幕双模式，音频与文字都在手机本地处理。\n首次使用在 App 内下载模型合计约 925MB。iOS 18 起，仅 iPhone。未签名 IPA，需要自行签名安装。借鉴 VocaLume（Clark / 4yuying）二次开发打包，非官方版本，仅供非商业学习交流。",
+          "downloadURL": "https://github.com/laimao570/VocaLume/releases/download/v0.1.0/VocaLume-0.1.0-unsigned.ipa",
+          "size": 3234544
         }
       ]
     }
