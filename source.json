@@ -142,25 +142,25 @@
       "name": "音理",
       "bundleIdentifier": "com.neriplayer.ios",
       "type": "1",
-      "version": "1.0.3",
-      "versionDate": "2026-12-25T02:56:42Z",
-      "versionDescription": "音理 1.0.3。\n修复：扫码登录按猫乐已验证机制重写（网易 eapi 加密、QQ 全链换 musickey、哔哩 Cookie 正确解析），过期可点按重生成，失败显示原因。\n优化：UI 细节、封面缓存、歌词五源竞速、下一首预加载、搜索缓存与骨架屏、导入音源体验。\niOS 17+，未签名 IPA，需要自行签名安装。借鉴并基于 NeriPlayer 二次开发，GPL-3.0。",
+      "version": "1.0.4",
+      "versionDate": "2026-12-25T04:40:00Z",
+      "versionDescription": "音理 1.0.4。\n修复：封面 http 地址被 iOS 拦截（统一升级 https+ATS 例外）；歌词点歌即并行抓取、超时放宽加串行兜底；点歌闪退审计修复；导入音源改文件拷贝选择、握手只提示不拦截、编码兼容。\niOS 17+，未签名 IPA，需要自行签名安装。借鉴并基于 NeriPlayer 二次开发，GPL-3.0。",
       "subtitle": "多源音乐播放器 · 逐字歌词 / 均衡器 / 一起听",
       "localizedDescription": "音理：多源音乐播放器。本地媒体库、逐字歌词、情绪波形、均衡器、一起听、小组件与灵动岛，iOS 17 起。安装包为未签名 IPA，需要用自己的证书签名后安装。借鉴并基于 NeriPlayer 二次开发，GPL-3.0。",
       "lock": "0",
-      "downloadURL": "https://github.com/laimao570/neriplayer-ios/releases/download/v1.0.3/neriplayer-1.0.3-unsigned.ipa",
+      "downloadURL": "https://github.com/laimao570/neriplayer-ios/releases/download/v1.0.4/neriplayer-1.0.4-unsigned.ipa",
       "isLanZouCloud": "0",
       "iconURL": "https://avatars.githubusercontent.com/u/350686935?v=4",
       "tintColor": "5B5BD6",
-      "size": "3702322",
+      "size": "3717197",
       "developerName": "laimao570",
       "versions": [
         {
-          "version": "1.0.3",
-          "date": "2026-12-25T02:56:42Z",
-          "localizedDescription": "音理 1.0.3。\n修复：扫码登录按猫乐已验证机制重写（网易 eapi 加密、QQ 全链换 musickey、哔哩 Cookie 正确解析），过期可点按重生成，失败显示原因。\n优化：UI 细节、封面缓存、歌词五源竞速、下一首预加载、搜索缓存与骨架屏、导入音源体验。\niOS 17+，未签名 IPA，需要自行签名安装。借鉴并基于 NeriPlayer 二次开发，GPL-3.0。",
-          "downloadURL": "https://github.com/laimao570/neriplayer-ios/releases/download/v1.0.3/neriplayer-1.0.3-unsigned.ipa",
-          "size": 3702322
+          "version": "1.0.4",
+          "date": "2026-12-25T04:40:00Z",
+          "localizedDescription": "音理 1.0.4。\n修复：封面 http 地址被 iOS 拦截（统一升级 https+ATS 例外）；歌词点歌即并行抓取、超时放宽加串行兜底；点歌闪退审计修复；导入音源改文件拷贝选择、握手只提示不拦截、编码兼容。\niOS 17+，未签名 IPA，需要自行签名安装。借鉴并基于 NeriPlayer 二次开发，GPL-3.0。",
+          "downloadURL": "https://github.com/laimao570/neriplayer-ios/releases/download/v1.0.4/neriplayer-1.0.4-unsigned.ipa",
+          "size": 3717197
         }
       ]
     },
