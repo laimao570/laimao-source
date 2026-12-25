@@ -142,25 +142,25 @@
       "name": "音理",
       "bundleIdentifier": "com.neriplayer.ios",
       "type": "1",
-      "version": "1.0.4",
-      "versionDate": "2026-12-25T04:40:00Z",
-      "versionDescription": "音理 1.0.4。\n修复：封面 http 地址被 iOS 拦截（统一升级 https+ATS 例外）；歌词点歌即并行抓取、超时放宽加串行兜底；点歌闪退审计修复；导入音源改文件拷贝选择、握手只提示不拦截、编码兼容。\niOS 17+，未签名 IPA，需要自行签名安装。借鉴并基于 NeriPlayer 二次开发，GPL-3.0。",
+      "version": "1.0.5",
+      "versionDate": "2026-12-25T05:05:00Z",
+      "versionDescription": "音理 1.0.5。\n修复：歌词匹配错/都是繁体——多源不再先到先得，改按歌名/歌手/时长/版本词+歌词质量+简繁评分选最优，简体歌优先简体词、繁体歌优先繁体词，不强制转换，旧歌词缓存作废重抓；起播闪退——音效 Tap 挂载改主线程+代次作废、帧数钳制、预加载门控修复、恢复队列点播放再解析；安全模式整会话检测、升级不误报，真关音效/预加载/特效保播放。\niOS 17+，未签名 IPA，需要自行签名安装。借鉴并基于 NeriPlayer 二次开发，GPL-3.0。",
       "subtitle": "多源音乐播放器 · 逐字歌词 / 均衡器 / 一起听",
       "localizedDescription": "音理：多源音乐播放器。本地媒体库、逐字歌词、情绪波形、均衡器、一起听、小组件与灵动岛，iOS 17 起。安装包为未签名 IPA，需要用自己的证书签名后安装。借鉴并基于 NeriPlayer 二次开发，GPL-3.0。",
       "lock": "0",
-      "downloadURL": "https://github.com/laimao570/neriplayer-ios/releases/download/v1.0.4/neriplayer-1.0.4-unsigned.ipa",
+      "downloadURL": "https://github.com/laimao570/neriplayer-ios/releases/download/v1.0.5/neriplayer-1.0.5-unsigned.ipa",
       "isLanZouCloud": "0",
       "iconURL": "https://avatars.githubusercontent.com/u/350686935?v=4",
       "tintColor": "5B5BD6",
-      "size": "3717197",
+      "size": "3729356",
       "developerName": "laimao570",
       "versions": [
         {
-          "version": "1.0.4",
-          "date": "2026-12-25T04:40:00Z",
-          "localizedDescription": "音理 1.0.4。\n修复：封面 http 地址被 iOS 拦截（统一升级 https+ATS 例外）；歌词点歌即并行抓取、超时放宽加串行兜底；点歌闪退审计修复；导入音源改文件拷贝选择、握手只提示不拦截、编码兼容。\niOS 17+，未签名 IPA，需要自行签名安装。借鉴并基于 NeriPlayer 二次开发，GPL-3.0。",
-          "downloadURL": "https://github.com/laimao570/neriplayer-ios/releases/download/v1.0.4/neriplayer-1.0.4-unsigned.ipa",
-          "size": 3717197
+          "version": "1.0.5",
+          "date": "2026-12-25T05:05:00Z",
+          "localizedDescription": "音理 1.0.5。\n修复：歌词匹配错/都是繁体——多源不再先到先得，改按歌名/歌手/时长/版本词+歌词质量+简繁评分选最优，简体歌优先简体词、繁体歌优先繁体词，不强制转换，旧歌词缓存作废重抓；起播闪退——音效 Tap 挂载改主线程+代次作废、帧数钳制、预加载门控修复、恢复队列点播放再解析；安全模式整会话检测、升级不误报，真关音效/预加载/特效保播放。\niOS 17+，未签名 IPA，需要自行签名安装。借鉴并基于 NeriPlayer 二次开发，GPL-3.0。",
+          "downloadURL": "https://github.com/laimao570/neriplayer-ios/releases/download/v1.0.5/neriplayer-1.0.5-unsigned.ipa",
+          "size": 3729356
         }
       ]
     },
