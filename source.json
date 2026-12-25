@@ -142,25 +142,25 @@
       "name": "音理",
       "bundleIdentifier": "com.neriplayer.ios",
       "type": "1",
-      "version": "1.0.0",
-      "versionDate": "2026-12-24T17:23:57Z",
-      "versionDescription": "音理 1.0.0 首版发布。\n新增：本地媒体库（布局一/二/三）、歌单、逐字歌词、情绪波形、均衡器与音效、下载缓存、同步备份、一起听、小组件与灵动岛。\n新增：在线源接口链路（网易云/QQ 音乐/哔哩哔哩/YouTube Music/Navidrome，待账号真机验证）、洛雪音源导入、跨源兜底。\niOS 17+，未签名 IPA，需要自行签名安装。借鉴并基于 NeriPlayer 二次开发，GPL-3.0。",
+      "version": "1.0.1",
+      "versionDate": "2026-12-25T01:29:13Z",
+      "versionDescription": "音理 1.0.1。\n优化：界面按原版 NeriPlayer 还原，图标换原版；封面缓存、播放可靠性、搜索歌词失败可见、空状态与触感打磨。\n修复：在线封面不显示、切歌串歌、搜索歌词空白无声。\niOS 17+，未签名 IPA，需要自行签名安装。借鉴并基于 NeriPlayer 二次开发，GPL-3.0。",
       "subtitle": "多源音乐播放器 · 逐字歌词 / 均衡器 / 一起听",
       "localizedDescription": "音理：多源音乐播放器。本地媒体库、逐字歌词、情绪波形、均衡器、一起听、小组件与灵动岛，iOS 17 起。安装包为未签名 IPA，需要用自己的证书签名后安装。借鉴并基于 NeriPlayer 二次开发，GPL-3.0。",
       "lock": "0",
-      "downloadURL": "https://github.com/laimao570/neriplayer-ios/releases/download/v1.0.0/neriplayer-1.0.0-unsigned.ipa",
+      "downloadURL": "https://github.com/laimao570/neriplayer-ios/releases/download/v1.0.1/neriplayer-1.0.1-unsigned.ipa",
       "isLanZouCloud": "0",
       "iconURL": "https://avatars.githubusercontent.com/u/350686935?v=4",
       "tintColor": "5B5BD6",
-      "size": "2847085",
+      "size": "3083906",
       "developerName": "laimao570",
       "versions": [
         {
-          "version": "1.0.0",
-          "date": "2026-12-24T17:23:57Z",
-          "localizedDescription": "音理 1.0.0 首版发布。\n新增：本地媒体库（布局一/二/三）、歌单、逐字歌词、情绪波形、均衡器与音效、下载缓存、同步备份、一起听、小组件与灵动岛。\n新增：在线源接口链路（网易云/QQ 音乐/哔哩哔哩/YouTube Music/Navidrome，待账号真机验证）、洛雪音源导入、跨源兜底。\niOS 17+，未签名 IPA，需要自行签名安装。借鉴并基于 NeriPlayer 二次开发，GPL-3.0。",
-          "downloadURL": "https://github.com/laimao570/neriplayer-ios/releases/download/v1.0.0/neriplayer-1.0.0-unsigned.ipa",
-          "size": 2847085
+          "version": "1.0.1",
+          "date": "2026-12-25T01:29:13Z",
+          "localizedDescription": "音理 1.0.1。\n优化：界面按原版 NeriPlayer 还原，图标换原版；封面缓存、播放可靠性、搜索歌词失败可见、空状态与触感打磨。\n修复：在线封面不显示、切歌串歌、搜索歌词空白无声。\niOS 17+，未签名 IPA，需要自行签名安装。借鉴并基于 NeriPlayer 二次开发，GPL-3.0。",
+          "downloadURL": "https://github.com/laimao570/neriplayer-ios/releases/download/v1.0.1/neriplayer-1.0.1-unsigned.ipa",
+          "size": 3083906
         }
       ]
     },
