@@ -62,25 +62,25 @@
       "name": "猫乐",
       "bundleIdentifier": "com.maoyue.app",
       "type": "1",
-      "version": "1.2.2",
-      "versionDate": "2026-12-25T03:45:00Z",
-      "versionDescription": "猫乐 1.2.2\n新增：账号管理卡片堆叠放置，点露出边缘浮到最上面并切换账号；设置二级菜单收纳关于（去分组标题、去功能亮点，单卡片列表）；设置 UI 整体美化，排列不变。\n修复：锁屏歌词分段持续推进（稀疏帧、超时看门狗、减少整表重写、诊断分段计数）；小组件跟上切歌/seek/长歌续排；播放闪退审计修复 17 处。\n优化：找源速度（错峰缩短、探活分级、好地址缓存、下一首预热），竞速完整性不变。\n未签名 IPA，需要自行签名安装。非官方应用，仅供个人学习交流。",
+      "version": "1.2.3",
+      "versionDate": "2026-12-25T05:40:00Z",
+      "versionDescription": "猫乐 1.2.3\n优化：账号卡片改为平行错位堆叠（品牌色渐变、透视光影，点露出边缘弹簧浮到最上面）；切歌提速，下一首提前预加载到备用播放器，手动切歌直接换已备好的播放器不再冷启动找源；副歌高潮点标记换成蓝色光晕竖线；界面整体美化，功能排列不变；锁屏封面歌词列停用省电，保留官方动态封面与系统卡歌手行歌词。\n修复：封面海报糊，播放页封面请求升至 1536px，五平台按各自 CDN 尺寸档位取高清图，缓存小图不再锁死海报。\n未签名 IPA，需要自行签名安装。非官方应用，仅供个人学习交流。",
       "subtitle": "多平台原生音乐客户端 · 真动态封面与锁屏动态封面",
-      "localizedDescription": "猫乐：基于 Heartbeat 二次开发的原生 SwiftUI 音乐客户端，支持网易云音乐、QQ 音乐、酷狗音乐、汽水音乐与波点音乐，各平台能力不同。锁屏两层动态封面：官方动态封面、虚化封面加歌词列（带翻译）；播放页官方 MV 完整播放；桌面小组件点封面切大海报。安装包为未签名 IPA，需要用自己的证书签名后安装。仅供个人学习交流。",
+      "localizedDescription": "猫乐：基于 Heartbeat 二次开发的原生 SwiftUI 音乐客户端，支持网易云音乐、QQ 音乐、酷狗音乐、汽水音乐与波点音乐，各平台能力不同。锁屏官方动态封面，没有官方动态时静态封面加系统卡歌手行歌词；播放页官方 MV 完整播放；桌面小组件点封面切大海报。安装包为未签名 IPA，需要用自己的证书签名后安装。仅供个人学习交流。",
       "lock": "0",
-      "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.2.2/maoyue-1.2.2-unsigned.ipa",
+      "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.2.3/maoyue-1.2.3-unsigned.ipa",
       "isLanZouCloud": "0",
       "iconURL": "https://raw.githubusercontent.com/laimao570/maoyue/main/docs/assets/icon.png",
       "tintColor": "1A6EE0",
-      "size": "13159371",
+      "size": "13054360",
       "developerName": "laimao570",
       "versions": [
         {
-          "version": "1.2.2",
-          "date": "2026-12-25T03:45:00Z",
-          "localizedDescription": "猫乐 1.2.2\n新增：账号管理卡片堆叠放置，点露出边缘浮到最上面并切换账号；设置二级菜单收纳关于（去分组标题、去功能亮点，单卡片列表）；设置 UI 整体美化，排列不变。\n修复：锁屏歌词分段持续推进（稀疏帧、超时看门狗、减少整表重写、诊断分段计数）；小组件跟上切歌/seek/长歌续排；播放闪退审计修复 17 处。\n优化：找源速度（错峰缩短、探活分级、好地址缓存、下一首预热），竞速完整性不变。\n未签名 IPA，需要自行签名安装。非官方应用，仅供个人学习交流。",
-          "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.2.2/maoyue-1.2.2-unsigned.ipa",
-          "size": 13159371
+          "version": "1.2.3",
+          "date": "2026-12-25T05:40:00Z",
+          "localizedDescription": "猫乐 1.2.3\n优化：账号卡片改为平行错位堆叠（品牌色渐变、透视光影，点露出边缘弹簧浮到最上面）；切歌提速，下一首提前预加载到备用播放器，手动切歌直接换已备好的播放器不再冷启动找源；副歌高潮点标记换成蓝色光晕竖线；界面整体美化，功能排列不变；锁屏封面歌词列停用省电，保留官方动态封面与系统卡歌手行歌词。\n修复：封面海报糊，播放页封面请求升至 1536px，五平台按各自 CDN 尺寸档位取高清图，缓存小图不再锁死海报。\n未签名 IPA，需要自行签名安装。非官方应用，仅供个人学习交流。",
+          "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.2.3/maoyue-1.2.3-unsigned.ipa",
+          "size": 13054360
         }
       ]
     },
