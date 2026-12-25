@@ -64,25 +64,25 @@
       "name": "猫果",
       "bundleIdentifier": "com.maoguo.app",
       "type": "1",
-      "version": "1.1.2",
-      "versionDate": "2026-12-25T03:20:23Z",
-      "versionDescription": "## 新增\n- 设置新增「签名服务」：填自部署 openhongguo-signer 地址和 token（token 存钥匙串），保存时探活（/ready + token 校验），清空即停用。\n- 播放兜底接通：现有链路取播放地址失败且已配置签名服务时，自动改用 openhongguo SDK + 签名服务取播放地址；成功后 30 分钟内优先签名服务，签名服务连不上退回原错误。\n\n## 优化\n- 编译机器改回 xcode-27（代码用了 iOS 27 API，Intel + Xcode 26.6 编不过）。\n\n未签名 IPA（build 13，9,176,649 字节，SHA256 cc458e17fe8e539638981798a351b294ee29bfa2de4e355ad07e92fec58825ec），iOS 18.4 起，需要自备证书签名。数据来自红果平台接口（非官方），接口随时可能失效。GPL-3.0 开源，基于 GuoDuo 二次开发，签名服务借鉴开心果 / openhongguo。",
+      "version": "1.1.1",
+      "versionDate": "2026-12-23T10:47:38Z",
+      "versionDescription": "## 优化\n- 今日热播 Top 10 去掉压封面的巨型描边数字，改左上角小排名徽章（1-3 金银铜、其余玻璃），封面完整显示，下方补剧名与集数/热度，与其他海报行同宽同间距；布局一/二/三统一同一套徽章。\n\n未签名 IPA（build 12，5,765,801 字节，SHA256 8ee4c2f667e28de51158ea04e3fd94763cca2b3622cd37fa19f78b31f5ea34a9），iOS 18.4 起，需要自备证书签名。数据来自红果平台接口（非官方），接口随时可能失效。GPL-3.0 开源，基于 GuoDuo 二次开发。",
       "subtitle": "原生 SwiftUI 红果短剧客户端，三布局首页，适配折叠屏与 iPad",
       "localizedDescription": "猫果：基于 GuoDuo 二次开发的红果短剧客户端（非官方），原生 SwiftUI，布局一 / 布局二 / 布局三首页，适配 iPhone Duo 折叠屏、iPad 与普通 iPhone。数据来自红果平台接口（非官方）。安装包为未签名 IPA，需要用自己的证书签名。仅供个人学习交流。",
       "lock": "0",
-      "downloadURL": "https://github.com/laimao570/maoguo/releases/download/v1.1.2/maoguo-1.1.2-unsigned.ipa",
+      "downloadURL": "https://github.com/laimao570/maoguo/releases/download/v1.1.1/maoguo-1.1.1-unsigned.ipa",
       "isLanZouCloud": "0",
       "iconURL": "https://raw.githubusercontent.com/laimao570/maoguo/main/docs/brand/app-icon.png",
       "tintColor": "1A6EE0",
-      "size": "9176649",
+      "size": "5765801",
       "developerName": "laimao570",
       "versions": [
         {
-          "version": "1.1.2",
-          "date": "2026-12-25T03:20:23Z",
-          "localizedDescription": "## 新增\n- 设置新增「签名服务」：填自部署 openhongguo-signer 地址和 token（token 存钥匙串），保存时探活（/ready + token 校验），清空即停用。\n- 播放兜底接通：现有链路取播放地址失败且已配置签名服务时，自动改用 openhongguo SDK + 签名服务取播放地址；成功后 30 分钟内优先签名服务，签名服务连不上退回原错误。\n\n## 优化\n- 编译机器改回 xcode-27（代码用了 iOS 27 API，Intel + Xcode 26.6 编不过）。\n\n未签名 IPA（build 13，9,176,649 字节，SHA256 cc458e17fe8e539638981798a351b294ee29bfa2de4e355ad07e92fec58825ec），iOS 18.4 起，需要自备证书签名。数据来自红果平台接口（非官方），接口随时可能失效。GPL-3.0 开源，基于 GuoDuo 二次开发，签名服务借鉴开心果 / openhongguo。",
-          "downloadURL": "https://github.com/laimao570/maoguo/releases/download/v1.1.2/maoguo-1.1.2-unsigned.ipa",
-          "size": 9176649
+          "version": "1.1.1",
+          "date": "2026-12-23T10:47:38Z",
+          "localizedDescription": "## 优化\n- 今日热播 Top 10 去掉压封面的巨型描边数字，改左上角小排名徽章（1-3 金银铜、其余玻璃），封面完整显示，下方补剧名与集数/热度，与其他海报行同宽同间距；布局一/二/三统一同一套徽章。\n\n未签名 IPA（build 12，5,765,801 字节，SHA256 8ee4c2f667e28de51158ea04e3fd94763cca2b3622cd37fa19f78b31f5ea34a9），iOS 18.4 起，需要自备证书签名。数据来自红果平台接口（非官方），接口随时可能失效。GPL-3.0 开源，基于 GuoDuo 二次开发。",
+          "downloadURL": "https://github.com/laimao570/maoguo/releases/download/v1.1.1/maoguo-1.1.1-unsigned.ipa",
+          "size": 5765801
         }
       ]
     },
@@ -90,25 +90,25 @@
       "name": "猫乐",
       "bundleIdentifier": "com.maoyue.app",
       "type": "1",
-      "version": "1.2.1",
-      "versionDate": "2026-12-25T02:31:55Z",
-      "versionDescription": "猫乐 1.2.1\n新增：Safari 极简胶囊底栏（左右圆形玻璃按钮推荐/音乐库+中央悬浮迷你播放胶囊，左右滑切页、胶囊左右滑切歌、上滑探索、下滑收缩）；设置外观组新增底栏滚动自动收缩（默认开）、底栏实时同步歌词（默认关）、双指长按快捷插件（默认开），原排列不动。\n修复：锁屏封面歌词再修（短段挂载、挂载前探针校验坏文件回退歌词层、整首仅剩余≤28秒升级、诊断计数定位）。\n未签名 IPA，需要自行签名安装。非官方应用，仅供个人学习交流。",
+      "version": "1.2.2",
+      "versionDate": "2026-12-25T03:45:00Z",
+      "versionDescription": "猫乐 1.2.2\n新增：账号管理卡片堆叠放置，点露出边缘浮到最上面并切换账号；设置二级菜单收纳关于（去分组标题、去功能亮点，单卡片列表）；设置 UI 整体美化，排列不变。\n修复：锁屏歌词分段持续推进（稀疏帧、超时看门狗、减少整表重写、诊断分段计数）；小组件跟上切歌/seek/长歌续排；播放闪退审计修复 17 处。\n优化：找源速度（错峰缩短、探活分级、好地址缓存、下一首预热），竞速完整性不变。\n未签名 IPA，需要自行签名安装。非官方应用，仅供个人学习交流。",
       "subtitle": "多平台原生音乐客户端 · 真动态封面与锁屏动态封面",
       "localizedDescription": "猫乐：基于 Heartbeat 二次开发的原生 SwiftUI 音乐客户端，支持网易云音乐、QQ 音乐、酷狗音乐、汽水音乐与波点音乐，各平台能力不同。锁屏两层动态封面：官方动态封面、虚化封面加歌词列（带翻译）；播放页官方 MV 完整播放；桌面小组件点封面切大海报。安装包为未签名 IPA，需要用自己的证书签名后安装。仅供个人学习交流。",
       "lock": "0",
-      "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.2.1/maoyue-1.2.1-unsigned.ipa",
+      "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.2.2/maoyue-1.2.2-unsigned.ipa",
       "isLanZouCloud": "0",
       "iconURL": "https://raw.githubusercontent.com/laimao570/maoyue/main/docs/assets/icon.png",
       "tintColor": "1A6EE0",
-      "size": "13100021",
+      "size": "13159371",
       "developerName": "laimao570",
       "versions": [
         {
-          "version": "1.2.1",
-          "date": "2026-12-25T02:31:55Z",
-          "localizedDescription": "猫乐 1.2.1\n新增：Safari 极简胶囊底栏（左右圆形玻璃按钮推荐/音乐库+中央悬浮迷你播放胶囊，左右滑切页、胶囊左右滑切歌、上滑探索、下滑收缩）；设置外观组新增底栏滚动自动收缩（默认开）、底栏实时同步歌词（默认关）、双指长按快捷插件（默认开），原排列不动。\n修复：锁屏封面歌词再修（短段挂载、挂载前探针校验坏文件回退歌词层、整首仅剩余≤28秒升级、诊断计数定位）。\n未签名 IPA，需要自行签名安装。非官方应用，仅供个人学习交流。",
-          "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.2.1/maoyue-1.2.1-unsigned.ipa",
-          "size": 13100021
+          "version": "1.2.2",
+          "date": "2026-12-25T03:45:00Z",
+          "localizedDescription": "猫乐 1.2.2\n新增：账号管理卡片堆叠放置，点露出边缘浮到最上面并切换账号；设置二级菜单收纳关于（去分组标题、去功能亮点，单卡片列表）；设置 UI 整体美化，排列不变。\n修复：锁屏歌词分段持续推进（稀疏帧、超时看门狗、减少整表重写、诊断分段计数）；小组件跟上切歌/seek/长歌续排；播放闪退审计修复 17 处。\n优化：找源速度（错峰缩短、探活分级、好地址缓存、下一首预热），竞速完整性不变。\n未签名 IPA，需要自行签名安装。非官方应用，仅供个人学习交流。",
+          "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.2.2/maoyue-1.2.2-unsigned.ipa",
+          "size": 13159371
         }
       ]
     },
