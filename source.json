@@ -90,25 +90,25 @@
       "name": "猫乐",
       "bundleIdentifier": "com.maoyue.app",
       "type": "1",
-      "version": "1.2.0",
-      "versionDate": "2026-12-24T18:10:24Z",
-      "versionDescription": "猫乐 1.2.0\n新增：设置页改版五大分组大卡片、左上快捷插件面板（常用入口/锁屏灵动岛车机/工具箱双列彩卡/维护诊断），原有设置项不丢。\n修复：JS 音源导入不了根治（换系统文档选择器多选、失败原因逐个可见+导入诊断）；锁屏封面歌词分段先行立即挂载、整首后台渲染升级，不再整首静态；VIP 歌音源全竞速不截断（全部脚本×六平台、官方第三方并行、地址探活拒试听、成功率学习），《一半一半》这类歌也能走完整版。\n未签名 IPA，需要自行签名安装。非官方应用，仅供个人学习交流。",
+      "version": "1.2.1",
+      "versionDate": "2026-12-25T02:31:55Z",
+      "versionDescription": "猫乐 1.2.1\n新增：Safari 极简胶囊底栏（左右圆形玻璃按钮推荐/音乐库+中央悬浮迷你播放胶囊，左右滑切页、胶囊左右滑切歌、上滑探索、下滑收缩）；设置外观组新增底栏滚动自动收缩（默认开）、底栏实时同步歌词（默认关）、双指长按快捷插件（默认开），原排列不动。\n修复：锁屏封面歌词再修（短段挂载、挂载前探针校验坏文件回退歌词层、整首仅剩余≤28秒升级、诊断计数定位）。\n未签名 IPA，需要自行签名安装。非官方应用，仅供个人学习交流。",
       "subtitle": "多平台原生音乐客户端 · 真动态封面与锁屏动态封面",
       "localizedDescription": "猫乐：基于 Heartbeat 二次开发的原生 SwiftUI 音乐客户端，支持网易云音乐、QQ 音乐、酷狗音乐、汽水音乐与波点音乐，各平台能力不同。锁屏两层动态封面：官方动态封面、虚化封面加歌词列（带翻译）；播放页官方 MV 完整播放；桌面小组件点封面切大海报。安装包为未签名 IPA，需要用自己的证书签名后安装。仅供个人学习交流。",
       "lock": "0",
-      "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.2.0/maoyue-1.2.0-unsigned.ipa",
+      "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.2.1/maoyue-1.2.1-unsigned.ipa",
       "isLanZouCloud": "0",
       "iconURL": "https://raw.githubusercontent.com/laimao570/maoyue/main/docs/assets/icon.png",
       "tintColor": "1A6EE0",
-      "size": "13055774",
+      "size": "13100021",
       "developerName": "laimao570",
       "versions": [
         {
-          "version": "1.2.0",
-          "date": "2026-12-24T18:10:24Z",
-          "localizedDescription": "猫乐 1.2.0\n新增：设置页改版五大分组大卡片、左上快捷插件面板（常用入口/锁屏灵动岛车机/工具箱双列彩卡/维护诊断），原有设置项不丢。\n修复：JS 音源导入不了根治（换系统文档选择器多选、失败原因逐个可见+导入诊断）；锁屏封面歌词分段先行立即挂载、整首后台渲染升级，不再整首静态；VIP 歌音源全竞速不截断（全部脚本×六平台、官方第三方并行、地址探活拒试听、成功率学习），《一半一半》这类歌也能走完整版。\n未签名 IPA，需要自行签名安装。非官方应用，仅供个人学习交流。",
-          "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.2.0/maoyue-1.2.0-unsigned.ipa",
-          "size": 13055774
+          "version": "1.2.1",
+          "date": "2026-12-25T02:31:55Z",
+          "localizedDescription": "猫乐 1.2.1\n新增：Safari 极简胶囊底栏（左右圆形玻璃按钮推荐/音乐库+中央悬浮迷你播放胶囊，左右滑切页、胶囊左右滑切歌、上滑探索、下滑收缩）；设置外观组新增底栏滚动自动收缩（默认开）、底栏实时同步歌词（默认关）、双指长按快捷插件（默认开），原排列不动。\n修复：锁屏封面歌词再修（短段挂载、挂载前探针校验坏文件回退歌词层、整首仅剩余≤28秒升级、诊断计数定位）。\n未签名 IPA，需要自行签名安装。非官方应用，仅供个人学习交流。",
+          "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.2.1/maoyue-1.2.1-unsigned.ipa",
+          "size": 13100021
         }
       ]
     },
