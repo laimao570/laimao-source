@@ -90,25 +90,25 @@
       "name": "猫乐",
       "bundleIdentifier": "com.maoyue.app",
       "type": "1",
-      "version": "1.2.4",
-      "versionDate": "2026-12-25T06:50:41Z",
-      "versionDescription": "猫乐 1.2.4\n优化：切歌提速三刀（音质门槛不变）——预热与预加载在飞的找源竞速改为单飞合并，手动切歌直接加入同一场竞速等结果，不再另起一场与预热抢脚本和网络；最高音质模式先查本地，已下载、歌曲缓存或已验证好地址缓存有顶档直接播不探网络，本地低一档时只并行探测比本地更高的档位；官方逐档探测改为错峰并行竞速，音质菜单、自定义音源各档探测与好地址探活也改并行，远程格式探测封顶不再挡住缓冲。\n未签名 IPA，需要自行签名安装。非官方应用，仅供个人学习交流。",
+      "version": "1.2.5",
+      "versionDate": "2026-12-25T09:20:33Z",
+      "versionDescription": "猫乐 1.2.5\n修复：锁屏官方动态加质量门槛，方形低清官方动态（码率低于约 700kbps 或边长低于 600px）直接不用，改显示完整封面加虚化背景装裱层，竖版与高码率方形官方动态照常；锁屏无官方动态时不再被系统放大裁切，改为完整封面加虚化暗化背景的竖版装裱层，查找期间先挂载、查到官方动态再原地升级，封面取图升到 1536px 保证清晰。\n未签名 IPA，需要自行签名安装。非官方应用，仅供个人学习交流。",
       "subtitle": "多平台原生音乐客户端 · 真动态封面与锁屏动态封面",
       "localizedDescription": "猫乐：基于 Heartbeat 二次开发的原生 SwiftUI 音乐客户端，支持网易云音乐、QQ 音乐、酷狗音乐、汽水音乐与波点音乐，各平台能力不同。锁屏官方动态封面，没有官方动态时静态封面加系统卡歌手行歌词；播放页官方 MV 完整播放；桌面小组件点封面切大海报。安装包为未签名 IPA，需要用自己的证书签名后安装。仅供个人学习交流。",
       "lock": "0",
-      "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.2.4/maoyue-1.2.4-unsigned.ipa",
+      "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.2.5/maoyue-1.2.5-unsigned.ipa",
       "isLanZouCloud": "0",
       "iconURL": "https://raw.githubusercontent.com/laimao570/maoyue/main/docs/assets/icon.png",
       "tintColor": "1A6EE0",
-      "size": "13124630",
+      "size": "13136037",
       "developerName": "laimao570",
       "versions": [
         {
-          "version": "1.2.4",
-          "date": "2026-12-25T06:50:41Z",
-          "localizedDescription": "猫乐 1.2.4\n优化：切歌提速三刀（音质门槛不变）——预热与预加载在飞的找源竞速改为单飞合并，手动切歌直接加入同一场竞速等结果，不再另起一场与预热抢脚本和网络；最高音质模式先查本地，已下载、歌曲缓存或已验证好地址缓存有顶档直接播不探网络，本地低一档时只并行探测比本地更高的档位；官方逐档探测改为错峰并行竞速，音质菜单、自定义音源各档探测与好地址探活也改并行，远程格式探测封顶不再挡住缓冲。\n未签名 IPA，需要自行签名安装。非官方应用，仅供个人学习交流。",
-          "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.2.4/maoyue-1.2.4-unsigned.ipa",
-          "size": 13124630
+          "version": "1.2.5",
+          "date": "2026-12-25T09:20:33Z",
+          "localizedDescription": "猫乐 1.2.5\n修复：锁屏官方动态加质量门槛，方形低清官方动态（码率低于约 700kbps 或边长低于 600px）直接不用，改显示完整封面加虚化背景装裱层，竖版与高码率方形官方动态照常；锁屏无官方动态时不再被系统放大裁切，改为完整封面加虚化暗化背景的竖版装裱层，查找期间先挂载、查到官方动态再原地升级，封面取图升到 1536px 保证清晰。\n未签名 IPA，需要自行签名安装。非官方应用，仅供个人学习交流。",
+          "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.2.5/maoyue-1.2.5-unsigned.ipa",
+          "size": 13136037
         }
       ]
     },
