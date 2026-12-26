@@ -90,25 +90,25 @@
       "name": "猫乐",
       "bundleIdentifier": "com.maoyue.app",
       "type": "1",
-      "version": "1.2.7",
-      "versionDate": "2026-12-25T14:58:04Z",
-      "versionDescription": "猫乐 1.2.7\n优化：切歌速度再砍串行等待——追赶窗 2.5/6.5 秒缩到 1.2/2.5 秒，探活未确认但已达标只给 0.6 秒宽限；官方与第三方错峰 300→120ms、各源错峰上限 0.45→0.18 秒、汽水加入 2→1.2 秒、官方逐档错峰收紧；地址探活超时 2.5→1.5 秒只读前 1KB；远程格式探测封顶 1.2→0.4 秒并缓存同地址结果；最高音质官方探测与本地地板检查改并行；下一首预加载延迟 4→1.2 秒、地址预热 6→2 秒。设置「维护与诊断」新增切歌计时，逐段显示本地检查/找源/装载/缓冲耗时。\n未签名 IPA，需要自行签名安装。非官方应用，仅供个人学习交流。",
+      "version": "1.2.8",
+      "versionDate": "2026-12-26T03:07:05Z",
+      "versionDescription": "猫乐 1.2.8\n优化：账号卡片改整齐对齐堆叠——所有卡片同一位置整齐对齐、只显示最上面一张，不再错开露出边缘；左右滑动卡片或点下方指示条切换账号，卡片铺满整个单元行、去掉左右箭头、指示条间距加大；右边空白加平台大字水印、账号专属音波、登录状态与会员核验日期等真实信息；中性卡面加品牌色克制点缀，当前账号带「使用中」标记，深浅色分别适配。\n未签名 IPA，需要自行签名安装。非官方应用，仅供个人学习交流。",
       "subtitle": "多平台原生音乐客户端 · 真动态封面与锁屏动态封面",
       "localizedDescription": "猫乐：基于 Heartbeat 二次开发的原生 SwiftUI 音乐客户端，支持网易云音乐、QQ 音乐、酷狗音乐、汽水音乐与波点音乐，各平台能力不同。锁屏官方动态封面，没有官方动态时静态封面加系统卡歌手行歌词；播放页官方 MV 完整播放；桌面小组件点封面切大海报。安装包为未签名 IPA，需要用自己的证书签名后安装。仅供个人学习交流。",
       "lock": "0",
-      "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.2.7/maoyue-1.2.7-unsigned.ipa",
+      "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.2.8/maoyue-1.2.8-unsigned.ipa",
       "isLanZouCloud": "0",
       "iconURL": "https://raw.githubusercontent.com/laimao570/maoyue/main/docs/assets/icon.png",
       "tintColor": "1A6EE0",
-      "size": "13158790",
+      "size": "13199173",
       "developerName": "laimao570",
       "versions": [
         {
-          "version": "1.2.7",
-          "date": "2026-12-25T14:58:04Z",
-          "localizedDescription": "猫乐 1.2.7\n优化：切歌速度再砍串行等待——追赶窗 2.5/6.5 秒缩到 1.2/2.5 秒，探活未确认但已达标只给 0.6 秒宽限；官方与第三方错峰 300→120ms、各源错峰上限 0.45→0.18 秒、汽水加入 2→1.2 秒、官方逐档错峰收紧；地址探活超时 2.5→1.5 秒只读前 1KB；远程格式探测封顶 1.2→0.4 秒并缓存同地址结果；最高音质官方探测与本地地板检查改并行；下一首预加载延迟 4→1.2 秒、地址预热 6→2 秒。设置「维护与诊断」新增切歌计时，逐段显示本地检查/找源/装载/缓冲耗时。\n未签名 IPA，需要自行签名安装。非官方应用，仅供个人学习交流。",
-          "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.2.7/maoyue-1.2.7-unsigned.ipa",
-          "size": 13158790
+          "version": "1.2.8",
+          "date": "2026-12-26T03:07:05Z",
+          "localizedDescription": "猫乐 1.2.8\n优化：账号卡片改整齐对齐堆叠——所有卡片同一位置整齐对齐、只显示最上面一张，不再错开露出边缘；左右滑动卡片或点下方指示条切换账号，卡片铺满整个单元行、去掉左右箭头、指示条间距加大；右边空白加平台大字水印、账号专属音波、登录状态与会员核验日期等真实信息；中性卡面加品牌色克制点缀，当前账号带「使用中」标记，深浅色分别适配。\n未签名 IPA，需要自行签名安装。非官方应用，仅供个人学习交流。",
+          "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.2.8/maoyue-1.2.8-unsigned.ipa",
+          "size": 13199173
         }
       ]
     },
