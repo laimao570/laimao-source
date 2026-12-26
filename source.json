@@ -12,25 +12,25 @@
       "name": "猫抖",
       "bundleIdentifier": "com.maodou.app",
       "type": "1",
-      "version": "1.6.6",
-      "versionDate": "2026-12-26T06:30:00Z",
-      "versionDescription": "猫抖 1.6.6\n修复：布局二大卡标题与下一条作者行重叠、稍后再看被挤出右边缘、故事圈空白补拉、刷新转圈重影；全面代码审计修复（去重/缓存签名/等值键/泄漏/防崩/游标守卫）；低风险清单全修（遮罩记账/竞态/图片闪旧图/分页迟到丢弃/预下载停止等）。需真机验证。\n未签名 IPA，需要自行签名安装。非抖音官方，仅供个人学习交流。",
+      "version": "1.6.7",
+      "versionDate": "2026-12-26T08:29:20Z",
+      "versionDescription": "猫抖 1.6.7\n修复：「本次更新内容」不用联网也能看（包内现成内容）、新版本说明多路读取加本地缓存可重试、点赞等数字完整显示、右上角搜索完整显示。需真机验证。\n未签名 IPA，需要自行签名安装。非抖音官方，仅供个人学习交流。",
       "subtitle": "多种方式刷抖音 · 布局一 / 布局二",
       "localizedDescription": "猫抖：多种方式刷抖音。布局一、布局二两种首页布局，顶部推荐 / 精选 / 关注 / 关注直播 / 直播五板块，液态玻璃界面，真实官方数据。iOS 26 起。安装包为未签名 IPA，需要用自己的证书签名后安装。非抖音官方，仅供个人学习交流。",
       "lock": "0",
-      "downloadURL": "https://github.com/laimao570/maodou/releases/download/v1.6.6/maodou-1.6.6-unsigned.ipa",
+      "downloadURL": "https://github.com/laimao570/maodou/releases/download/v1.6.7/maodou-1.6.7-unsigned.ipa",
       "isLanZouCloud": "0",
       "iconURL": "https://raw.githubusercontent.com/laimao570/maodou/main/maodou/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
       "tintColor": "1677FF",
-      "size": "27296962",
+      "size": "27299546",
       "developerName": "laimao570",
       "versions": [
         {
-          "version": "1.6.6",
-          "date": "2026-12-26T06:30:00Z",
-          "localizedDescription": "猫抖 1.6.6\n修复：布局二大卡标题与下一条作者行重叠、稍后再看被挤出右边缘、故事圈空白补拉、刷新转圈重影；全面代码审计修复（去重/缓存签名/等值键/泄漏/防崩/游标守卫）；低风险清单全修（遮罩记账/竞态/图片闪旧图/分页迟到丢弃/预下载停止等）。需真机验证。\n未签名 IPA，需要自行签名安装。非抖音官方，仅供个人学习交流。",
-          "downloadURL": "https://github.com/laimao570/maodou/releases/download/v1.6.6/maodou-1.6.6-unsigned.ipa",
-          "size": "27296962"
+          "version": "1.6.7",
+          "date": "2026-12-26T08:29:20Z",
+          "localizedDescription": "猫抖 1.6.7\n修复：「本次更新内容」不用联网也能看（包内现成内容）、新版本说明多路读取加本地缓存可重试、点赞等数字完整显示、右上角搜索完整显示。需真机验证。\n未签名 IPA，需要自行签名安装。非抖音官方，仅供个人学习交流。",
+          "downloadURL": "https://github.com/laimao570/maodou/releases/download/v1.6.7/maodou-1.6.7-unsigned.ipa",
+          "size": "27299546"
         }
       ]
     },
@@ -38,25 +38,25 @@
       "name": "猫抖 for iOS15",
       "bundleIdentifier": "com.maodouios15.app",
       "type": "1",
-      "version": "1.6.6",
-      "versionDate": "2026-12-26T06:30:00Z",
-      "versionDescription": "猫抖 for iOS15 1.6.6\n修复：布局二大卡标题与下一条作者行重叠、稍后再看被挤出右边缘、故事圈空白补拉、刷新转圈重影；全面代码审计修复（去重/缓存签名/等值键/泄漏/防崩/游标守卫）；低风险清单全修（遮罩记账/竞态/图片闪旧图/分页迟到丢弃/预下载停止等）。需真机验证。\n未签名 IPA，需要自行签名安装。非抖音官方，仅供个人学习交流。",
+      "version": "1.6.7",
+      "versionDate": "2026-12-26T08:29:20Z",
+      "versionDescription": "猫抖 for iOS15 1.6.7\n修复：「本次更新内容」不用联网也能看（包内现成内容）、新版本说明多路读取加本地缓存可重试、点赞等数字完整显示、右上角搜索完整显示。需真机验证。\n未签名 IPA，需要自行签名安装。非抖音官方，仅供个人学习交流。",
       "subtitle": "多种方式刷抖音 · 布局一 / 布局二",
       "localizedDescription": "猫抖 for iOS15：多种方式刷抖音。布局一、布局二两种首页布局，顶部推荐 / 精选 / 关注 / 关注直播 / 直播五板块，真实官方数据，兼容 iOS 15 起（原 dou 两下改名，覆盖安装数据不丢）。安装包为未签名 IPA，需要用自己的证书签名后安装。非抖音官方，仅供个人学习交流。",
       "lock": "0",
-      "downloadURL": "https://github.com/laimao570/maodou/releases/download/v1.6.6/maodou-ios15-1.6.6-unsigned.ipa",
+      "downloadURL": "https://github.com/laimao570/maodou/releases/download/v1.6.7/maodou-ios15-1.6.7-unsigned.ipa",
       "isLanZouCloud": "0",
       "iconURL": "https://raw.githubusercontent.com/laimao570/maodou/main/maodou/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
       "tintColor": "1677FF",
-      "size": "27275706",
+      "size": "27281186",
       "developerName": "laimao570",
       "versions": [
         {
-          "version": "1.6.6",
-          "date": "2026-12-26T06:30:00Z",
-          "localizedDescription": "猫抖 for iOS15 1.6.6\n修复：布局二大卡标题与下一条作者行重叠、稍后再看被挤出右边缘、故事圈空白补拉、刷新转圈重影；全面代码审计修复（去重/缓存签名/等值键/泄漏/防崩/游标守卫）；低风险清单全修（遮罩记账/竞态/图片闪旧图/分页迟到丢弃/预下载停止等）。需真机验证。\n未签名 IPA，需要自行签名安装。非抖音官方，仅供个人学习交流。",
-          "downloadURL": "https://github.com/laimao570/maodou/releases/download/v1.6.6/maodou-ios15-1.6.6-unsigned.ipa",
-          "size": "27275706"
+          "version": "1.6.7",
+          "date": "2026-12-26T08:29:20Z",
+          "localizedDescription": "猫抖 for iOS15 1.6.7\n修复：「本次更新内容」不用联网也能看（包内现成内容）、新版本说明多路读取加本地缓存可重试、点赞等数字完整显示、右上角搜索完整显示。需真机验证。\n未签名 IPA，需要自行签名安装。非抖音官方，仅供个人学习交流。",
+          "downloadURL": "https://github.com/laimao570/maodou/releases/download/v1.6.7/maodou-ios15-1.6.7-unsigned.ipa",
+          "size": "27281186"
         }
       ]
     },
@@ -90,25 +90,25 @@
       "name": "猫乐",
       "bundleIdentifier": "com.maoyue.app",
       "type": "1",
-      "version": "1.2.9",
-      "versionDate": "2026-12-26T07:47:22Z",
-      "versionDescription": "猫乐 1.2.9\n新增：进度条十版样式，设置里可切换——镜像渐变、点阵波形、流光丝带、极光玻璃、鎏金细线、星尘、霓虹光轨、墨金山水、冰晶棱镜、彩虹琉璃，全部跟音律律动，副歌竖线与拖动进度保留；更新公告，升级后第一次打开自动弹出本版更新内容，关于页随时查看，检查更新弹窗显示新版说明。\n未签名 IPA，需要自行签名安装。非官方应用，仅供个人学习交流。",
+      "version": "1.2.8",
+      "versionDate": "2026-12-26T03:07:05Z",
+      "versionDescription": "猫乐 1.2.8\n优化：账号卡片改整齐对齐堆叠——所有卡片同一位置整齐对齐、只显示最上面一张，不再错开露出边缘；左右滑动卡片或点下方指示条切换账号，卡片铺满整个单元行、去掉左右箭头、指示条间距加大；右边空白加平台大字水印、账号专属音波、登录状态与会员核验日期等真实信息；中性卡面加品牌色克制点缀，当前账号带「使用中」标记，深浅色分别适配。\n未签名 IPA，需要自行签名安装。非官方应用，仅供个人学习交流。",
       "subtitle": "多平台原生音乐客户端 · 真动态封面与锁屏动态封面",
       "localizedDescription": "猫乐：基于 Heartbeat 二次开发的原生 SwiftUI 音乐客户端，支持网易云音乐、QQ 音乐、酷狗音乐、汽水音乐与波点音乐，各平台能力不同。锁屏官方动态封面，没有官方动态时静态封面加系统卡歌手行歌词；播放页官方 MV 完整播放；桌面小组件点封面切大海报。安装包为未签名 IPA，需要用自己的证书签名后安装。仅供个人学习交流。",
       "lock": "0",
-      "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.2.9/maoyue-1.2.9-unsigned.ipa",
+      "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.2.8/maoyue-1.2.8-unsigned.ipa",
       "isLanZouCloud": "0",
       "iconURL": "https://raw.githubusercontent.com/laimao570/maoyue/main/docs/assets/icon.png",
       "tintColor": "1A6EE0",
-      "size": "13289294",
+      "size": "13199173",
       "developerName": "laimao570",
       "versions": [
         {
-          "version": "1.2.9",
-          "date": "2026-12-26T07:47:22Z",
-          "localizedDescription": "猫乐 1.2.9\n新增：进度条十版样式，设置里可切换——镜像渐变、点阵波形、流光丝带、极光玻璃、鎏金细线、星尘、霓虹光轨、墨金山水、冰晶棱镜、彩虹琉璃，全部跟音律律动，副歌竖线与拖动进度保留；更新公告，升级后第一次打开自动弹出本版更新内容，关于页随时查看，检查更新弹窗显示新版说明。\n未签名 IPA，需要自行签名安装。非官方应用，仅供个人学习交流。",
-          "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.2.9/maoyue-1.2.9-unsigned.ipa",
-          "size": 13289294
+          "version": "1.2.8",
+          "date": "2026-12-26T03:07:05Z",
+          "localizedDescription": "猫乐 1.2.8\n优化：账号卡片改整齐对齐堆叠——所有卡片同一位置整齐对齐、只显示最上面一张，不再错开露出边缘；左右滑动卡片或点下方指示条切换账号，卡片铺满整个单元行、去掉左右箭头、指示条间距加大；右边空白加平台大字水印、账号专属音波、登录状态与会员核验日期等真实信息；中性卡面加品牌色克制点缀，当前账号带「使用中」标记，深浅色分别适配。\n未签名 IPA，需要自行签名安装。非官方应用，仅供个人学习交流。",
+          "downloadURL": "https://github.com/laimao570/maoyue/releases/download/v1.2.8/maoyue-1.2.8-unsigned.ipa",
+          "size": 13199173
         }
       ]
     },
