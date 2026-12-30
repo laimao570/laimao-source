@@ -220,9 +220,6 @@ final class AppStore: ObservableObject {
         Task.detached(priority: .userInitiated) { [weak self] in
             let derived = Self.computeDerived(
                 sources: snapshotSources, laimao: snapshotLaimao, polaris: snapshotPolaris, manual: snapshotManual)
-            if let data = try? Data(contentsOf: dir.appendingPathComponent("manual-apps.json")) {
-                loadedManual = try? JSONDecoder().decode([CatalogApp].self, from: data)
-            }
             await MainActor.run { [weak self] in
                 guard let self, self.derivedToken == token else { return }
                 self.featuredApps = derived.featured
