@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
 
-# 注意：故意不设 concurrency 串行组。洋洋哥哥规矩：一次触发 3 个 run 抢 runner，
+# 注意：这里故意不加 concurrency，手动触发多个 run 抢 runner，
 # 谁先拿到谁编、其余取消；加了 concurrency 会串行排队或互相取消，破坏抢跑。
 # 不要在这里加 concurrency。
 
@@ -14,7 +14,11 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -66,5 +70,5 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: LaimaoSource-1.0.0-unsigned
+          name: LaimaoSource-1.0.0-unsigned-${{ matrix.os }}
           path: LaimaoSource-1.0.0-unsigned.ipa
