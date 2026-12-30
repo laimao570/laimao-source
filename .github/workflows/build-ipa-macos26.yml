@@ -1,0 +1,70 @@
+name: Build IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+# 注意：故意不设 concurrency 串行组。洋洋哥哥规矩：一次触发 3 个 run 抢 runner，
+# 谁先拿到谁编、其余取消；加了 concurrency 会串行排队或互相取消，破坏抢跑。
+# 不要在这里加 concurrency。
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate app icon from cover.jpg
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/cover.jpg "https://raw.githubusercontent.com/laimao570/laimao-source/main/cover.jpg"
+          # 中心裁成正方形再缩到 1024，不拉伸变形
+          W=$(sips -g pixelWidth /tmp/cover.jpg | awk '/pixelWidth/{print $2}')
+          H=$(sips -g pixelHeight /tmp/cover.jpg | awk '/pixelHeight/{print $2}')
+          SIDE=$W; if [ "$H" -lt "$W" ]; then SIDE=$H; fi
+          sips --cropToHeightWidth "$SIDE" "$SIDE" /tmp/cover.jpg --out /tmp/cover-square.jpg
+          sips -s format png -z 1024 1024 /tmp/cover-square.jpg \
+            --out LaimaoSource/Assets.xcassets/AppIcon.appiconset/icon-1024.png
+          sips -g pixelWidth -g pixelHeight LaimaoSource/Assets.xcassets/AppIcon.appiconset/icon-1024.png
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build unsigned
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project LaimaoSource.xcodeproj \
+            -scheme LaimaoSource \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build
+
+      - name: Package IPA
+        run: |
+          set -euo pipefail
+          APP_PATH=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' | head -n 1)
+          test -n "$APP_PATH"
+          rm -rf Payload LaimaoSource-1.0.0-unsigned.ipa
+          mkdir Payload
+          cp -R "$APP_PATH" Payload/
+          zip -qry LaimaoSource-1.0.0-unsigned.ipa Payload
+          ls -lh LaimaoSource-1.0.0-unsigned.ipa
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LaimaoSource-1.0.0-unsigned
+          path: LaimaoSource-1.0.0-unsigned.ipa
