@@ -21,9 +21,9 @@ enum Signer {
         SignerOption(
             id: "lcsign",
             name: "LCSign",
-            template: nil,
-            note: "未核实唤起方式：复制直链后用系统分享打开，或在 LCSign 内粘贴链接",
-            sourceNote: "LCSign 官方未公开 URL Scheme，未核实前只复制直链"
+            template: "loadcontroller://import?url={IPA_ENCODED}&name={NAME_ENCODED}",
+            note: "LCSign 会自行下载并导入为新项目，签名与安装在 LCSign 内完成",
+            sourceNote: "借鉴开源项目 sngxpro3/Getipa（Apache-2.0）LCSign 联动实现核实：loadcontroller://import?url=&name=&sha256="
         ),
         SignerOption(
             id: "feather",
@@ -99,13 +99,18 @@ enum Signer {
             completion("Feather 只接受 https 直链，已复制直链")
             return
         }
-        let encoded = ipaUrl.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? ipaUrl
+        var allowed = CharacterSet.alphanumerics
+        allowed.insert(charactersIn: "-._~")
+        let encoded = ipaUrl.addingPercentEncoding(withAllowedCharacters: allowed) ?? ipaUrl
+        let fileName = URL(string: ipaUrl)?.lastPathComponent ?? "app.ipa"
+        let nameEncoded = fileName.addingPercentEncoding(withAllowedCharacters: allowed) ?? fileName
         var urlString = template
             .replacingOccurrences(of: "{IPA_ENCODED}", with: encoded)
             .replacingOccurrences(of: "{IPA}", with: ipaUrl)
             // 自定义模板占位符 {url} / {url_encoded}
             .replacingOccurrences(of: "{url_encoded}", with: encoded)
             .replacingOccurrences(of: "{url}", with: ipaUrl)
+            .replacingOccurrences(of: "{NAME_ENCODED}", with: nameEncoded)
         urlString = urlString.trimmingCharacters(in: .whitespacesAndNewlines)
         guard let url = URL(string: urlString) else {
             copy(ipaUrl)

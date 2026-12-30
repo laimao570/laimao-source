@@ -3,11 +3,12 @@ import SwiftUI
 /// 收藏追更：新版置顶更新清单 + 标记已更 / 跳过此版 / 暂停追踪
 struct FavoritesView: View {
     @EnvironmentObject private var store: AppStore
+    @EnvironmentObject private var downloads: DownloadManager
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
+                LazyVStack(alignment: .leading, spacing: 18) {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("收藏")
                             .font(.largeTitle)
@@ -17,6 +18,10 @@ struct FavoritesView: View {
                             .foregroundColor(.secondary)
                     }
                     .padding(.top, 8)
+
+                    if !downloads.records.isEmpty {
+                        downloadedSection
+                    }
 
                     if store.favorites.isEmpty {
                         EmptyHint(
@@ -44,6 +49,23 @@ struct FavoritesView: View {
                 DetailView(app: app)
             }
             .refreshable { await store.refreshAll() }
+        }
+    }
+
+    /// 已下载分区：进行中/暂停/完成都在这管理，完成后转签/分享/删除
+    private var downloadedSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionHeader(title: "已下载", subtitle: "\(downloads.records.count) 个")
+            ForEach(downloads.records) { record in
+                DownloadRow(record: record) {
+                    let signer = Signer.option(
+                        id: store.defaultSignerId,
+                        customName: store.customSignerName,
+                        customTemplate: store.customSignerTemplate
+                    )
+                    Signer.perform(option: signer, ipaUrl: record.url) { _ in }
+                }
+            }
         }
     }
 

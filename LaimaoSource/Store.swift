@@ -9,8 +9,23 @@ final class AppStore: ObservableObject {
     @Published var sources: [SourceSubscription] = []
     @Published var favorites: [Favorite] = []
     @Published var isRefreshing = false
+    /// 检测到的本 App 新版条目（源里自己的条目），有值时根视图弹窗
+    @Published var availableUpdate: CatalogApp?
+    @Published var isCheckingUpdate = false
+    /// 设置页正在展示更新详情时，根视图弹窗让位，避免双弹
+    @Published var updatePresentedInSettings = false
     @Published var lastRefreshAt: Date?
     @Published var statusMessage: String?
+    // 派生列表缓存：数据变化时重算一次，渲染时不再每帧合并去重排序
+    @Published private(set) var featuredApps: [CatalogApp] = []
+    @Published private(set) var radarApps: [CatalogApp] = []
+    @Published private(set) var allLocalApps: [CatalogApp] = []
+    @Published private(set) var enabledSourceApps: [CatalogApp] = []
+    /// 发现页「我的软件源」聚合段：已启用导入源（不含预置源）的应用，
+    /// 已与精选/雷达去重（目录优先），段内再按条目去重。
+    @Published private(set) var importedApps: [CatalogApp] = []
+    /// 已启用导入源的名称（聚合段副标题用）
+    @Published private(set) var importedSourceNames: [String] = []
 
     // 设置（UserDefaults；Token 只存本机、不进导出）
     @Published var defaultSignerId: String {
@@ -36,6 +51,9 @@ final class AppStore: ObservableObject {
     private var catalogEtags: [String: String] = [:]
     private var refreshTask: Task<Void, Never>?
     private var refreshToken = 0
+    private var updateTask: Task<Void, Never>?
+    private var updateDismissedThisLaunch = false
+    private var updateCheckedThisLaunch = false
 
     private enum Keys {
         static let defaultSigner = "defaultSignerId"
@@ -56,6 +74,7 @@ final class AppStore: ObservableObject {
         githubToken = defaults.string(forKey: Keys.githubToken) ?? ""
         catalogEtags = defaults.dictionary(forKey: Keys.catalogEtags) as? [String: String] ?? [:]
         loadPersisted()
+        recomputeDerived()
         if sources.isEmpty {
             sources = [Self.presetSource()]
             persistSources()
@@ -92,28 +111,18 @@ final class AppStore: ObservableObject {
         return result
     }
 
-    /// 赖猫精选：预置源条目优先，没有时用赖猫目录。
-    var featuredApps: [CatalogApp] {
+    /// 数据变化后重算派生列表（合并去重只做一次）
+    func recomputeDerived() {
+        enabledSourceApps = sources.filter { $0.enabled }.flatMap { $0.apps }
         if let preset = sources.first(where: { $0.isPreset }), !preset.apps.isEmpty {
-            return preset.apps
+            featuredApps = preset.apps
+        } else {
+            featuredApps = laimaoApps
         }
-        return laimaoApps
-    }
-
-    /// 开源库热度雷达：双目录合并后去掉已在精选里的。
-    var radarApps: [CatalogApp] {
         let featuredKeys = Set(featuredApps.flatMap { $0.dedupKeys })
-        return mergedCatalogApps.filter { app in
+        radarApps = mergedCatalogApps.filter { app in
             !app.dedupKeys.contains(where: { featuredKeys.contains($0) })
         }
-    }
-
-    var enabledSourceApps: [CatalogApp] {
-        sources.filter { $0.enabled }.flatMap { $0.apps }
-    }
-
-    /// 本地全部条目（目录+源，去重，目录优先）供搜索。
-    var allLocalApps: [CatalogApp] {
         var seen = Set<String>()
         var result: [CatalogApp] = []
         for app in mergedCatalogApps + enabledSourceApps {
@@ -121,10 +130,32 @@ final class AppStore: ObservableObject {
             seen.formUnion(app.dedupKeys)
             result.append(app)
         }
-        return result
+        allLocalApps = result
+        // 导入源聚合回发现页：只收已启用的非预置源；与精选/雷达同 bundle 的
+        // 以目录条目为准（上面两段已展示，这里不再重复），多个导入源之间也去重。
+        // 两万级大源也只在数据变化时算这一次，渲染走分页。
+        let importedSources = sources.filter { $0.enabled && !$0.isPreset }
+        importedSourceNames = importedSources.map { $0.name }
+        var importedSeen = Set(featuredApps.flatMap { $0.dedupKeys })
+        importedSeen.formUnion(radarApps.flatMap { $0.dedupKeys })
+        var imported: [CatalogApp] = []
+        imported.reserveCapacity(importedSources.reduce(0) { $0 + $1.apps.count })
+        for source in importedSources {
+            for app in source.apps {
+                if app.dedupKeys.contains(where: { importedSeen.contains($0) }) { continue }
+                importedSeen.formUnion(app.dedupKeys)
+                imported.append(app)
+            }
+        }
+        importedApps = imported
     }
 
     func sorted(_ apps: [CatalogApp], by mode: SortMode) -> [CatalogApp] {
+        Self.sortedApps(apps, by: mode)
+    }
+
+    /// 排序逻辑抽成静态，大源聚合段可在后台线程排序不堵主线程
+    nonisolated static func sortedApps(_ apps: [CatalogApp], by mode: SortMode) -> [CatalogApp] {
         switch mode {
         case .recommended:
             return apps.sorted { a, b in
@@ -188,6 +219,7 @@ final class AppStore: ObservableObject {
         }
 
         await checkFavorites()
+        recomputeDerived()
         lastRefreshAt = Date()
         persistCatalogCache()
         statusMessage = errors.isEmpty ? nil : errors.joined(separator: "；")
@@ -204,7 +236,10 @@ final class AppStore: ObservableObject {
             do {
                 let result = try await Network.fetch(url: url, etag: catalogEtags[url.absoluteString])
                 if result.notModified { return }
-                let apps = try Network.parseCatalog(data: result.data, origin: origin)
+                let data = result.data
+                let apps = try await Task.detached(priority: .userInitiated) {
+                    try Network.parseCatalog(data: data, origin: origin)
+                }.value
                 if !apps.isEmpty { apply(apps) }
                 if let etag = result.etag {
                     catalogEtags[url.absoluteString] = etag
@@ -238,7 +273,11 @@ final class AppStore: ObservableObject {
                 sources[index].health = result.latencyMs > 3000 ? .slow : .ok
                 sources[index].lastError = nil
             } else {
-                let parsed = try Network.parseSource(data: result.data, sourceUrl: sources[index].url)
+                let data = result.data
+                let sourceUrl = sources[index].url
+                let parsed = try await Task.detached(priority: .userInitiated) {
+                    try Network.parseSource(data: data, sourceUrl: sourceUrl)
+                }.value
                 if let name = parsed.name, !name.isEmpty { sources[index].name = name }
                 if let icon = parsed.iconUrl { sources[index].iconUrl = icon }
                 // 给每条补上源名标注
@@ -257,7 +296,81 @@ final class AppStore: ObservableObject {
             sources[index].lastCheckedAt = Date()
             sources[index].lastError = Network.chineseMessage(for: error)
         }
+        recomputeDerived()
         persistSources()
+    }
+
+    // MARK: - App 内检测更新（查源里自己的条目）
+
+    /// 启动时调用一次：任务挂在 store 自己身上，开屏淡出/切页不会取消它。
+    func startUpdateCheckIfNeeded() {
+        guard !updateCheckedThisLaunch, updateTask == nil else { return }
+        updateCheckedThisLaunch = true
+        updateTask = Task { [weak self] in
+            // 等开屏淡出再查，弹窗不跟开屏打架；失败不打扰用户
+            try? await Task.sleep(nanoseconds: 1_600_000_000)
+            _ = await self?.checkForUpdate(manual: false)
+            self?.updateTask = nil
+        }
+    }
+
+    /// 点「稍后」：本次启动不再弹，下次打开再查。
+    func dismissUpdateForThisLaunch() {
+        updateDismissedThisLaunch = true
+        availableUpdate = nil
+    }
+
+    /// 查赖猫软件源 source.json 里自己的条目，与当前版本比较。
+    /// 自动检查失败静默（返回 nil）；手动检查返回中文结果文案。
+    /// 发现新版时写入 availableUpdate 供弹窗/设置页跳转详情。
+    @discardableResult
+    func checkForUpdate(manual: Bool) async -> String? {
+        if isCheckingUpdate { return manual ? "正在检查更新，稍等一下" : nil }
+        isCheckingUpdate = true
+        defer { isCheckingUpdate = false }
+        // 带时间戳绕过 raw CDN 缓存，避免刚发版查不到
+        var components = URLComponents(url: AppConfig.presetSourceURL, resolvingAgainstBaseURL: false)
+        components?.queryItems = [URLQueryItem(name: "t", value: String(Int(Date().timeIntervalSince1970)))]
+        guard let url = components?.url else {
+            return manual ? "检查更新失败：源链接不合法" : nil
+        }
+        var lastError: Error?
+        for attempt in 0..<3 {
+            do {
+                let result = try await Network.fetch(url: url)
+                let data = result.data
+                let parsed = try await Task.detached(priority: .userInitiated) {
+                    try Network.parseSource(
+                        data: data,
+                        sourceUrl: AppConfig.presetSourceURL.absoluteString
+                    )
+                }.value
+                guard let own = parsed.apps.first(where: {
+                    ($0.bundleId ?? "").lowercased() == AppConfig.bundleId
+                }) else {
+                    return manual ? "源里没找到赖猫软件源的条目，稍后再试" : nil
+                }
+                if isVersion(own.version, newerThan: AppConfig.currentVersion) {
+                    if manual || !updateDismissedThisLaunch {
+                        availableUpdate = own
+                    }
+                    return "发现新版 \(own.version ?? "")"
+                }
+                availableUpdate = nil
+                return manual ? "已经是最新版 \(AppConfig.currentVersion) 了" : nil
+            } catch {
+                lastError = error
+                // 请求被系统中断自动重试，真失败才收尾（同目录刷新对策）
+                if Network.isCancellation(error), attempt < 2 {
+                    try? await Task.sleep(nanoseconds: UInt64(attempt + 1) * 600_000_000)
+                    continue
+                }
+                break
+            }
+        }
+        guard manual else { return nil }
+        let reason = lastError.map { Network.chineseMessage(for: $0) } ?? "拉取失败"
+        return "检查更新失败：\(reason)，稍后再试"
     }
 
     // MARK: - 软件源管理
@@ -274,7 +387,10 @@ final class AppStore: ObservableObject {
         }
         do {
             let result = try await Network.fetch(url: url)
-            let parsed = try Network.parseSource(data: result.data, sourceUrl: trimmed)
+            let data = result.data
+            let parsed = try await Task.detached(priority: .userInitiated) {
+                try Network.parseSource(data: data, sourceUrl: trimmed)
+            }.value
             let name = parsed.name ?? (url.host ?? "未命名软件源")
             let apps = parsed.apps.map { app -> CatalogApp in
                 var copy = app
@@ -294,6 +410,7 @@ final class AppStore: ObservableObject {
                 etag: result.etag,
                 apps: apps
             ))
+            recomputeDerived()
             persistSources()
             return nil
         } catch {
@@ -303,12 +420,14 @@ final class AppStore: ObservableObject {
 
     func removeSource(id: String) {
         sources.removeAll { $0.id == id && !$0.isPreset }
+        recomputeDerived()
         persistSources()
     }
 
     func setSourceEnabled(id: String, enabled: Bool) {
         guard let index = sources.firstIndex(where: { $0.id == id }) else { return }
         sources[index].enabled = enabled
+        recomputeDerived()
         persistSources()
         if enabled {
             Task { await refreshSource(id: id) }
@@ -472,6 +591,7 @@ final class AppStore: ObservableObject {
         customSignerTemplate = backup.customSignerTemplate
         appearance = AppearanceMode(rawValue: backup.appearance) ?? .system
         splashEnabled = backup.splashEnabled
+        recomputeDerived()
         persistSources()
         persistFavorites()
     }
@@ -487,18 +607,31 @@ final class AppStore: ObservableObject {
     }
 
     private func loadPersisted() {
-        if let data = try? Data(contentsOf: supportDir.appendingPathComponent("sources.json")),
-           let decoded = try? JSONDecoder().decode([SourceSubscription].self, from: data) {
-            sources = decoded
-        }
-        if let data = try? Data(contentsOf: supportDir.appendingPathComponent("favorites.json")),
-           let decoded = try? JSONDecoder().decode([Favorite].self, from: data) {
-            favorites = decoded
-        }
-        if let data = try? Data(contentsOf: supportDir.appendingPathComponent("catalog-cache.json")),
-           let decoded = try? JSONDecoder().decode([String: [CatalogApp]].self, from: data) {
-            laimaoApps = decoded["laimao"] ?? []
-            polarisApps = decoded["polaris"] ?? []
+        // 大源缓存可达十几 MB：后台解码，不堵启动主线程
+        let dir = supportDir
+        Task.detached(priority: .userInitiated) { [weak self] in
+            var loadedSources: [SourceSubscription]?
+            var loadedFavorites: [Favorite]?
+            var loadedCatalog: [String: [CatalogApp]]?
+            if let data = try? Data(contentsOf: dir.appendingPathComponent("sources.json")) {
+                loadedSources = try? JSONDecoder().decode([SourceSubscription].self, from: data)
+            }
+            if let data = try? Data(contentsOf: dir.appendingPathComponent("favorites.json")) {
+                loadedFavorites = try? JSONDecoder().decode([Favorite].self, from: data)
+            }
+            if let data = try? Data(contentsOf: dir.appendingPathComponent("catalog-cache.json")) {
+                loadedCatalog = try? JSONDecoder().decode([String: [CatalogApp]].self, from: data)
+            }
+            await MainActor.run { [weak self] in
+                guard let self else { return }
+                if let loadedSources, !loadedSources.isEmpty { self.sources = loadedSources }
+                if let loadedFavorites { self.favorites = loadedFavorites }
+                if let loadedCatalog {
+                    self.laimaoApps = loadedCatalog["laimao"] ?? []
+                    self.polarisApps = loadedCatalog["polaris"] ?? []
+                }
+                self.recomputeDerived()
+            }
         }
     }
 
@@ -509,8 +642,12 @@ final class AppStore: ObservableObject {
     }
 
     private func write<T: Encodable>(_ value: T, to file: String) {
-        if let data = try? JSONEncoder().encode(value) {
-            try? data.write(to: supportDir.appendingPathComponent(file), options: [.atomic])
+        // 编码+落盘放后台，导入大源时不卡主线程
+        let url = supportDir.appendingPathComponent(file)
+        Task.detached(priority: .utility) {
+            if let data = try? JSONEncoder().encode(value) {
+                try? data.write(to: url, options: [.atomic])
+            }
         }
     }
 }

@@ -32,5 +32,16 @@ enum AppConfig {
 
     static let appName = "赖猫软件源"
     static let slogan = "赖猫自用软件源"
-    static let version = "1.0.1"
+    static let version = "1.0.2"
+    static let build = "3"
+    /// 本 App 自己的 bundleId，更新检测在源里按它找自己的条目
+    static let bundleId = "com.laimao570.source"
+
+    /// 当前安装版本（以包内 Info.plist 为准，读不到时用上面的常量）
+    static var currentVersion: String {
+        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? version
+    }
+    static var currentBuild: String {
+        Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? build
+    }
 }

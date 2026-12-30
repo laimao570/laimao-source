@@ -3,6 +3,7 @@ import SwiftUI
 /// 应用详情 + 一键转签分裂按钮（左点默认签名器，右点 ▾ 展开全部）
 struct DetailView: View {
     @EnvironmentObject private var store: AppStore
+    @EnvironmentObject private var downloads: DownloadManager
     var app: CatalogApp
 
     @State private var resolved: CatalogApp?
@@ -34,6 +35,7 @@ struct DetailView: View {
                 header
                 metaStrip
                 tagsRow
+                downloadSection
                 if let text = current.detailText ?? current.summary, !text.isEmpty {
                     infoCard(title: "说明", text: text)
                 }
@@ -133,9 +135,7 @@ struct DetailView: View {
     private var tagsRow: some View {
         HStack(spacing: 8) {
             OriginTag(text: current.originLabel)
-            if let category = current.category, !category.isEmpty {
-                OriginTag(text: category)
-            }
+            OriginTag(text: current.appCategory.rawValue)
             if let stars = Format.stars(current.stars) {
                 OriginTag(text: stars)
             }
@@ -146,6 +146,32 @@ struct DetailView: View {
                     .lineLimit(1)
             }
             Spacer()
+        }
+    }
+
+    /// 应用内下载：点下载在本 App 里下，进度/暂停/继续都在这里；下完可转签或分享
+    @ViewBuilder
+    private var downloadSection: some View {
+        if let url = downloadUrl {
+            if let record = downloads.record(forUrl: url) {
+                DownloadRow(record: record) { perform(signer: defaultSigner) }
+            } else {
+                Button {
+                    downloads.start(app: current, urlString: url, version: selectedVersionLabel)
+                    showToast("开始下载，进度在收藏页「已下载」也能看")
+                } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: "arrow.down.to.line")
+                        Text("下载到本机" + (Format.size(current.sizeBytes).map { "（\($0)）" } ?? ""))
+                            .fontWeight(.semibold)
+                    }
+                    .foregroundColor(.brand)
+                    .frame(maxWidth: .infinity, minHeight: 50)
+                    .background(Color.brand.opacity(0.12))
+                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                }
+                .buttonStyle(.plain)
+            }
         }
     }
 

@@ -1,22 +1,31 @@
 import SwiftUI
 
 /// 发现：赖猫精选（预置源条目）+ 开源库热度雷达（双目录合并去重）
+/// + 我的软件源（已启用导入源聚合回主页，分页渲染不卡不闪退）
 struct DiscoverView: View {
     @EnvironmentObject private var store: AppStore
     @Binding var selectedTab: Int
     @State private var sortMode: SortMode = .recommended
+    @State private var category: CategoryFilter = .all
     @State private var showSettings = false
+    /// 导入源聚合段：分类过滤+排序结果（后台算好缓存，两万级也不在渲染时算）
+    @State private var filteredImported: [CatalogApp] = []
+    @State private var importedCounts: [CategoryFilter: Int] = [:]
+    /// 分页渲染：先画 60 行，滑到底再加 200
+    @State private var visibleImportedCount = 60
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
+                LazyVStack(alignment: .leading, spacing: 18) {
                     sortPicker
+                    CategoryFilterBar(selection: $category, counts: categoryCounts)
                     if let message = store.statusMessage {
                         statusBanner(message)
                     }
                     featuredSection
                     radarSection
+                    importedSection
                 }
                 .padding(.horizontal, 16)
                 .padding(.bottom, 24)
@@ -38,6 +47,9 @@ struct DiscoverView: View {
                 DetailView(app: app)
             }
             .refreshable { await store.refreshAll() }
+            .task(id: category.rawValue + "|" + sortMode.rawValue + "|" + String(store.importedApps.count)) {
+                await refilterImported()
+            }
             .sheet(isPresented: $showSettings) {
                 SettingsView()
                     .environmentObject(store)
@@ -113,20 +125,64 @@ struct DiscoverView: View {
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 
+    private var filteredFeatured: [CatalogApp] {
+        store.sorted(store.featuredApps.filter { $0.matchesCategory(category) }, by: sortMode)
+    }
+
+    private var filteredRadar: [CatalogApp] {
+        store.sorted(store.radarApps.filter { $0.matchesCategory(category) }, by: sortMode)
+    }
+
+    private var categoryCounts: [CategoryFilter: Int] {
+        var counts: [CategoryFilter: Int] = [.all: store.featuredApps.count + store.radarApps.count]
+        for app in store.featuredApps + store.radarApps {
+            if let filter = CategoryFilter(rawValue: app.appCategory.rawValue) {
+                counts[filter, default: 0] += 1
+            }
+        }
+        // 导入源条数后台算好合并进来，分类条上是三段总和
+        for (filter, count) in importedCounts {
+            counts[filter, default: 0] += count
+        }
+        return counts
+    }
+
+    /// 导入源聚合段的分类过滤+排序+计数全放后台：
+    /// 两万级大源也只在切分类/排序/数据变化时算一次，渲染只画分页那几十行。
+    private func refilterImported() async {
+        let apps = store.importedApps
+        let filter = category
+        let mode = sortMode
+        let result = await Task.detached(priority: .userInitiated) {
+            var counts: [CategoryFilter: Int] = [.all: apps.count]
+            for app in apps {
+                if let f = CategoryFilter(rawValue: app.appCategory.rawValue) {
+                    counts[f, default: 0] += 1
+                }
+            }
+            let filtered = filter == .all ? apps : apps.filter { $0.matchesCategory(filter) }
+            return (AppStore.sortedApps(filtered, by: mode), counts)
+        }.value
+        guard filter == category, mode == sortMode else { return }
+        filteredImported = result.0
+        importedCounts = result.1
+        visibleImportedCount = 60
+    }
+
     private var featuredSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             SectionHeader(
                 title: "赖猫精选",
                 subtitle: store.featuredApps.first?.updatedAt.map { "来自赖猫软件源 · \(Format.date($0) ?? "")更新" }
             )
-            if store.featuredApps.isEmpty {
+            if filteredFeatured.isEmpty {
                 EmptyHint(
                     icon: "tray",
-                    title: store.isRefreshing ? "正在拉取赖猫软件源…" : "还没有条目",
-                    message: "下拉刷新，或检查网络后重试。拉取失败时会保留上次缓存。"
+                    title: store.isRefreshing ? "正在拉取赖猫软件源…" : (category == .all ? "还没有条目" : "精选里没有「\(category.rawValue)」"),
+                    message: category == .all ? "下拉刷新，或检查网络后重试。拉取失败时会保留上次缓存。" : "切到「全部」看所有精选，或在雷达里找这一类。"
                 )
             } else {
-                ForEach(store.sorted(store.featuredApps, by: sortMode)) { app in
+                ForEach(filteredFeatured) { app in
                     NavigationLink(value: app) {
                         AppRow(app: app, trailingText: "获取", trailingFilled: true)
                     }
@@ -139,14 +195,14 @@ struct DiscoverView: View {
     private var radarSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             SectionHeader(title: "开源库热度雷达", subtitle: "双目录合并 · 已去重")
-            if store.radarApps.isEmpty {
+            if filteredRadar.isEmpty {
                 EmptyHint(
                     icon: "antenna.radiowaves.left.and.right",
-                    title: store.isRefreshing ? "正在拉取双目录…" : "雷达暂无条目",
-                    message: "赖猫目录与 Polaris 目录合并后会出现在这里，来源标签会标明出处。"
+                    title: store.isRefreshing ? "正在拉取双目录…" : (category == .all ? "雷达暂无条目" : "雷达里没有「\(category.rawValue)」"),
+                    message: category == .all ? "赖猫目录与 Polaris 目录合并后会出现在这里，来源标签会标明出处。" : "这一类暂时没有收录，自动收录会陆续补上；切到「全部」看所有条目。"
                 )
             } else {
-                ForEach(store.sorted(store.radarApps, by: sortMode)) { app in
+                ForEach(filteredRadar) { app in
                     NavigationLink(value: app) {
                         AppRow(app: app, trailingText: "获取")
                     }
@@ -154,5 +210,50 @@ struct DiscoverView: View {
                 }
             }
         }
+    }
+
+    /// 我的软件源：导入并启用的源，其应用聚合回发现页一起逛；
+    /// 来源标签标明哪个源，与精选/雷达重复的已去重（目录优先）。
+    private var importedSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionHeader(
+                title: "我的软件源",
+                subtitle: importedSubtitle
+            )
+            if store.importedSourceNames.isEmpty {
+                EmptyHint(
+                    icon: "square.stack.3d.up",
+                    title: "还没有导入软件源",
+                    message: "去「软件源」页粘贴链接导入，导入后它的应用会出现在这里一起逛，分类筛选同样生效。"
+                )
+            } else if filteredImported.isEmpty {
+                EmptyHint(
+                    icon: "tray",
+                    title: store.isRefreshing ? "正在拉取你的软件源…" : (category == .all ? "导入源暂无应用" : "你的源里没有「\(category.rawValue)」"),
+                    message: category == .all ? "下拉刷新拉取一次；拉取失败会保留上次缓存。" : "源内按名称和简介粗分，换个分类或切「全部」看看。"
+                )
+            } else {
+                ForEach(Array(filteredImported.prefix(visibleImportedCount))) { app in
+                    NavigationLink(value: app) {
+                        AppRow(app: app, trailingText: "获取")
+                    }
+                    .buttonStyle(.plain)
+                }
+                if visibleImportedCount < filteredImported.count {
+                    Button("加载更多（已显示 \(visibleImportedCount) / \(filteredImported.count)）") {
+                        visibleImportedCount += 200
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 10)
+                    .onAppear { visibleImportedCount += 200 }
+                }
+            }
+        }
+    }
+
+    private var importedSubtitle: String? {
+        guard !store.importedSourceNames.isEmpty else { return nil }
+        let names = store.importedSourceNames.joined(separator: "、")
+        return "\(names) · \(store.importedApps.count) 个应用"
     }
 }

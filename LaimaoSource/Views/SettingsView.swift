@@ -10,6 +10,7 @@ struct SettingsView: View {
     @State private var showImporter = false
     @State private var exportDocument = BackupDocument(data: Data())
     @State private var message: String?
+    @State private var showUpdateDetail = false
 
     var body: some View {
         NavigationStack {
@@ -51,6 +52,22 @@ struct SettingsView: View {
                     message = "导入失败：\(error.localizedDescription)"
                 }
             }
+            .sheet(isPresented: $showUpdateDetail, onDismiss: {
+                store.updatePresentedInSettings = false
+                store.dismissUpdateForThisLaunch()
+            }) {
+                if let update = store.availableUpdate {
+                    NavigationStack {
+                        DetailView(app: update)
+                            .toolbar {
+                                ToolbarItem(placement: .confirmationAction) {
+                                    Button("完成") { showUpdateDetail = false }
+                                }
+                            }
+                    }
+                    .environmentObject(store)
+                }
+            }
             .alert("提示", isPresented: Binding(
                 get: { message != nil },
                 set: { if !$0 { message = nil } }
@@ -80,7 +97,7 @@ struct SettingsView: View {
         } header: {
             Text("一键转签")
         } footer: {
-            Text("自定义模板占位符：{url} 直链原样、{url_encoded} 直链编码。内置签名器模板均来自官方文档/源码核实；LCSign 未核实唤起方式，只复制直链后用系统分享或应用内粘贴。唤起失败会自动回退复制直链。")
+            Text("自定义模板占位符：{url} 直链原样、{url_encoded} 直链编码。内置签名器模板均来自官方文档/开源源码核实；LCSign 走 loadcontroller://import 一键转入。唤起失败会自动回退复制直链。")
         }
     }
 
@@ -137,11 +154,31 @@ struct SettingsView: View {
                 AboutView()
             }
             HStack {
-                Text("版本")
+                Text("当前版本")
                 Spacer()
-                Text(AppConfig.version)
+                Text("\(AppConfig.currentVersion) (\(AppConfig.currentBuild))")
                     .foregroundColor(.secondary)
             }
+            Button {
+                Task {
+                    let result = await store.checkForUpdate(manual: true)
+                    if store.availableUpdate != nil {
+                        store.updatePresentedInSettings = true
+                        showUpdateDetail = true
+                    } else if let result {
+                        message = result
+                    }
+                }
+            } label: {
+                HStack {
+                    Text("检查更新")
+                    Spacer()
+                    if store.isCheckingUpdate {
+                        ProgressView()
+                    }
+                }
+            }
+            .disabled(store.isCheckingUpdate)
         } header: {
             Text("关于")
         } footer: {
@@ -172,6 +209,9 @@ struct AboutView: View {
                     .font(.subheadline)
                 Link("capbeard/polaris（GitHub）", destination: URL(string: "https://github.com/capbeard/polaris")!)
                 Text("发现页「Polaris 目录」条目数据来自 capbeard/polaris 的公开目录文件，界面已标注来源。")
+                    .font(.subheadline)
+                    .foregroundColor(.secondary)
+                Text("大源导入与 LCSign 一键转入机制借鉴开源项目 sngxpro3/Getipa（Apache-2.0）：列表虚拟化渲染、后台解析、loadcontroller://import 联动。代码为自行重写，未复制其源码；Apache-2.0 说明保留。")
                     .font(.subheadline)
                     .foregroundColor(.secondary)
             }

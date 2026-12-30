@@ -1,4 +1,6 @@
 import SwiftUI
+import ImageIO
+import UIKit
 
 /// 深蓝 #1B2F5D 主色、浅色卡片、跟随系统深浅色（界面以预览图为准）。
 extension Color {
@@ -18,20 +20,22 @@ enum Format {
         return String(format: "%.0f KB", Double(bytes) / 1000.0)
     }
 
+    // DateFormatter 创建很贵，列表每行每帧都建会卡；全局复用两个
+    private static let shortFormatter: DateFormatter = {
+        let f = DateFormatter(); f.locale = Locale(identifier: "zh_CN"); f.dateFormat = "M月d日"; return f
+    }()
+    private static let fullFormatter: DateFormatter = {
+        let f = DateFormatter(); f.locale = Locale(identifier: "zh_CN"); f.dateFormat = "yyyy年M月d日"; return f
+    }()
+
     static func date(_ date: Date?) -> String? {
         guard let date else { return nil }
-        let f = DateFormatter()
-        f.locale = Locale(identifier: "zh_CN")
-        f.dateFormat = "M月d日"
-        return f.string(from: date)
+        return shortFormatter.string(from: date)
     }
 
     static func fullDate(_ date: Date?) -> String? {
         guard let date else { return nil }
-        let f = DateFormatter()
-        f.locale = Locale(identifier: "zh_CN")
-        f.dateFormat = "yyyy年M月d日"
-        return f.string(from: date)
+        return fullFormatter.string(from: date)
     }
 
     static func stars(_ stars: Int?) -> String? {
@@ -42,29 +46,90 @@ enum Format {
     }
 }
 
-/// 应用图标：远程图 + 首字占位，圆角方形。
+
+/// 图标缓存：内存 NSCache + 磁盘缓存 + ImageIO 降采样。
+/// 之前 AsyncImage 直载 1024 原图、无缓存，滚动时反复下载解码大图是卡顿主因。
+actor IconCache {
+    static let shared = IconCache()
+    private let memory = NSCache<NSString, UIImage>()
+    private var inFlight: [String: Task<UIImage?, Never>] = [:]
+
+    private var diskDir: URL {
+        let base = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first
+            ?? FileManager.default.temporaryDirectory
+        let dir = base.appendingPathComponent("Icons", isDirectory: true)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        return dir
+    }
+
+    private func diskURL(for key: String) -> URL {
+        var hash: UInt64 = 5381
+        for byte in key.utf8 { hash = hash &* 33 &+ UInt64(byte) }
+        return diskDir.appendingPathComponent(String(hash, radix: 16) + ".img")
+    }
+
+    func image(url: URL, maxPixel: CGFloat) async -> UIImage? {
+        let key = url.absoluteString
+        if let hit = memory.object(forKey: key as NSString) { return hit }
+        if let task = inFlight[key] { return await task.value }
+        let task = Task<UIImage?, Never> { [diskURL] in
+            let file = diskURL(key)
+            var data = try? Data(contentsOf: file)
+            if data == nil {
+                var request = URLRequest(url: url)
+                request.timeoutInterval = 20
+                data = try? await URLSession.shared.data(for: request).0
+                if let data { try? data.write(to: file, options: [.atomic]) }
+            }
+            guard let data else { return nil }
+            return Self.downsample(data: data, maxPixel: maxPixel)
+        }
+        inFlight[key] = task
+        let image = await task.value
+        inFlight[key] = nil
+        if let image { memory.setObject(image, forKey: key as NSString) }
+        return image
+    }
+
+    /// 只解码到显示尺寸（@3x），不把 1024 原图整张塞进内存
+    private static func downsample(data: Data, maxPixel: CGFloat) -> UIImage? {
+        guard let source = CGImageSourceCreateWithData(data as CFData, nil) else {
+            return UIImage(data: data)
+        }
+        let options: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceThumbnailMaxPixelSize: max(64, Int(maxPixel)),
+            kCGImageSourceCreateThumbnailWithTransform: true,
+        ]
+        guard let cg = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else {
+            return UIImage(data: data)
+        }
+        return UIImage(cgImage: cg)
+    }
+}
+
+/// 应用图标：缓存远程图（降采样）+ 首字占位，圆角方形。
 struct AppIconView: View {
     var urlString: String?
     var name: String
     var size: CGFloat = 52
 
+    @State private var image: UIImage?
+
     var body: some View {
         Group {
-            if let urlString, let url = URL(string: urlString) {
-                AsyncImage(url: url) { phase in
-                    switch phase {
-                    case .success(let image):
-                        image.resizable().scaledToFill()
-                    default:
-                        placeholder
-                    }
-                }
+            if let image {
+                Image(uiImage: image).resizable().scaledToFill()
             } else {
                 placeholder
             }
         }
         .frame(width: size, height: size)
         .clipShape(RoundedRectangle(cornerRadius: size * 0.24, style: .continuous))
+        .task(id: urlString) {
+            guard let urlString, let url = URL(string: urlString) else { return }
+            image = await IconCache.shared.image(url: url, maxPixel: size * 3)
+        }
     }
 
     private var placeholder: some View {
@@ -190,5 +255,122 @@ struct EmptyHint: View {
         .frame(maxWidth: .infinity)
         .padding(.vertical, 36)
         .padding(.horizontal, 24)
+    }
+}
+
+/// 分类筛选条（全部/游戏/影音/工具/社交/阅读/签名与容器/其他），发现/搜索/源详情共用
+struct CategoryFilterBar: View {
+    @Binding var selection: CategoryFilter
+    /// 各分类条数（可选，传了就显示在标签后）
+    var counts: [CategoryFilter: Int]? = nil
+
+    var body: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(CategoryFilter.allCases) { filter in
+                    Button {
+                        selection = filter
+                    } label: {
+                        Text(label(for: filter))
+                            .font(.subheadline)
+                            .fontWeight(selection == filter ? .semibold : .regular)
+                            .foregroundColor(selection == filter ? .white : .primary)
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 8)
+                            .background(selection == filter ? Color.brand : Color.cardBackground)
+                            .clipShape(Capsule())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .padding(.vertical, 2)
+        }
+    }
+
+    private func label(for filter: CategoryFilter) -> String {
+        guard let counts, let count = counts[filter] else { return filter.rawValue }
+        return "\(filter.rawValue) \(count)"
+    }
+}
+
+/// 下载记录行：进度百分比/速度/暂停继续取消；完成后分享转签、删除
+struct DownloadRow: View {
+    @EnvironmentObject private var downloads: DownloadManager
+    var record: DownloadRecord
+    /// 完成后「转签」动作（用直链唤起默认签名器），由调用方传入
+    var onTransfer: (() -> Void)? = nil
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 12) {
+                AppIconView(urlString: record.iconUrl, name: record.name, size: 46)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(record.name)
+                        .font(.headline)
+                        .lineLimit(1)
+                    Text(statusLine)
+                        .font(.caption)
+                        .foregroundColor(record.state == .failed ? .red : .secondary)
+                        .lineLimit(2)
+                }
+                Spacer()
+                Text(record.state.label)
+                    .font(.caption)
+                    .fontWeight(.medium)
+                    .foregroundColor(.brand)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 3)
+                    .background(Color.brand.opacity(0.12))
+                    .clipShape(Capsule())
+            }
+            if record.state == .downloading || record.state == .paused {
+                ProgressView(value: record.progress)
+                    .tint(.brand)
+            }
+            HStack(spacing: 14) {
+                switch record.state {
+                case .downloading:
+                    Button("暂停") { downloads.pause(record) }
+                    Button("取消", role: .destructive) { downloads.remove(record) }
+                case .paused, .failed:
+                    Button("继续下载") { downloads.resume(record) }
+                        .fontWeight(.semibold)
+                    Button("删除", role: .destructive) { downloads.remove(record) }
+                case .completed:
+                    if let onTransfer {
+                        Button("转签安装") { onTransfer() }
+                            .fontWeight(.semibold)
+                    }
+                    ShareLink(item: downloads.fileURL(for: record)) {
+                        Text("分享到签名器")
+                    }
+                    Button("删除", role: .destructive) { downloads.remove(record) }
+                }
+                Spacer()
+            }
+            .font(.subheadline)
+            .foregroundColor(.brand)
+        }
+        .padding(14)
+        .background(Color.cardBackground)
+        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+    }
+
+    private var statusLine: String {
+        switch record.state {
+        case .downloading:
+            let percent = Int(record.progress * 100)
+            let done = Format.size(record.bytesWritten) ?? "0 KB"
+            let total = Format.size(record.totalBytes) ?? "未知大小"
+            let speed = downloads.speeds[record.url].flatMap { Format.size(Int64($0)) }
+            return "\(percent)% · \(done) / \(total)" + (speed.map { " · \($0)/s" } ?? "")
+        case .paused:
+            let percent = Int(record.progress * 100)
+            return "已下 \(percent)% · \(Format.size(record.bytesWritten) ?? "0 KB")，继续可断点续传"
+        case .completed:
+            return [record.version, Format.size(record.totalBytes)].compactMap { $0 }.joined(separator: " · ")
+        case .failed:
+            return record.errorMessage ?? "下载失败"
+        }
     }
 }

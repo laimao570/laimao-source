@@ -150,6 +150,22 @@ enum Network {
         return "\(parts[0])/\(parts[1])"
     }
 
+
+    /// 图标修正层：Polaris 目录里个别条目 iconUrl 是作者头像（avatars.githubusercontent.com），
+    /// 换成仓库里的真 App 图标；找不到真图标的置空走字母牌，绝不显示作者头像。
+    static func fixedIconUrl(name: String, iconUrl: String?) -> String? {
+        let overrides: [String: String?] = [
+            "piko": "https://raw.githubusercontent.com/NihilDigit/piko/main/iosApp/Piko/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
+            "mydouyin": "https://raw.githubusercontent.com/margbug01/MyDouyin/main/internal/app/logo.png",
+            "facet": "https://raw.githubusercontent.com/huami1314/Facet/main/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+            "kmusic": nil,
+            "bilisponsorblock-ios": nil,
+        ]
+        if let override = overrides[name.lowercased()] { return override }
+        if let iconUrl, iconUrl.contains("avatars.githubusercontent.com") { return nil }
+        return iconUrl
+    }
+
     // MARK: - 目录解析（赖猫目录自有格式 / Polaris 目录）
 
     /// 赖猫目录：顶层数组或 {apps:[...]}，字段 name/bundleId/iconUrl/summary/category/
@@ -197,10 +213,10 @@ enum Network {
         return CatalogApp(
             name: name,
             bundleId: str(d, ["bundleId", "bundleIdentifier", "canonicalId"]),
-            iconUrl: str(d, ["iconUrl", "iconURL", "icon"]),
+            iconUrl: fixedIconUrl(name: name, iconUrl: str(d, ["iconUrl", "iconURL", "icon"])),
             summary: str(d, ["summary", "subtitle", "tagline"]),
             detailText: str(d, ["description", "localizedDescription", "detail"]),
-            category: str(d, ["category", "categories"]),
+            category: AppCategory.classify(raw: str(d, ["category", "categories"]), name: name, summary: str(d, ["summary", "subtitle", "tagline"]), detail: str(d, ["description", "localizedDescription", "detail"])).rawValue,
             version: version,
             sizeBytes: size,
             downloadUrl: download,
@@ -273,10 +289,10 @@ enum Network {
             let app = CatalogApp(
                 name: name,
                 bundleId: str(d, ["bundleIdentifier", "bundleId", "bundle_id", "packageName"]),
-                iconUrl: str(d, ["iconURL", "iconUrl", "icon"]),
+                iconUrl: fixedIconUrl(name: name, iconUrl: str(d, ["iconURL", "iconUrl", "icon"])),
                 summary: str(d, ["subtitle", "summary", "tagline"]),
                 detailText: str(d, ["localizedDescription", "description", "detail"]),
-                category: str(d, ["category"]),
+                category: AppCategory.classify(raw: str(d, ["category"]), name: name, summary: str(d, ["subtitle", "summary", "tagline"]), detail: str(d, ["localizedDescription", "description", "detail"])).rawValue,
                 version: str(d, ["version"]) ?? latest?.version,
                 sizeBytes: int64(d, ["size", "sizeBytes"]) ?? latest?.sizeBytes,
                 downloadUrl: download,
@@ -295,7 +311,33 @@ enum Network {
         if apps.isEmpty {
             throw NetError.parse("没解析出应用，确认链接是 AltSource / TeleStore / Polaris JSON 源")
         }
+        // 大源（两万级）常无 bundleId、同名条目很多：id 必须唯一，
+        // 否则 ForEach 重复 id 会导致列表崩溃闪退；同时裁剪长文案省内存
+        var seenIds = Set<String>()
+        for index in apps.indices {
+            if seenIds.contains(apps[index].id) {
+                apps[index].id += "#\(index)"
+            }
+            seenIds.insert(apps[index].id)
+            if let detail = apps[index].detailText, detail.count > 400 {
+                apps[index].detailText = String(detail.prefix(400))
+            }
+            if apps[index].versions.count > 3 {
+                apps[index].versions = Array(apps[index].versions.prefix(3))
+            }
+            apps[index].iconUrl = resolveRelative(apps[index].iconUrl, base: sourceUrl)
+            apps[index].downloadUrl = resolveRelative(apps[index].downloadUrl, base: sourceUrl)
+        }
         return ParsedSource(name: sourceName, iconUrl: sourceIcon, apps: apps)
+    }
+
+    /// 相对链接按源地址补全（大源里图标/下载常是相对路径）
+    static func resolveRelative(_ value: String?, base: String) -> String? {
+        guard let value, !value.isEmpty else { return value }
+        if value.hasPrefix("http://") || value.hasPrefix("https://") { return value }
+        guard let baseURL = URL(string: base),
+              let resolved = URL(string: value, relativeTo: baseURL) else { return value }
+        return resolved.absoluteString
     }
 
     // MARK: - GitHub
@@ -321,7 +363,7 @@ enum Network {
                 name: str(r, ["name"]) ?? fullName,
                 iconUrl: owner.flatMap { str($0, ["avatar_url"]) },
                 summary: str(r, ["description"]),
-                category: str(r, ["language"]),
+                category: AppCategory.classify(raw: nil, name: str(r, ["name"]) ?? fullName, summary: str(r, ["description"]), detail: (array(r["topics"]) ?? []).compactMap { $0 as? String }.joined(separator: " ")).rawValue,
                 repo: fullName,
                 updatedAt: date(r, ["pushed_at", "updated_at"]),
                 stars: int(r, ["stargazers_count"]),

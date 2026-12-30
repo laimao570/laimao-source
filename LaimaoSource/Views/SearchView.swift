@@ -4,6 +4,7 @@ import SwiftUI
 struct SearchView: View {
     @EnvironmentObject private var store: AppStore
     @State private var query = ""
+    @State private var category: CategoryFilter = .all
     @State private var githubResults: [CatalogApp] = []
     @State private var githubState: GitHubState = .idle
 
@@ -26,6 +27,9 @@ struct SearchView: View {
         "下载": ["下载", "download"],
         "聊天": ["聊天", "chat", "消息"],
         "工具": ["工具", "tool", "utility"],
+        "游戏": ["游戏", "game", "模拟器", "emulator"],
+        "社交": ["社交", "聊天", "chat", "social"],
+        "阅读": ["阅读", "漫画", "小说", "reader"],
     ]
 
     private var trimmedQuery: String {
@@ -48,39 +52,66 @@ struct SearchView: View {
         return searchTerms.contains { haystack.contains($0) }
     }
 
-    private var favoriteResults: [CatalogApp] {
-        store.favorites.map { store.latestForFavorite($0) }.filter(matches)
-    }
+    // 搜索结果节流计算：输入停 300ms 后后台过滤，每区最多 60 条，
+    // 大源两万条也不会每敲一个字卡一次
+    @State private var favoriteResults: [CatalogApp] = []
+    @State private var sourceResults: [CatalogApp] = []
+    @State private var catalogResults: [CatalogApp] = []
 
-    private var sourceResults: [CatalogApp] {
-        store.enabledSourceApps.filter(matches)
-    }
-
-    private var catalogResults: [CatalogApp] {
-        store.mergedCatalogApps.filter(matches)
+    private func recomputeResults() async {
+        let terms = searchTerms
+        let filter = category
+        guard !terms.isEmpty || filter != .all else {
+            favoriteResults = []; sourceResults = []; catalogResults = []
+            return
+        }
+        let favorites = store.favorites.map { store.latestForFavorite($0) }
+        let sourceApps = store.enabledSourceApps
+        let catalogApps = store.mergedCatalogApps
+        let scene = Self.sceneKeywords
+        let result = await Task.detached(priority: .userInitiated) {
+            func hit(_ app: CatalogApp) -> Bool {
+                guard app.matchesCategory(filter) else { return false }
+                if terms.isEmpty { return true }
+                let haystack = [app.name, app.summary ?? "", app.appCategory.rawValue, app.repo ?? "", app.bundleId ?? ""]
+                    .joined(separator: " ").lowercased()
+                return terms.contains { haystack.contains($0) }
+            }
+            _ = scene
+            return (
+                Array(favorites.filter(hit).prefix(60)),
+                Array(sourceApps.filter(hit).prefix(60)),
+                Array(catalogApps.filter(hit).prefix(60))
+            )
+        }.value
+        guard terms == searchTerms, filter == category else { return }
+        favoriteResults = result.0
+        sourceResults = result.1
+        catalogResults = result.2
     }
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
+                LazyVStack(alignment: .leading, spacing: 18) {
                     Text("搜索")
                         .font(.largeTitle)
                         .fontWeight(.bold)
                         .padding(.top, 8)
                     searchField
+                    CategoryFilterBar(selection: $category)
                     chips
-                    if trimmedQuery.isEmpty {
+                    if trimmedQuery.isEmpty && category == .all {
                         EmptyHint(
                             icon: "magnifyingglass",
                             title: "搜收藏、软件源和开源库",
-                            message: "中文场景词也能命中，比如「听歌」「短剧」「去广告」。本地没找到可切 GitHub 全网搜。"
+                            message: "中文场景词也能命中，比如「听歌」「短剧」「去广告」；也可以直接点上方分类逛，比如「游戏」。本地没找到可切 GitHub 全网搜。"
                         )
                     } else {
                         resultSection(title: "收藏", apps: favoriteResults)
                         resultSection(title: "软件源", apps: sourceResults)
                         resultSection(title: "开源库", apps: catalogResults, subtitle: "按相关度")
-                        githubCard
+                        if !trimmedQuery.isEmpty { githubCard }
                         if !githubResults.isEmpty {
                             resultSection(title: "GitHub 全网", apps: githubResults, subtitle: "按星标")
                         }
@@ -100,6 +131,12 @@ struct SearchView: View {
             .onChange(of: query) { _ in
                 githubResults = []
                 githubState = .idle
+            }
+            // 导入源应用数也进 id：刚导入大源回来搜索，结果立刻包含导入源应用
+            .task(id: query + "|" + category.rawValue + "|" + String(store.enabledSourceApps.count)) {
+                try? await Task.sleep(nanoseconds: 300_000_000)
+                guard !Task.isCancelled else { return }
+                await recomputeResults()
             }
         }
     }

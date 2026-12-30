@@ -3,6 +3,7 @@ import SwiftUI
 @main
 struct LaimaoSourceApp: App {
     @StateObject private var store = AppStore()
+    @StateObject private var downloads = DownloadManager.shared
     @State private var showSplash = true
 
     var body: some Scene {
@@ -10,6 +11,7 @@ struct LaimaoSourceApp: App {
             ZStack {
                 RootView()
                     .environmentObject(store)
+                    .environmentObject(downloads)
                 if showSplash && store.splashEnabled {
                     SplashView()
                         .transition(.opacity)
@@ -20,6 +22,7 @@ struct LaimaoSourceApp: App {
             .task {
                 // 刷新走 store 自己的任务，不绑开屏视图生命周期（绑视图会被取消，目录 cancelled）
                 store.startInitialRefresh()
+                store.startUpdateCheckIfNeeded()
                 try? await Task.sleep(nanoseconds: 1_200_000_000)
                 withAnimation(.easeOut(duration: 0.35)) { showSplash = false }
             }
@@ -72,6 +75,7 @@ struct SplashView: View {
 struct RootView: View {
     @EnvironmentObject private var store: AppStore
     @State private var selectedTab = 0
+    @State private var showUpdateDetail = false
 
     var body: some View {
         TabView(selection: $selectedTab) {
@@ -90,5 +94,40 @@ struct RootView: View {
                 .badge(store.favoritesWithUpdates.count)
         }
         .tint(.brand)
+        .alert(
+            "发现新版 \(store.availableUpdate?.version ?? "")",
+            isPresented: Binding(
+                get: { store.availableUpdate != nil && !showUpdateDetail && !store.updatePresentedInSettings },
+                set: { if !$0 && !showUpdateDetail { store.dismissUpdateForThisLaunch() } }
+            )
+        ) {
+            Button("去更新") { showUpdateDetail = true }
+            Button("稍后", role: .cancel) { store.dismissUpdateForThisLaunch() }
+        } message: {
+            Text(updateAlertMessage)
+        }
+        .sheet(isPresented: $showUpdateDetail, onDismiss: {
+            store.dismissUpdateForThisLaunch()
+        }) {
+            if let update = store.availableUpdate {
+                NavigationStack {
+                    DetailView(app: update)
+                        .toolbar {
+                            ToolbarItem(placement: .confirmationAction) {
+                                Button("完成") { showUpdateDetail = false }
+                            }
+                        }
+                }
+                .environmentObject(store)
+            }
+        }
+    }
+
+    private var updateAlertMessage: String {
+        guard let update = store.availableUpdate else { return "" }
+        let notes = update.versionNotes ?? update.versions.first?.notes ?? ""
+        let trimmed = notes.trimmingCharacters(in: .whitespacesAndNewlines)
+        let head = "赖猫软件源 \(update.version ?? "") 已发布，你现在是 \(AppConfig.currentVersion)。"
+        return trimmed.isEmpty ? head : head + "\n\n" + String(trimmed.prefix(300))
     }
 }
