@@ -53,38 +53,58 @@ enum Format {
 /// 性能护栏：列表行只用 regular 非交互玻璃、无阴影无模糊叠加，
 /// 交互玻璃只给按钮/胶囊；底栏是系统 TabView，iOS 26 自动液态玻璃。
 extension View {
+    // 编译期守卫：Glass/glassEffect 是 iOS 26 SDK（Xcode 26 / Swift 6.2）才有的符号，
+    // #available 只是运行时判断，旧 SDK 编译期照样报 cannot find 'Glass' in scope。
+    // CI 现为 macos-15 + Xcode 16.4，走 material 降级先编过；
+    // workflow 换到带 Xcode 26 的镜像后同一份代码自动启用原生液态玻璃，无需再改。
     @ViewBuilder
     func glassSurface(cornerRadius: CGFloat = 18, tint: Color? = nil, interactive: Bool = false) -> some View {
+        #if compiler(>=6.2)
         if #available(iOS 26.0, *) {
             var glass = Glass.regular
             if let tint { glass = glass.tint(tint) }
             if interactive { glass = glass.interactive() }
             self.glassEffect(glass, in: .rect(cornerRadius: cornerRadius))
         } else {
-            self.background(
-                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                    .fill(tint.map { AnyShapeStyle($0.opacity(0.16)) } ?? AnyShapeStyle(.regularMaterial))
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                    .strokeBorder(Color.primary.opacity(0.08), lineWidth: 0.5)
-            )
+            materialSurface(cornerRadius: cornerRadius, tint: tint)
         }
+        #else
+        materialSurface(cornerRadius: cornerRadius, tint: tint)
+        #endif
     }
 
     @ViewBuilder
     func glassCapsule(tint: Color? = nil, interactive: Bool = true) -> some View {
+        #if compiler(>=6.2)
         if #available(iOS 26.0, *) {
             var glass = Glass.regular
             if let tint { glass = glass.tint(tint) }
             if interactive { glass = glass.interactive() }
             self.glassEffect(glass, in: .capsule)
         } else {
-            self.background(
-                Capsule().fill(tint.map { AnyShapeStyle($0.opacity(0.16)) } ?? AnyShapeStyle(.regularMaterial))
-            )
-            .overlay(Capsule().strokeBorder(Color.primary.opacity(0.08), lineWidth: 0.5))
+            materialCapsule(tint: tint)
         }
+        #else
+        materialCapsule(tint: tint)
+        #endif
+    }
+
+    private func materialSurface(cornerRadius: CGFloat, tint: Color?) -> some View {
+        self.background(
+            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                .fill(tint.map { AnyShapeStyle($0.opacity(0.16)) } ?? AnyShapeStyle(.regularMaterial))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                .strokeBorder(Color.primary.opacity(0.08), lineWidth: 0.5)
+        )
+    }
+
+    private func materialCapsule(tint: Color?) -> some View {
+        self.background(
+            Capsule().fill(tint.map { AnyShapeStyle($0.opacity(0.16)) } ?? AnyShapeStyle(.regularMaterial))
+        )
+        .overlay(Capsule().strokeBorder(Color.primary.opacity(0.08), lineWidth: 0.5))
     }
 }
 
