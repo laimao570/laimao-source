@@ -3,17 +3,17 @@
     {
       "bundleId": "com.maoyue.app",
       "category": "影音",
-      "downloadUrl": "https://github.com/laimao570/meowlody/releases/download/v1.4.1/Meowlody-1.4.1-unsigned.ipa",
+      "downloadUrl": "https://github.com/laimao570/meowlody/releases/download/v1.4.3/Meowlody-1.4.3-unsigned.ipa",
       "featured": true,
       "iconUrl": "https://raw.githubusercontent.com/laimao570/meowlody/main/docs/assets/icon.png",
       "minOS": "16.0",
       "name": "Meowlody",
       "repo": "laimao570/meowlody",
-      "sizeBytes": 15191991,
-      "stars": null,
+      "sizeBytes": 15134395,
+      "stars": 3,
       "summary": "喵的旋律 · 多平台音乐",
-      "updatedAt": "2026-12-29",
-      "version": "1.4.1"
+      "updatedAt": "2026-12-30",
+      "version": "1.4.3"
     },
     {
       "bundleId": "com.maoguo.app",
@@ -25,7 +25,7 @@
       "name": "Meowdrama",
       "repo": "laimao570/meowdrama",
       "sizeBytes": 11476310,
-      "stars": null,
+      "stars": 2,
       "summary": "喵的短剧 · 布局一，菜单胶囊，圆圈跟手",
       "updatedAt": "2026-12-29",
       "version": "1.1.8"
@@ -33,17 +33,17 @@
     {
       "bundleId": null,
       "category": "工具",
-      "downloadUrl": null,
+      "downloadUrl": "https://github.com/capbeard/polaris/releases/download/ipa-v0.7.2/polaris-v0.7.2-unsigned.ipa",
       "featured": false,
       "iconUrl": null,
       "minOS": "16.0",
       "name": "Polaris",
       "repo": "capbeard/polaris",
-      "sizeBytes": null,
-      "stars": null,
+      "sizeBytes": 2033994,
+      "stars": 46,
       "summary": "开源应用与侧载雷达",
-      "updatedAt": null,
-      "version": null
+      "updatedAt": "2026-12-30",
+      "version": "ipa-v0.7.2"
     },
     {
       "bundleId": null,
@@ -56,7 +56,7 @@
       "name": "AltStore",
       "repo": "altstoreio/AltStore",
       "sizeBytes": 40616419,
-      "stars": 15425,
+      "stars": 15438,
       "summary": "侧载安装器",
       "updatedAt": "2026-09-30",
       "version": "2.3"
@@ -72,7 +72,7 @@
       "name": "SideStore",
       "repo": "SideStore/SideStore",
       "sizeBytes": 27770821,
-      "stars": 8426,
+      "stars": 8438,
       "summary": "免电脑侧载安装器",
       "updatedAt": "2026-09-15",
       "version": "0.7.0-alpha"
@@ -88,7 +88,7 @@
       "name": "Feather",
       "repo": "claration/Feather",
       "sizeBytes": 14207944,
-      "stars": 5525,
+      "stars": 5529,
       "summary": "证书签名安装器",
       "updatedAt": "2026-12-09",
       "version": "2.10.1"
@@ -97,14 +97,14 @@
       "bundleId": null,
       "category": "签名与容器",
       "collectedAt": "2026-12-30",
-      "downloadUrl": "https://github.com/LiveContainer/LiveContainer/releases/download/3.8.0/LiveContainer.ipa",
+      "downloadUrl": "https://github.com/LiveContainer/LiveContainer/releases/download/3.8.0/LiveContainer%2BSideStore.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/LiveContainer/LiveContainer/main/screenshots/AppIcon1024.png",
       "minOS": null,
       "name": "LiveContainer",
       "repo": "LiveContainer/LiveContainer",
-      "sizeBytes": 4707271,
-      "stars": 16194,
+      "sizeBytes": 35403538,
+      "stars": 16224,
       "summary": "免签名运行 IPA 容器",
       "updatedAt": "2026-07-17",
       "version": "3.8.0"
@@ -120,7 +120,7 @@
       "name": "UTM",
       "repo": "utmapp/UTM",
       "sizeBytes": 150730267,
-      "stars": 37688,
+      "stars": 37692,
       "summary": "虚拟机",
       "updatedAt": "2026-11-18",
       "version": "5.0.9-2"
@@ -136,7 +136,7 @@
       "name": "iSH",
       "repo": "ish-app/ish",
       "sizeBytes": 4232682,
-      "stars": 20947,
+      "stars": 20946,
       "summary": "Linux Shell 终端",
       "updatedAt": "2023-05-20",
       "version": "builds/494"
@@ -145,17 +145,17 @@
       "bundleId": null,
       "category": "影音",
       "collectedAt": "2026-12-30",
-      "downloadUrl": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.2.2-pre2/PiliPlus_ios_2.2.2%2B5726.ipa",
+      "downloadUrl": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.2.2-pre3/PiliPlus_ios_2.2.2%2B5765.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/bggRGjQaUbCoE/PiliPlus/main/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_1024.png",
       "minOS": null,
       "name": "PiliPlus",
       "repo": "bggRGjQaUbCoE/PiliPlus",
-      "sizeBytes": 25155285,
-      "stars": 22930,
+      "sizeBytes": 25433314,
+      "stars": 22960,
       "summary": "哔哩哔哩第三方客户端",
-      "updatedAt": "2026-12-27",
-      "version": "2.2.2-pre2"
+      "updatedAt": "2026-12-30",
+      "version": "2.2.2-pre3"
     },
     {
       "bundleId": null,
@@ -168,7 +168,7 @@
       "name": "Kazumi",
       "repo": "Predidit/Kazumi",
       "sizeBytes": 31508308,
-      "stars": 47275,
+      "stars": 47304,
       "summary": "番剧聚合播放",
       "updatedAt": "2026-12-28",
       "version": "2.5.2"
@@ -216,7 +216,7 @@
       "name": "Aidoku",
       "repo": "Aidoku/Aidoku",
       "sizeBytes": 15039389,
-      "stars": 4979,
+      "stars": 4983,
       "summary": "漫画阅读器",
       "updatedAt": "2026-11-30",
       "version": "0.9.1"
@@ -232,7 +232,7 @@
       "name": "Hiddify",
       "repo": "hiddify/hiddify-app",
       "sizeBytes": 117699653,
-      "stars": 35567,
+      "stars": 35580,
       "summary": "代理客户端",
       "updatedAt": "2026-11-19",
       "version": "5.9.15"
@@ -248,7 +248,7 @@
       "name": "StikDebug",
       "repo": "StephenDev0/StikDebug",
       "sizeBytes": 17399661,
-      "stars": 3691,
+      "stars": 3695,
       "summary": "JIT 调试工具",
       "updatedAt": "2026-12-16",
       "version": "3.4.0"
@@ -312,7 +312,7 @@
       "name": "Delta",
       "repo": "rileytestut/Delta",
       "sizeBytes": 87734964,
-      "stars": 6347,
+      "stars": 6350,
       "summary": "多平台游戏模拟器",
       "updatedAt": "2024-07-11",
       "version": "1.6"
