@@ -60,7 +60,7 @@ struct SourcesView: View {
                                     Image(systemName: "square.and.arrow.up").frame(width: 44, height: 44)
                                 }.accessibilityLabel("导出源条目")
                                 Button(role: .destructive) { store.removeManualApp(id: app.id) } label: {
-                                    Image(systemName: "trash").frame(width: 44, height: 44)
+                                    Image(systemName: "trash").frame(width: 34, height: 44)
                                 }.accessibilityLabel("删除录入")
                             }
                             .padding(12).glassSurface(cornerRadius: 16)
@@ -150,16 +150,17 @@ struct SourcesView: View {
                     .font(.caption)
                     .foregroundColor(.red)
             }
-            HStack(spacing: 10) {
+            HStack(spacing: 6) {
                 NavigationLink(value: source) {
-                    // 统一定宽定高单行：数字再长也不换行撑成圆（洋洋哥哥 1.0.6）
+                    // 1.1.1：字改白色（深蓝字压深蓝玻璃看不见）；定宽136+箭头34，
+                    // 一行总宽收进卡片，开关不再被裁出屏幕
                     Text("查看 \(source.apps.count.formatted()) 个应用")
                         .font(.subheadline)
                         .fontWeight(.semibold)
-                        .foregroundColor(.brand)
+                        .foregroundColor(.white)
                         .lineLimit(1)
-                        .minimumScaleFactor(0.85)
-                        .frame(width: 158, height: 40)
+                        .minimumScaleFactor(0.8)
+                        .frame(width: 136, height: 40)
                         .glassCapsule(tint: .brand)
                 }
                 .buttonStyle(.plain)
@@ -169,22 +170,23 @@ struct SourcesView: View {
                 .font(.subheadline)
                 Spacer()
                 Button { store.moveSource(id: source.id, offset: -1) } label: {
-                    Image(systemName: "chevron.up").frame(width: 44, height: 44)
+                    Image(systemName: "chevron.up").frame(width: 34, height: 44)
                 }.accessibilityLabel("上移")
                 Button { store.moveSource(id: source.id, offset: 1) } label: {
-                    Image(systemName: "chevron.down").frame(width: 44, height: 44)
+                    Image(systemName: "chevron.down").frame(width: 34, height: 44)
                 }.accessibilityLabel("下移")
                 Toggle("", isOn: Binding(
                     get: { source.enabled },
                     set: { store.setSourceEnabled(id: source.id, enabled: $0) }
                 ))
                 .labelsHidden()
+                .fixedSize()
                 .tint(.brand)
                 if !source.isPreset {
                     Button(role: .destructive) {
                         store.removeSource(id: source.id)
                     } label: {
-                        Image(systemName: "trash").frame(width: 44, height: 44)
+                        Image(systemName: "trash").frame(width: 34, height: 44)
                     }
                     .accessibilityLabel("删除源")
                 }

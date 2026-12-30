@@ -46,23 +46,23 @@ struct SplashView: View {
     var body: some View {
         ZStack {
             Color.brand.ignoresSafeArea()
-            VStack(spacing: 18) {
-                // 本地启动图，与系统启动页同一张：不再远程加载，
-                // 免得网络慢时开屏先空一帧（闪白/闪空的另一半根源）
-                Image("LaunchIcon")
-                    .resizable()
-                    .scaledToFill()
+            // 1.1.1 无缝不跳：图标固定屏幕正中 112，与系统启动图
+            // 同图同尺寸同位置；标题用 offset 挂在下方，不参与居中计算，
+            // 否则图标被标题顶偏，启动图→开屏跳一下（洋洋哥哥录屏）
+            Image("LaunchIcon")
+                .resizable()
+                .scaledToFit()
                 .frame(width: 112, height: 112)
                 .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
-                VStack(spacing: 6) {
+            VStack(spacing: 6) {
                     Text(AppConfig.appName)
                         .font(.system(size: 30, weight: .bold, design: .rounded))
                         .foregroundColor(.white)
                     Text(AppConfig.slogan)
                         .font(.subheadline)
                         .foregroundColor(.white.opacity(0.75))
-                }
             }
+            .offset(y: 96)
         }
     }
 }
