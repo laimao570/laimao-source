@@ -190,7 +190,7 @@ struct SearchView: View {
             SectionHeader(title: title, subtitle: subtitle ?? "\(apps.count) 个结果")
             ForEach(apps) { app in
                 NavigationLink(value: app) {
-                    AppRow(app: app, trailingText: "获取")
+                    AppRow(app: app, trailingText: "获取").equatable()
                 }
                 .buttonStyle(.plain)
             }

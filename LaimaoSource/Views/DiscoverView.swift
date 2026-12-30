@@ -11,6 +11,11 @@ struct DiscoverView: View {
     /// 导入源聚合段：分类过滤+排序结果（后台算好缓存，两万级也不在渲染时算）
     @State private var filteredImported: [CatalogApp] = []
     @State private var importedCounts: [CategoryFilter: Int] = [:]
+    /// 精选/雷达过滤排序与分类计数也缓存：旧版在 body 里现算，
+    /// store 任何状态变化都重跑，滑动时白白耗主线程
+    @State private var filteredFeatured: [CatalogApp] = []
+    @State private var filteredRadar: [CatalogApp] = []
+    @State private var categoryCounts: [CategoryFilter: Int] = [:]
     /// 分页渲染：先画 60 行，滑到底再加 200
     @State private var visibleImportedCount = 60
 
@@ -47,7 +52,7 @@ struct DiscoverView: View {
                 DetailView(app: app)
             }
             .refreshable { await store.refreshAll() }
-            .task(id: category.rawValue + "|" + sortMode.rawValue + "|" + String(store.importedApps.count)) {
+            .task(id: category.rawValue + "|" + sortMode.rawValue + "|" + String(store.importedApps.count) + "|" + String(store.featuredApps.count) + "|" + String(store.radarApps.count) + "|" + String(store.lastRefreshAt?.timeIntervalSince1970 ?? 0)) {
                 await refilterImported()
             }
             .sheet(isPresented: $showSettings) {
@@ -125,32 +130,15 @@ struct DiscoverView: View {
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 
-    private var filteredFeatured: [CatalogApp] {
-        store.sorted(store.featuredApps.filter { $0.matchesCategory(category) }, by: sortMode)
-    }
 
-    private var filteredRadar: [CatalogApp] {
-        store.sorted(store.radarApps.filter { $0.matchesCategory(category) }, by: sortMode)
-    }
 
-    private var categoryCounts: [CategoryFilter: Int] {
-        var counts: [CategoryFilter: Int] = [.all: store.featuredApps.count + store.radarApps.count]
-        for app in store.featuredApps + store.radarApps {
-            if let filter = CategoryFilter(rawValue: app.appCategory.rawValue) {
-                counts[filter, default: 0] += 1
-            }
-        }
-        // 导入源条数后台算好合并进来，分类条上是三段总和
-        for (filter, count) in importedCounts {
-            counts[filter, default: 0] += count
-        }
-        return counts
-    }
 
     /// 导入源聚合段的分类过滤+排序+计数全放后台：
     /// 两万级大源也只在切分类/排序/数据变化时算一次，渲染只画分页那几十行。
     private func refilterImported() async {
         let apps = store.importedApps
+        let featured = store.featuredApps
+        let radar = store.radarApps
         let filter = category
         let mode = sortMode
         let result = await Task.detached(priority: .userInitiated) {
@@ -161,11 +149,26 @@ struct DiscoverView: View {
                 }
             }
             let filtered = filter == .all ? apps : apps.filter { $0.matchesCategory(filter) }
-            return (AppStore.sortedApps(filtered, by: mode), counts)
+            var totalCounts: [CategoryFilter: Int] = [.all: featured.count + radar.count]
+            for app in featured + radar {
+                if let f = CategoryFilter(rawValue: app.appCategory.rawValue) {
+                    totalCounts[f, default: 0] += 1
+                }
+            }
+            for (f, count) in counts { totalCounts[f, default: 0] += count }
+            return (
+                AppStore.sortedApps(filtered, by: mode), counts,
+                AppStore.sortedApps(featured.filter { $0.matchesCategory(filter) }, by: mode),
+                AppStore.sortedApps(radar.filter { $0.matchesCategory(filter) }, by: mode),
+                totalCounts
+            )
         }.value
         guard filter == category, mode == sortMode else { return }
         filteredImported = result.0
         importedCounts = result.1
+        filteredFeatured = result.2
+        filteredRadar = result.3
+        categoryCounts = result.4
         visibleImportedCount = 60
     }
 
@@ -186,7 +189,7 @@ struct DiscoverView: View {
             } else {
                 ForEach(filteredFeatured) { app in
                     NavigationLink(value: app) {
-                        AppRow(app: app, trailingText: "获取", trailingFilled: true)
+                        AppRow(app: app, trailingText: "获取", trailingFilled: true).equatable()
                     }
                     .buttonStyle(.plain)
                 }
@@ -205,7 +208,7 @@ struct DiscoverView: View {
             } else {
                 ForEach(filteredRadar) { app in
                     NavigationLink(value: app) {
-                        AppRow(app: app, trailingText: "获取")
+                        AppRow(app: app, trailingText: "获取").equatable()
                     }
                     .buttonStyle(.plain)
                 }
@@ -235,17 +238,17 @@ struct DiscoverView: View {
             } else {
                 ForEach(Array(filteredImported.prefix(visibleImportedCount))) { app in
                     NavigationLink(value: app) {
-                        AppRow(app: app, trailingText: "获取")
+                        AppRow(app: app, trailingText: "获取").equatable()
                     }
                     .buttonStyle(.plain)
                 }
                 if visibleImportedCount < filteredImported.count {
                     Button("加载更多（已显示 \(visibleImportedCount) / \(filteredImported.count)）") {
-                        visibleImportedCount += 200
+                        visibleImportedCount += 60
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 10)
-                    .onAppear { visibleImportedCount += 100 }
+                    .onAppear { visibleImportedCount += 60 }
                 }
             }
     }

@@ -48,29 +48,35 @@ enum Format {
 
 
 /// 图标缓存：内存 NSCache + 磁盘缓存 + ImageIO 降采样。
-/// 1.0.3 深挖卡顿：旧实现是 actor，下载/读盘/解码全串行排队，
-/// 一屏图标逐个等；失败图标无负缓存、每行出现都重试打网络（请求风暴）。
-/// 现在：内存命中同步直出（不闪占位），下载解码并行但限并发 6，
-/// 失败记负缓存 10 分钟不再重试。
+/// 1.0.4 深挖卡顿：1.0.3 的下载任务是 Task.detached + 信号量，
+/// 行滑出屏幕任务也不取消，快速下滑时成百上千个已滑过的图标
+/// 还在排队下载解码抢 CPU/网络，越滑越卡。现在：
+/// - 结构化任务随行消失自动取消，排队中的直接放弃；
+/// - 可取消的异步限流门（并发 6），不占线程等信号量；
+/// - 磁盘目录只建一次（旧版每张图标都 createDirectory）；
+/// - 专用会话限每主机连接，失败负缓存 10 分钟不变。
 final class IconCache: @unchecked Sendable {
     static let shared = IconCache()
     private let memory = NSCache<NSString, UIImage>()
     private let lock = NSLock()
     private var inFlight: [String: Task<UIImage?, Never>] = [:]
     private var failures: [String: Date] = [:]
-    private let gate = DispatchSemaphore(value: 6)
+    private let gate = AsyncGate(permits: 6)
+    private let session: URLSession
+    private let diskDir: URL
 
     init() {
         memory.countLimit = 400
         memory.totalCostLimit = 48 * 1024 * 1024
-    }
-
-    private var diskDir: URL {
+        let config = URLSessionConfiguration.default
+        config.httpMaximumConnectionsPerHost = 6
+        config.timeoutIntervalForRequest = 12
+        config.requestCachePolicy = .returnCacheDataElseLoad
+        session = URLSession(configuration: config)
         let base = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first
             ?? FileManager.default.temporaryDirectory
-        let dir = base.appendingPathComponent("Icons", isDirectory: true)
-        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        return dir
+        diskDir = base.appendingPathComponent("Icons", isDirectory: true)
+        try? FileManager.default.createDirectory(at: diskDir, withIntermediateDirectories: true)
     }
 
     private func diskURL(for key: String) -> URL {
@@ -97,38 +103,49 @@ final class IconCache: @unchecked Sendable {
             lock.unlock()
             return await task.value
         }
-        let task = Task.detached(priority: .utility) { [self] () -> UIImage? in
-            gate.wait()
-            defer { gate.signal() }
+        // 不用 detached：调用方（列表行）消失/取消时这里跟着取消，
+        // 滑过去的图标不再下载解码
+        let task = Task(priority: .utility) { [self] () -> UIImage? in
+            guard await gate.acquire() else { return nil }
+            defer { Task { await gate.release() } }
+            if Task.isCancelled { return nil }
             let file = diskURL(for: key)
             var data = try? Data(contentsOf: file)
             if data == nil {
+                if Task.isCancelled { return nil }
                 var request = URLRequest(url: url)
-                request.timeoutInterval = 15
-                request.cachePolicy = .returnCacheDataElseLoad
-                data = try? await URLSession.shared.data(for: request).0
+                request.timeoutInterval = 12
+                data = try? await session.data(for: request).0
                 if let data, data.count > 100 {
-                    try? data.write(to: file, options: [.atomic])
+                    let toWrite = data
+                    Task.detached(priority: .background) {
+                        try? toWrite.write(to: file, options: [.atomic])
+                    }
                 }
             }
-            guard let data, data.count > 100 else { return nil }
+            guard let data, data.count > 100, !Task.isCancelled else { return nil }
             return Self.downsample(data: data, maxPixel: maxPixel)
         }
         inFlight[key] = task
         lock.unlock()
-        let image = await task.value
+        let image = await withTaskCancellationHandler {
+            await task.value
+        } onCancel: {
+            task.cancel()
+        }
         lock.lock()
         inFlight[key] = nil
-        if image == nil { failures[key] = Date() }
+        // 取消不算失败，不进负缓存（滑回来还要能加载）
+        if image == nil, !Task.isCancelled { failures[key] = Date() }
         lock.unlock()
         if let image {
-            let cost = Int(image.size.width * image.size.height * 4)
-            memory.setObject(image, forKey: key as NSString, cost: cost)
+            let pixels = image.size.width * image.scale * image.size.height * image.scale
+            memory.setObject(image, forKey: key as NSString, cost: Int(pixels * 4))
         }
         return image
     }
 
-    /// 只解码到显示尺寸（@3x），不把 1024 原图整张塞进内存
+    /// 只解码到显示尺寸，不把 1024 原图整张塞进内存
     private static func downsample(data: Data, maxPixel: CGFloat) -> UIImage? {
         guard let source = CGImageSourceCreateWithData(data as CFData, nil) else {
             return UIImage(data: data)
@@ -143,6 +160,47 @@ final class IconCache: @unchecked Sendable {
             return UIImage(data: data)
         }
         return UIImage(cgImage: cg)
+    }
+}
+
+/// 可取消的异步限流门：排队等许可时任务被取消就直接放弃，
+/// 不像信号量那样占着线程、滑过去的活还排队干完。
+actor AsyncGate {
+    private var permits: Int
+    private var waiters: [(id: UUID, continuation: CheckedContinuation<Bool, Never>)] = []
+
+    init(permits: Int) { self.permits = permits }
+
+    func acquire() async -> Bool {
+        if Task.isCancelled { return false }
+        if permits > 0 {
+            permits -= 1
+            return true
+        }
+        let id = UUID()
+        return await withTaskCancellationHandler {
+            await withCheckedContinuation { continuation in
+                waiters.append((id, continuation))
+            }
+        } onCancel: {
+            Task { await self.cancelWaiter(id) }
+        }
+    }
+
+    private func cancelWaiter(_ id: UUID) {
+        if let index = waiters.firstIndex(where: { $0.id == id }) {
+            let waiter = waiters.remove(at: index)
+            waiter.continuation.resume(returning: false)
+        }
+    }
+
+    func release() {
+        if waiters.isEmpty {
+            permits += 1
+        } else {
+            let waiter = waiters.removeFirst()
+            waiter.continuation.resume(returning: true)
+        }
     }
 }
 
@@ -172,8 +230,13 @@ struct AppIconView: View {
         .frame(width: size, height: size)
         .clipShape(RoundedRectangle(cornerRadius: size * 0.24, style: .continuous))
         .task(id: urlString) {
-            guard let urlString, let url = URL(string: urlString) else { return }
-            image = await IconCache.shared.image(url: url, maxPixel: size * 3)
+            guard image == nil, let urlString, let url = URL(string: urlString) else { return }
+            // 快速下滑时行一闪而过：停稳 90ms 还在屏上才加载，
+            // 飞过去的行不发请求、不解码
+            try? await Task.sleep(nanoseconds: 90_000_000)
+            guard !Task.isCancelled else { return }
+            let loaded = await IconCache.shared.image(url: url, maxPixel: min(size * 3, 180))
+            if !Task.isCancelled { image = loaded }
         }
     }
 
@@ -198,19 +261,33 @@ struct OriginTag: View {
             .foregroundColor(.brand)
             .padding(.horizontal, 6)
             .padding(.vertical, 2)
-            .background(Color.brand.opacity(0.12))
-            .clipShape(Capsule())
+            .background(Capsule().fill(Color.brand.opacity(0.12)))
     }
 }
 
 /// 应用列表行（发现/搜索/收藏/源详情共用）
-struct AppRow: View {
+/// 简介照 LCSign 信息量：默认两行，长简介点「展开」看全文。
+/// Equatable 只比展示字段：store 任何状态变化时，未变的行跳过重绘。
+struct AppRow: View, Equatable {
     var app: CatalogApp
     var trailingText: String? = nil
     var trailingFilled: Bool = false
+    @State private var expanded = false
+
+    static func == (lhs: AppRow, rhs: AppRow) -> Bool {
+        lhs.app.id == rhs.app.id
+            && lhs.app.name == rhs.app.name
+            && lhs.app.iconUrl == rhs.app.iconUrl
+            && lhs.app.introText == rhs.app.introText
+            && lhs.app.version == rhs.app.version
+            && lhs.app.sizeBytes == rhs.app.sizeBytes
+            && lhs.app.originLabel == rhs.app.originLabel
+            && lhs.trailingText == rhs.trailingText
+            && lhs.trailingFilled == rhs.trailingFilled
+    }
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(alignment: .top, spacing: 12) {
             AppIconView(urlString: app.iconUrl, name: app.name)
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 6) {
@@ -220,11 +297,21 @@ struct AppRow: View {
                         .lineLimit(1)
                     OriginTag(text: app.originLabel)
                 }
-                if let summary = app.summary, !summary.isEmpty {
-                    Text(summary)
+                if let intro = app.introText, !intro.isEmpty {
+                    Text(intro)
                         .font(.subheadline)
                         .foregroundColor(.secondary)
-                        .lineLimit(1)
+                        .lineLimit(expanded ? nil : 2)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if isLongIntro(intro) {
+                        Text(expanded ? "收起 ⌃" : "展开 ⌄")
+                            .font(.caption)
+                            .fontWeight(.medium)
+                            .foregroundColor(.brand)
+                            .padding(.vertical, 2)
+                            .contentShape(Rectangle())
+                            .onTapGesture { expanded.toggle() }
+                    }
                 }
                 Text(metaLine)
                     .font(.caption)
@@ -239,14 +326,23 @@ struct AppRow: View {
                     .foregroundColor(trailingFilled ? .white : .brand)
                     .padding(.horizontal, 16)
                     .padding(.vertical, 7)
-                    .background(trailingFilled ? Color.brand : Color.brand.opacity(0.12))
-                    .clipShape(Capsule())
+                    .background(
+                        Capsule().fill(trailingFilled ? Color.brand : Color.brand.opacity(0.12))
+                    )
             }
         }
         .padding(14)
         .frame(minHeight: 80)
-        .background(Color.cardBackground)
-        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        // 形状填充代替 clipShape：每行少一次离屏裁剪，滑动更顺
+        .background(
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .fill(Color.cardBackground)
+        )
+        .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+    }
+
+    private func isLongIntro(_ intro: String) -> Bool {
+        intro.count > 56 || intro.contains("\n")
     }
 
     private var metaLine: String {

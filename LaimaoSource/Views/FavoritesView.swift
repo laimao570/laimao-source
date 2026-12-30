@@ -182,7 +182,7 @@ struct FavoritesView: View {
                         app: latest,
                         trailingText: statusText(favorite),
                         trailingFilled: store.favoriteHasUpdate(favorite)
-                    )
+                    ).equatable()
                 }
                 .buttonStyle(.plain)
                 .contextMenu {

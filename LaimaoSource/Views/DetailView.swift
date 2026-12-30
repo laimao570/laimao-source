@@ -41,10 +41,10 @@ struct DetailView: View {
                 metaStrip
                 tagsRow
                 downloadSection
-                if let text = current.detailText ?? current.summary, !text.isEmpty {
+                if let text = current.introText, !text.isEmpty {
                     infoCard(title: "说明", text: text)
                 }
-                if let notes = current.versionNotes, !notes.isEmpty {
+                if let notes = current.versionNotes, !notes.isEmpty, notes != current.introText {
                     infoCard(title: "更新说明", text: notes)
                 }
                 if !current.versions.isEmpty {

@@ -117,6 +117,18 @@ struct CatalogApp: Codable, Hashable, Identifiable {
         return origin.label
     }
 
+    /// 简介统一入口：各源键名不一（N1 等源把简介放在 versionDescription，
+    /// 旧版解析进了 versionNotes），列表/详情都从这里取，
+    /// 旧缓存不用刷新也能立刻显示简介。
+    var introText: String? {
+        for candidate in [detailText, summary, versionNotes, versions.first?.notes] {
+            if let candidate, !candidate.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                return candidate
+            }
+        }
+        return nil
+    }
+
     /// 统一分类：旧缓存/第三方源没标或标得五花八门时，按名称与简介现场归类。
     var appCategory: AppCategory {
         // 解析时已定类的直接用，不再跑关键词分类（两万条列表每行都算会卡）

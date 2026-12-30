@@ -213,17 +213,17 @@ struct SourceDetailView: View {
                         }
                         ForEach(Array(filteredApps.prefix(visibleCount))) { app in
                             NavigationLink(value: app) {
-                                AppRow(app: app, trailingText: "获取")
+                                AppRow(app: app, trailingText: "获取").equatable()
                             }
                             .buttonStyle(.plain)
                         }
                         if visibleCount < filteredApps.count {
                             Button("加载更多（已显示 \(visibleCount) / \(filteredApps.count)）") {
-                                visibleCount += 200
+                                visibleCount += 60
                             }
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 10)
-                            .onAppear { visibleCount += 200 }
+                            .onAppear { visibleCount += 60 }
                         }
                     }
                 } else {

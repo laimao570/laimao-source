@@ -329,42 +329,50 @@ final class AppStore: ObservableObject {
 
     func refreshSource(id: String) async {
         guard let index = sources.firstIndex(where: { $0.id == id }) else { return }
-        guard let url = URL(string: sources[index].url) else {
-            sources[index].health = .failed
-            sources[index].lastError = "链接不合法"
+        // 先改副本最后一次赋值：旧版逐字段改 sources[index]，
+        // 每个字段都触发一次全界面重绘，刷新期间滑动必卡
+        var source = sources[index]
+        guard let url = URL(string: source.url) else {
+            source.health = .failed
+            source.lastError = "链接不合法"
+            sources[index] = source
             persistSources()
             return
         }
         do {
-            let result = try await Network.fetch(url: url, etag: sources[index].etag)
-            sources[index].lastCheckedAt = Date()
-            sources[index].latencyMs = result.latencyMs
+            let result = try await Network.fetch(url: url, etag: source.etag)
+            source.lastCheckedAt = Date()
+            source.latencyMs = result.latencyMs
             if result.notModified {
-                sources[index].health = result.latencyMs > 3000 ? .slow : .ok
-                sources[index].lastError = nil
+                source.health = result.latencyMs > 3000 ? .slow : .ok
+                source.lastError = nil
             } else {
                 let data = result.data
-                let sourceUrl = sources[index].url
+                let sourceUrl = source.url
                 let parsed = try await Task.detached(priority: .userInitiated) {
                     try Network.parseSource(data: data, sourceUrl: sourceUrl)
                 }.value
-                if let name = parsed.name, !name.isEmpty { sources[index].name = name }
-                if let icon = parsed.iconUrl { sources[index].iconUrl = icon }
-                // 给每条补上源名标注
-                sources[index].apps = parsed.apps.map { app in
+                if let name = parsed.name, !name.isEmpty { source.name = name }
+                if let icon = parsed.iconUrl { source.iconUrl = icon }
+                let sourceName = source.name
+                source.apps = parsed.apps.map { app in
                     var copy = app
-                    if copy.sourceName == nil { copy.sourceName = sources[index].name }
+                    if copy.sourceName == nil { copy.sourceName = sourceName }
                     return copy
                 }
-                sources[index].etag = result.etag
-                sources[index].health = result.latencyMs > 3000 ? .slow : .ok
-                sources[index].lastError = nil
+                source.etag = result.etag
+                source.health = result.latencyMs > 3000 ? .slow : .ok
+                source.lastError = nil
             }
         } catch {
             // 失败保留上次缓存，只标健康状态
-            sources[index].health = .failed
-            sources[index].lastCheckedAt = Date()
-            sources[index].lastError = Network.chineseMessage(for: error)
+            source.health = .failed
+            source.lastCheckedAt = Date()
+            source.lastError = Network.chineseMessage(for: error)
+        }
+        // 刷新期间源可能被删/下标变化，按 id 找回来再赋值
+        if let current = sources.firstIndex(where: { $0.id == id }) {
+            sources[current] = source
         }
         recomputeDerived()
         persistSources()
@@ -700,7 +708,16 @@ final class AppStore: ObservableObject {
             }
             await MainActor.run { [weak self] in
                 guard let self else { return }
-                if let loadedSources, !loadedSources.isEmpty { self.sources = loadedSources }
+                if var loadedSources, !loadedSources.isEmpty {
+                    // 解析规则升级（1.0.4 简介字段全兼容）后，旧 ETag 会让
+                    // 服务器回 304、缓存永远补不上简介：清掉强制重拉一次
+                    if self.defaults.integer(forKey: "parseVersion") < 2 {
+                        for index in loadedSources.indices { loadedSources[index].etag = nil }
+                        self.catalogEtags = [:]
+                        self.defaults.set(2, forKey: "parseVersion")
+                    }
+                    self.sources = loadedSources
+                }
                 if let loadedFavorites { self.favorites = loadedFavorites }
                 if let loadedCatalog {
                     self.laimaoApps = loadedCatalog["laimao"] ?? []

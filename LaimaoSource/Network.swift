@@ -92,11 +92,42 @@ enum Network {
             if let s = d[key] as? String, !s.trimmingCharacters(in: .whitespaces).isEmpty {
                 return s.trimmingCharacters(in: .whitespacesAndNewlines)
             }
+            // 嵌套写法：description: {zh-Hans: "…", en: "…"} 或 {text: "…"}
+            if let nested = d[key] as? [String: Any] {
+                for lang in ["zh-Hans", "zh_CN", "zh", "text", "value", "en"] {
+                    if let s = nested[lang] as? String,
+                       !s.trimmingCharacters(in: .whitespaces).isEmpty {
+                        return s.trimmingCharacters(in: .whitespacesAndNewlines)
+                    }
+                }
+                if let s = nested.values.compactMap({ $0 as? String })
+                    .first(where: { !$0.trimmingCharacters(in: .whitespaces).isEmpty }) {
+                    return s.trimmingCharacters(in: .whitespacesAndNewlines)
+                }
+            }
             if let n = d[key] as? NSNumber, keys.contains("version") {
                 return n.stringValue
             }
         }
         return nil
+    }
+
+    /// 简介字段全兼容：AltSource 用 localizedDescription，N1 等源把简介
+    /// 放在 versionDescription（实测 18849/21204 条），还有 desc/intro 等变体。
+    /// 返回 (短简介, 完整说明, 版本说明)；说明与版本说明同文时只留一份。
+    static func introFields(_ d: [String: Any]) -> (summary: String?, detail: String?, notes: String?) {
+        let detail = str(d, ["localizedDescription", "description", "desc", "intro",
+                             "introduction", "detail", "details", "about",
+                             "versionDescription", "remark", "info"])
+        var summary = str(d, ["subtitle", "summary", "tagline", "shortDescription"])
+        if summary == nil, let detail {
+            // 没短简介就用说明首行截断，列表行直接能看
+            let firstLine = detail.split(separator: "\n").first.map(String.init) ?? detail
+            summary = String(firstLine.prefix(120))
+        }
+        var notes = str(d, ["versionDescription", "releaseNotes", "whatsNew", "changelog"])
+        if notes == detail { notes = nil }
+        return (summary, detail, notes)
     }
 
     static func int64(_ d: [String: Any], _ keys: [String]) -> Int64? {
@@ -210,13 +241,14 @@ enum Network {
             }
         }
         let repo = str(d, ["repo", "repository", "githubRepo"]) ?? repoFromDownloadUrl(download)
+        let intro = introFields(d)
         return CatalogApp(
             name: name,
             bundleId: str(d, ["bundleId", "bundleIdentifier", "canonicalId"]),
             iconUrl: fixedIconUrl(name: name, iconUrl: str(d, ["iconUrl", "iconURL", "icon"])),
-            summary: str(d, ["summary", "subtitle", "tagline"]),
-            detailText: str(d, ["description", "localizedDescription", "detail"]),
-            category: AppCategory.classify(raw: str(d, ["category", "categories"]), name: name, summary: str(d, ["summary", "subtitle", "tagline"]), detail: str(d, ["description", "localizedDescription", "detail"])).rawValue,
+            summary: intro.summary,
+            detailText: intro.detail,
+            category: AppCategory.classify(raw: str(d, ["category", "categories"]), name: name, summary: intro.summary, detail: intro.detail).rawValue,
             version: version,
             sizeBytes: size,
             downloadUrl: download,
@@ -226,7 +258,7 @@ enum Network {
             minOS: str(d, ["minOS", "minOSVersion", "minimumOSVersion"]),
             origin: origin,
             featured: bool(d, ["featured"]),
-            versionNotes: str(d, ["versionDescription", "releaseNotes", "notes"]),
+            versionNotes: intro.notes,
             versions: parseVersions(d)
         )
     }
@@ -241,7 +273,7 @@ enum Network {
                 downloadUrl: str(v, ["downloadUrl", "downloadURL", "url"]),
                 sizeBytes: int64(v, ["sizeBytes", "size"]),
                 minOS: str(v, ["minOSVersion", "minOS", "minimumOSVersion"]),
-                notes: str(v, ["localizedDescription", "description", "notes"])
+                notes: str(v, ["localizedDescription", "description", "versionDescription", "desc", "intro", "notes"])
             )
         }
     }
@@ -286,13 +318,18 @@ enum Network {
             let versions = parseVersions(d)
             let latest = versions.first
             let download = str(d, ["downloadURL", "downloadUrl", "ipaUrl", "url"]) ?? latest?.downloadUrl
+            var intro = introFields(d)
+            if intro.detail == nil { intro.detail = latest?.notes }
+            if intro.summary == nil, let detail = intro.detail {
+                intro.summary = String((detail.split(separator: "\n").first.map(String.init) ?? detail).prefix(120))
+            }
             let app = CatalogApp(
                 name: name,
                 bundleId: str(d, ["bundleIdentifier", "bundleId", "bundle_id", "packageName"]),
                 iconUrl: fixedIconUrl(name: name, iconUrl: str(d, ["iconURL", "iconUrl", "icon"])),
-                summary: str(d, ["subtitle", "summary", "tagline"]),
-                detailText: str(d, ["localizedDescription", "description", "detail"]),
-                category: AppCategory.classify(raw: str(d, ["category"]), name: name, summary: str(d, ["subtitle", "summary", "tagline"]), detail: str(d, ["localizedDescription", "description", "detail"])).rawValue,
+                summary: intro.summary,
+                detailText: intro.detail,
+                category: AppCategory.classify(raw: str(d, ["category"]), name: name, summary: intro.summary, detail: intro.detail).rawValue,
                 version: str(d, ["version"]) ?? latest?.version,
                 sizeBytes: int64(d, ["size", "sizeBytes"]) ?? latest?.sizeBytes,
                 downloadUrl: download,
@@ -303,7 +340,7 @@ enum Network {
                 origin: .source,
                 sourceName: sourceName,
                 sourceUrl: sourceUrl,
-                versionNotes: str(d, ["versionDescription", "releaseNotes"]),
+                versionNotes: intro.notes,
                 versions: versions
             )
             apps.append(app)
@@ -319,8 +356,15 @@ enum Network {
                 apps[index].id += "#\(index)"
             }
             seenIds.insert(apps[index].id)
-            if let detail = apps[index].detailText, detail.count > 400 {
-                apps[index].detailText = String(detail.prefix(400))
+            // 简介保留完整信息量（LCSign 同款），只对极长文案封顶省内存
+            if let detail = apps[index].detailText, detail.count > 2000 {
+                apps[index].detailText = String(detail.prefix(2000))
+            }
+            if let notes = apps[index].versionNotes, notes.count > 2000 {
+                apps[index].versionNotes = String(notes.prefix(2000))
+            }
+            if let summary = apps[index].summary, summary.count > 160 {
+                apps[index].summary = String(summary.prefix(160))
             }
             if apps[index].versions.count > 3 {
                 apps[index].versions = Array(apps[index].versions.prefix(3))
