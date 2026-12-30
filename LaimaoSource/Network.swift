@@ -26,6 +26,27 @@ struct FetchResult {
 
 /// 网络层：ETag 条件请求 + 三种源格式容错解析 + GitHub 搜索/Release。
 enum Network {
+    static func isCancellation(_ error: Error) -> Bool {
+        if error is CancellationError { return true }
+        if let urlError = error as? URLError, urlError.code == .cancelled { return true }
+        return false
+    }
+
+    /// 错误一律翻成中文给用户看，不把英文 cancelled 原样抛到界面。
+    static func chineseMessage(for error: Error) -> String {
+        if isCancellation(error) { return "请求被中断" }
+        if let netError = error as? NetError { return netError.errorDescription ?? "拉取失败" }
+        if let urlError = error as? URLError {
+            switch urlError.code {
+            case .notConnectedToInternet, .networkConnectionLost: return "网络不通，检查连接后重试"
+            case .timedOut: return "请求超时，稍后再试"
+            case .cannotFindHost, .dnsLookupFailed: return "找不到服务器，稍后再试"
+            default: return "网络请求失败（代码 \(urlError.code.rawValue)）"
+            }
+        }
+        return "拉取失败，稍后再试"
+    }
+
     static func fetch(url: URL, etag: String? = nil, token: String? = nil) async throws -> FetchResult {
         var request = URLRequest(url: url)
         request.timeoutInterval = 20

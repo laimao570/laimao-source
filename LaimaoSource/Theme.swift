@@ -10,9 +10,11 @@ extension Color {
 enum Format {
     static func size(_ bytes: Int64?) -> String? {
         guard let bytes, bytes > 0 else { return nil }
+        // 十进制口径；10 MB 以下保留两位小数，避免 1.25 MB 被四舍五入成 1.3 MB
         let mb = Double(bytes) / 1_000_000.0
         if mb >= 1000 { return String(format: "%.2f GB", mb / 1000.0) }
-        if mb >= 1 { return String(format: "%.1f MB", mb) }
+        if mb >= 10 { return String(format: "%.1f MB", mb) }
+        if mb >= 1 { return String(format: "%.2f MB", mb) }
         return String(format: "%.0f KB", Double(bytes) / 1000.0)
     }
 

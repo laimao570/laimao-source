@@ -11,8 +11,6 @@ struct DiscoverView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    header
-                    searchEntry
                     sortPicker
                     if let message = store.statusMessage {
                         statusBanner(message)
@@ -24,6 +22,17 @@ struct DiscoverView: View {
                 .padding(.bottom, 24)
             }
             .background(Color.pageBackground)
+            .dynamicTypeSize(.xSmall ... .xLarge)
+            .safeAreaInset(edge: .top) {
+                VStack(spacing: 12) {
+                    header
+                    searchEntry
+                }
+                .padding(.horizontal, 16)
+                .padding(.top, 8)
+                .padding(.bottom, 12)
+                .background(Color.pageBackground)
+            }
             .navigationBarHidden(true)
             .navigationDestination(for: CatalogApp.self) { app in
                 DetailView(app: app)
@@ -60,7 +69,6 @@ struct DiscoverView: View {
             }
             .accessibilityLabel("设置")
         }
-        .padding(.top, 8)
     }
 
     private var searchEntry: some View {

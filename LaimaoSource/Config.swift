@@ -32,5 +32,5 @@ enum AppConfig {
 
     static let appName = "赖猫软件源"
     static let slogan = "赖猫自用软件源"
-    static let version = "1.0.0"
+    static let version = "1.0.1"
 }

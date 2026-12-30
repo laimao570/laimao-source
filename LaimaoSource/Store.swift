@@ -34,6 +34,8 @@ final class AppStore: ObservableObject {
 
     private let defaults = UserDefaults.standard
     private var catalogEtags: [String: String] = [:]
+    private var refreshTask: Task<Void, Never>?
+    private var refreshToken = 0
 
     private enum Keys {
         static let defaultSigner = "defaultSignerId"
@@ -149,19 +151,37 @@ final class AppStore: ObservableObject {
 
     // MARK: - 刷新（双目录 + 软件源 + 追更核对）
 
+    /// 启动时调用：刷新跑在 store 自己的任务里，开屏淡出/切页都不会取消它。
+    func startInitialRefresh() {
+        Task { await refreshAll() }
+    }
+
+    /// 并发调用合并到同一个刷新任务，不重复拉、也不互相取消。
     func refreshAll() async {
-        if isRefreshing { return }
+        if let refreshTask {
+            await refreshTask.value
+            return
+        }
+        refreshToken += 1
+        let token = refreshToken
+        let task = Task { await performRefresh() }
+        refreshTask = task
+        await task.value
+        if refreshToken == token { refreshTask = nil }
+    }
+
+    private func performRefresh() async {
         isRefreshing = true
         defer { isRefreshing = false }
         var errors: [String] = []
 
         await refreshCatalog(url: AppConfig.laimaoCatalogURL, origin: .laimao) { [weak self] apps in
             self?.laimaoApps = apps
-        } onError: { errors.append("赖猫目录：\($0)") }
+        } onError: { errors.append("赖猫目录\($0)") }
 
         await refreshCatalog(url: AppConfig.polarisCatalogURL, origin: .polaris) { [weak self] apps in
             self?.polarisApps = apps
-        } onError: { errors.append("Polaris 目录：\($0)") }
+        } onError: { errors.append("Polaris 目录\($0)") }
 
         for source in sources where source.enabled {
             await refreshSource(id: source.id)
@@ -170,7 +190,7 @@ final class AppStore: ObservableObject {
         await checkFavorites()
         lastRefreshAt = Date()
         persistCatalogCache()
-        statusMessage = errors.isEmpty ? nil : errors.joined(separator: "；") + "（已显示上次缓存）"
+        statusMessage = errors.isEmpty ? nil : errors.joined(separator: "；")
     }
 
     private func refreshCatalog(
@@ -179,17 +199,26 @@ final class AppStore: ObservableObject {
         apply: @escaping ([CatalogApp]) -> Void,
         onError: @escaping (String) -> Void
     ) async {
-        do {
-            let result = try await Network.fetch(url: url, etag: catalogEtags[url.absoluteString])
-            if result.notModified { return }
-            let apps = try Network.parseCatalog(data: result.data, origin: origin)
-            if !apps.isEmpty { apply(apps) }
-            if let etag = result.etag {
-                catalogEtags[url.absoluteString] = etag
-                defaults.set(catalogEtags, forKey: Keys.catalogEtags)
+        // 请求被系统中断（cancelled）自动重试两次，真失败才报中文提示
+        for attempt in 0..<3 {
+            do {
+                let result = try await Network.fetch(url: url, etag: catalogEtags[url.absoluteString])
+                if result.notModified { return }
+                let apps = try Network.parseCatalog(data: result.data, origin: origin)
+                if !apps.isEmpty { apply(apps) }
+                if let etag = result.etag {
+                    catalogEtags[url.absoluteString] = etag
+                    defaults.set(catalogEtags, forKey: Keys.catalogEtags)
+                }
+                return
+            } catch {
+                if Network.isCancellation(error), attempt < 2 {
+                    try? await Task.sleep(nanoseconds: UInt64(attempt + 1) * 600_000_000)
+                    continue
+                }
+                onError("拉取失败：\(Network.chineseMessage(for: error))，已显示上次缓存，下拉可重试")
+                return
             }
-        } catch {
-            onError(error.localizedDescription)
         }
     }
 
@@ -226,7 +255,7 @@ final class AppStore: ObservableObject {
             // 失败保留上次缓存，只标健康状态
             sources[index].health = .failed
             sources[index].lastCheckedAt = Date()
-            sources[index].lastError = error.localizedDescription
+            sources[index].lastError = Network.chineseMessage(for: error)
         }
         persistSources()
     }
@@ -268,7 +297,7 @@ final class AppStore: ObservableObject {
             persistSources()
             return nil
         } catch {
-            return "添加失败：\(error.localizedDescription)"
+            return "添加失败：\(Network.chineseMessage(for: error))"
         }
     }
 

@@ -18,11 +18,10 @@ struct LaimaoSourceApp: App {
             }
             .preferredColorScheme(colorScheme)
             .task {
-                // 开屏约 1.2 秒淡出；同时后台拉双目录/源/追更核对
-                async let refresh: Void = store.refreshAll()
+                // 刷新走 store 自己的任务，不绑开屏视图生命周期（绑视图会被取消，目录 cancelled）
+                store.startInitialRefresh()
                 try? await Task.sleep(nanoseconds: 1_200_000_000)
                 withAnimation(.easeOut(duration: 0.35)) { showSplash = false }
-                _ = await refresh
             }
         }
     }

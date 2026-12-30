@@ -51,6 +51,7 @@ struct DetailView: View {
             .padding(.bottom, 24)
         }
         .background(Color.pageBackground)
+        .dynamicTypeSize(.xSmall ... .xLarge)
         .navigationTitle(current.name)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -86,13 +87,13 @@ struct DetailView: View {
 
     private var header: some View {
         VStack(spacing: 10) {
-            AppIconView(urlString: current.iconUrl, name: current.name, size: 96)
+            AppIconView(urlString: current.iconUrl, name: current.name, size: 84)
             Text(current.name)
-                .font(.title)
+                .font(.title2)
                 .fontWeight(.bold)
             if let summary = current.summary, !summary.isEmpty {
                 Text(summary)
-                    .font(.subheadline)
+                    .font(.footnote)
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
             }
@@ -118,11 +119,12 @@ struct DetailView: View {
     private func metaItem(value: String, label: String) -> some View {
         VStack(spacing: 3) {
             Text(value)
-                .font(.headline)
+                .font(.subheadline)
+                .fontWeight(.semibold)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
             Text(label)
-                .font(.caption)
+                .font(.caption2)
                 .foregroundColor(.secondary)
         }
         .frame(maxWidth: .infinity)
@@ -150,10 +152,13 @@ struct DetailView: View {
     private func infoCard(title: String, text: String) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
-                .font(.headline)
-            Text(text)
                 .font(.subheadline)
+                .fontWeight(.semibold)
+            Text(Self.normalized(text))
+                .font(.footnote)
                 .foregroundColor(.secondary)
+                .multilineTextAlignment(.leading)
+                .lineSpacing(3)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -245,11 +250,13 @@ struct DetailView: View {
                         Image(systemName: "arrow.down.circle.fill")
                     }
                     Text(mainButtonTitle)
+                        .font(.subheadline)
                         .fontWeight(.semibold)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                 }
                 .foregroundColor(.white)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 16)
+                .frame(maxWidth: .infinity, minHeight: 54, maxHeight: 54)
                 .background(Color.brand)
             }
             Menu {
@@ -277,15 +284,27 @@ struct DetailView: View {
                 }
             } label: {
                 Image(systemName: "chevron.down")
-                    .font(.headline)
+                    .font(.subheadline)
+                    .fontWeight(.semibold)
                     .foregroundColor(.white)
-                    .frame(width: 54)
-                    .frame(maxHeight: .infinity)
+                    .frame(width: 54, height: 54)
                     .background(Color.brand.opacity(0.85))
             }
         }
+        .frame(maxWidth: .infinity)
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         .shadow(color: Color.black.opacity(0.15), radius: 10, y: 4)
+    }
+
+    /// 源文案里常带多余空格，显示前收拢，避免正文拉出大空隙。
+    static func normalized(_ text: String) -> String {
+        var result = text.replacingOccurrences(
+            of: "[ \t]+", with: " ", options: .regularExpression)
+        for mark in ["。", "，", "、", "：", "；", "）", "！", "？"] {
+            result = result.replacingOccurrences(of: mark + " ", with: mark)
+        }
+        result = result.replacingOccurrences(of: " （", with: "（")
+        return result.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     private var mainButtonTitle: String {

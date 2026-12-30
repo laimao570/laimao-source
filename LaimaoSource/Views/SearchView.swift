@@ -217,7 +217,7 @@ struct SearchView: View {
                 githubState = .done
             } catch {
                 githubResults = []
-                githubState = .failed(error.localizedDescription)
+                githubState = .failed(Network.chineseMessage(for: error))
             }
         }
     }
