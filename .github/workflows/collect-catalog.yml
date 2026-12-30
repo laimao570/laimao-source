@@ -2,8 +2,8 @@ name: Collect Catalog
 
 on:
   schedule:
-    # 每天自动收录一次（UTC 03:17，北京时间 11:17）
-    - cron: "17 3 * * *"
+    # 每 2 小时自动收录一次（UTC 每 2 小时第 17 分钟）
+    - cron: "17 */2 * * *"
   workflow_dispatch:
 
 permissions:
@@ -24,6 +24,7 @@ jobs:
       - name: Collect new apps
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
         run: python3 scripts/collect_catalog.py
 
       - name: Commit if changed
