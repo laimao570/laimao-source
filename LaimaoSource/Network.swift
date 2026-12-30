@@ -1,0 +1,352 @@
+import Foundation
+
+enum NetError: LocalizedError {
+    case badURL(String)
+    case http(Int, String)
+    case parse(String)
+    case rateLimited
+
+    var errorDescription: String? {
+        switch self {
+        case .badURL(let s): return "链接不合法：\(s)"
+        case .http(let code, let host): return "\(host) 返回 HTTP \(code)"
+        case .parse(let s): return "解析失败：\(s)"
+        case .rateLimited: return "GitHub 接口限流了，可在设置里填 Token 提升限额"
+        }
+    }
+}
+
+struct FetchResult {
+    var data: Data
+    var etag: String?
+    var status: Int
+    var latencyMs: Int
+    var notModified: Bool { status == 304 }
+}
+
+/// 网络层：ETag 条件请求 + 三种源格式容错解析 + GitHub 搜索/Release。
+enum Network {
+    static func fetch(url: URL, etag: String? = nil, token: String? = nil) async throws -> FetchResult {
+        var request = URLRequest(url: url)
+        request.timeoutInterval = 20
+        request.setValue("LaimaoSource/\(AppConfig.version) (iOS)", forHTTPHeaderField: "User-Agent")
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        if let etag, !etag.isEmpty {
+            request.setValue(etag, forHTTPHeaderField: "If-None-Match")
+        }
+        if let token, !token.isEmpty, url.host == "api.github.com" {
+            request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+        }
+        let start = Date()
+        let (data, response) = try await URLSession.shared.data(for: request)
+        let latency = Int(Date().timeIntervalSince(start) * 1000)
+        guard let http = response as? HTTPURLResponse else {
+            throw NetError.parse("没有收到 HTTP 响应")
+        }
+        if http.statusCode == 403 || http.statusCode == 429,
+           http.value(forHTTPHeaderField: "X-RateLimit-Remaining") == "0" {
+            throw NetError.rateLimited
+        }
+        if http.statusCode == 304 {
+            return FetchResult(data: Data(), etag: etag, status: 304, latencyMs: latency)
+        }
+        guard (200..<300).contains(http.statusCode) else {
+            throw NetError.http(http.statusCode, url.host ?? url.absoluteString)
+        }
+        return FetchResult(
+            data: data,
+            etag: http.value(forHTTPHeaderField: "ETag"),
+            status: http.statusCode,
+            latencyMs: latency
+        )
+    }
+
+    // MARK: - 容错取值工具
+
+    static func dict(_ value: Any?) -> [String: Any]? { value as? [String: Any] }
+    static func array(_ value: Any?) -> [Any]? { value as? [Any] }
+
+    static func str(_ d: [String: Any], _ keys: [String]) -> String? {
+        for key in keys {
+            if let s = d[key] as? String, !s.trimmingCharacters(in: .whitespaces).isEmpty {
+                return s.trimmingCharacters(in: .whitespacesAndNewlines)
+            }
+            if let n = d[key] as? NSNumber, keys.contains("version") {
+                return n.stringValue
+            }
+        }
+        return nil
+    }
+
+    static func int64(_ d: [String: Any], _ keys: [String]) -> Int64? {
+        for key in keys {
+            if let n = d[key] as? NSNumber { return n.int64Value }
+            if let s = d[key] as? String, let v = Int64(s) { return v }
+        }
+        return nil
+    }
+
+    static func int(_ d: [String: Any], _ keys: [String]) -> Int? {
+        int64(d, keys).map { Int($0) }
+    }
+
+    static func bool(_ d: [String: Any], _ keys: [String]) -> Bool {
+        for key in keys {
+            if let b = d[key] as? Bool { return b }
+            if let n = d[key] as? NSNumber { return n.boolValue }
+            if let s = d[key] as? String { return s == "1" || s.lowercased() == "true" }
+        }
+        return false
+    }
+
+    static func date(_ d: [String: Any], _ keys: [String]) -> Date? {
+        guard let s = str(d, keys) else { return nil }
+        return parseDate(s)
+    }
+
+    static func parseDate(_ s: String) -> Date? {
+        let iso = ISO8601DateFormatter()
+        iso.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        if let d = iso.date(from: s) { return d }
+        iso.formatOptions = [.withInternetDateTime]
+        if let d = iso.date(from: s) { return d }
+        for format in ["yyyy-MM-dd'T'HH:mm:ssZ", "yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd"] {
+            let f = DateFormatter()
+            f.locale = Locale(identifier: "en_US_POSIX")
+            f.timeZone = TimeZone(secondsFromGMT: 0)
+            f.dateFormat = format
+            if let d = f.date(from: s) { return d }
+        }
+        return nil
+    }
+
+    /// 从下载链接里猜 GitHub 仓库 owner/name
+    static func repoFromDownloadUrl(_ urlString: String?) -> String? {
+        guard let urlString, let url = URL(string: urlString),
+              url.host == "github.com" else { return nil }
+        let parts = url.pathComponents.filter { $0 != "/" }
+        guard parts.count >= 2 else { return nil }
+        return "\(parts[0])/\(parts[1])"
+    }
+
+    // MARK: - 目录解析（赖猫目录自有格式 / Polaris 目录）
+
+    /// 赖猫目录：顶层数组或 {apps:[...]}，字段 name/bundleId/iconUrl/summary/category/
+    /// version/sizeBytes/downloadUrl/repo/updatedAt/stars。
+    /// Polaris 目录：条目带 canonicalId/featured/channels[{kind,label,url,version,sizeBytes,lastCheckedAt}]。
+    static func parseCatalog(data: Data, origin: CatalogOrigin) throws -> [CatalogApp] {
+        let json = try JSONSerialization.jsonObject(with: data)
+        let items: [Any]
+        if let arr = array(json) {
+            items = arr
+        } else if let d = dict(json) {
+            items = array(d["apps"]) ?? array(d["items"]) ?? array(d["data"]) ?? []
+        } else {
+            throw NetError.parse("目录不是数组或对象")
+        }
+        var apps: [CatalogApp] = []
+        for item in items {
+            guard let d = dict(item), let app = parseCatalogEntry(d, origin: origin) else { continue }
+            apps.append(app)
+        }
+        return apps
+    }
+
+    static func parseCatalogEntry(_ d: [String: Any], origin: CatalogOrigin) -> CatalogApp? {
+        guard let name = str(d, ["name", "title"]) else { return nil }
+        var version = str(d, ["version", "latestVersion"])
+        var size = int64(d, ["sizeBytes", "size"])
+        var download = str(d, ["downloadUrl", "downloadURL", "url", "ipaUrl"])
+        var updated = date(d, ["updatedAt", "lastCheckedAt", "versionDate", "date"])
+        // Polaris channels：取第一个带 url 的渠道（优先 kind 含 release/ipa 的）
+        if let channels = array(d["channels"]) {
+            let channelDicts = channels.compactMap { dict($0) }
+            let preferred = channelDicts.first(where: {
+                let kind = (str($0, ["kind", "label"]) ?? "").lowercased()
+                return (kind.contains("release") || kind.contains("ipa")) && str($0, ["url"]) != nil
+            }) ?? channelDicts.first(where: { str($0, ["url"]) != nil })
+            if let ch = preferred {
+                if download == nil { download = str(ch, ["url"]) }
+                if version == nil { version = str(ch, ["version"]) }
+                if size == nil { size = int64(ch, ["sizeBytes", "size"]) }
+                if updated == nil { updated = date(ch, ["lastCheckedAt", "updatedAt", "date"]) }
+            }
+        }
+        let repo = str(d, ["repo", "repository", "githubRepo"]) ?? repoFromDownloadUrl(download)
+        return CatalogApp(
+            name: name,
+            bundleId: str(d, ["bundleId", "bundleIdentifier", "canonicalId"]),
+            iconUrl: str(d, ["iconUrl", "iconURL", "icon"]),
+            summary: str(d, ["summary", "subtitle", "tagline"]),
+            detailText: str(d, ["description", "localizedDescription", "detail"]),
+            category: str(d, ["category", "categories"]),
+            version: version,
+            sizeBytes: size,
+            downloadUrl: download,
+            repo: repo,
+            updatedAt: updated,
+            stars: int(d, ["stars", "stargazersCount", "stargazers_count"]),
+            minOS: str(d, ["minOS", "minOSVersion", "minimumOSVersion"]),
+            origin: origin,
+            featured: bool(d, ["featured"]),
+            versionNotes: str(d, ["versionDescription", "releaseNotes", "notes"]),
+            versions: parseVersions(d)
+        )
+    }
+
+    static func parseVersions(_ d: [String: Any]) -> [AppVersionEntry] {
+        guard let arr = array(d["versions"]) else { return [] }
+        return arr.compactMap { item in
+            guard let v = dict(item), let version = str(v, ["version"]) else { return nil }
+            return AppVersionEntry(
+                version: version,
+                date: date(v, ["date", "versionDate", "updatedAt"]),
+                downloadUrl: str(v, ["downloadUrl", "downloadURL", "url"]),
+                sizeBytes: int64(v, ["sizeBytes", "size"]),
+                minOS: str(v, ["minOSVersion", "minOS", "minimumOSVersion"]),
+                notes: str(v, ["localizedDescription", "description", "notes"])
+            )
+        }
+    }
+
+    // MARK: - 软件源解析（AltSource / TeleStore / Polaris JSON 容错）
+
+    struct ParsedSource {
+        var name: String?
+        var iconUrl: String?
+        var apps: [CatalogApp]
+    }
+
+    /// 三种格式统一容错：
+    /// - AltSource：{name, apps:[{name,bundleIdentifier,iconURL,downloadURL,version,size,versions:[...]}]}
+    /// - TeleStore：频道类 JSON，字段命名与 AltSource 相近但可能用 title/icon/url 等别名，顶层也可能是数组
+    /// - Polaris JSON：条目带 channels，按目录条目解析
+    static func parseSource(data: Data, sourceUrl: String) throws -> ParsedSource {
+        let json = try JSONSerialization.jsonObject(with: data)
+        var sourceName: String?
+        var sourceIcon: String?
+        let items: [Any]
+        if let arr = array(json) {
+            items = arr
+        } else if let d = dict(json) {
+            sourceName = str(d, ["name", "title", "sourceName"])
+            sourceIcon = str(d, ["sourceicon", "sourceIcon", "iconURL", "iconUrl", "icon"])
+            items = array(d["apps"]) ?? array(d["items"]) ?? array(d["data"]) ?? array(d["list"]) ?? []
+        } else {
+            throw NetError.parse("源内容不是 JSON 对象或数组")
+        }
+        var apps: [CatalogApp] = []
+        for item in items {
+            guard let d = dict(item) else { continue }
+            // 带 channels 的按 Polaris 目录条目解析，再改来源标注
+            if d["channels"] != nil, var app = parseCatalogEntry(d, origin: .source) {
+                app.sourceName = sourceName
+                app.sourceUrl = sourceUrl
+                apps.append(app)
+                continue
+            }
+            guard let name = str(d, ["name", "title", "appName"]) else { continue }
+            let versions = parseVersions(d)
+            let latest = versions.first
+            let download = str(d, ["downloadURL", "downloadUrl", "ipaUrl", "url"]) ?? latest?.downloadUrl
+            let app = CatalogApp(
+                name: name,
+                bundleId: str(d, ["bundleIdentifier", "bundleId", "bundle_id", "packageName"]),
+                iconUrl: str(d, ["iconURL", "iconUrl", "icon"]),
+                summary: str(d, ["subtitle", "summary", "tagline"]),
+                detailText: str(d, ["localizedDescription", "description", "detail"]),
+                category: str(d, ["category"]),
+                version: str(d, ["version"]) ?? latest?.version,
+                sizeBytes: int64(d, ["size", "sizeBytes"]) ?? latest?.sizeBytes,
+                downloadUrl: download,
+                repo: str(d, ["repo"]) ?? repoFromDownloadUrl(download),
+                updatedAt: date(d, ["versionDate", "updatedAt", "date"]) ?? latest?.date,
+                stars: int(d, ["stars"]),
+                minOS: str(d, ["minOSVersion", "minOS", "minimumOSVersion"]) ?? latest?.minOS,
+                origin: .source,
+                sourceName: sourceName,
+                sourceUrl: sourceUrl,
+                versionNotes: str(d, ["versionDescription", "releaseNotes"]),
+                versions: versions
+            )
+            apps.append(app)
+        }
+        if apps.isEmpty {
+            throw NetError.parse("没解析出应用，确认链接是 AltSource / TeleStore / Polaris JSON 源")
+        }
+        return ParsedSource(name: sourceName, iconUrl: sourceIcon, apps: apps)
+    }
+
+    // MARK: - GitHub
+
+    static func searchGitHub(query: String, token: String?) async throws -> [CatalogApp] {
+        var components = URLComponents(string: "https://api.github.com/search/repositories")!
+        components.queryItems = [
+            URLQueryItem(name: "q", value: query),
+            URLQueryItem(name: "sort", value: "stars"),
+            URLQueryItem(name: "order", value: "desc"),
+            URLQueryItem(name: "per_page", value: "20"),
+        ]
+        guard let url = components.url else { throw NetError.badURL(query) }
+        let result = try await fetch(url: url, token: token)
+        let json = try JSONSerialization.jsonObject(with: result.data)
+        guard let d = dict(json), let items = array(d["items"]) else {
+            throw NetError.parse("GitHub 搜索返回格式不对")
+        }
+        return items.compactMap { item in
+            guard let r = dict(item), let fullName = str(r, ["full_name"]) else { return nil }
+            let owner = dict(r["owner"])
+            return CatalogApp(
+                name: str(r, ["name"]) ?? fullName,
+                iconUrl: owner.flatMap { str($0, ["avatar_url"]) },
+                summary: str(r, ["description"]),
+                category: str(r, ["language"]),
+                repo: fullName,
+                updatedAt: date(r, ["pushed_at", "updated_at"]),
+                stars: int(r, ["stargazers_count"]),
+                origin: .github
+            )
+        }
+    }
+
+    struct ReleaseInfo {
+        var version: String?
+        var sizeBytes: Int64?
+        var downloadUrl: String?
+        var publishedAt: Date?
+        var notes: String?
+        var etag: String?
+        var notModified: Bool
+    }
+
+    /// 查仓库最新 Release 的 IPA asset（追更核对 / 详情补全用，带 ETag）。
+    static func fetchLatestRelease(repo: String, etag: String?, token: String?) async throws -> ReleaseInfo {
+        guard let url = URL(string: "https://api.github.com/repos/\(repo)/releases/latest") else {
+            throw NetError.badURL(repo)
+        }
+        let result = try await fetch(url: url, etag: etag, token: token)
+        if result.notModified {
+            return ReleaseInfo(etag: etag, notModified: true)
+        }
+        let json = try JSONSerialization.jsonObject(with: result.data)
+        guard let d = dict(json) else { throw NetError.parse("Release 返回格式不对") }
+        let assets = (array(d["assets"]) ?? []).compactMap { dict($0) }
+        let ipaAssets = assets.filter {
+            (str($0, ["name"]) ?? "").lowercased().hasSuffix(".ipa")
+        }
+        let asset = ipaAssets.first
+        var tag = str(d, ["tag_name", "name"])
+        if let t = tag, t.hasPrefix("v") || t.hasPrefix("V") {
+            tag = String(t.dropFirst())
+        }
+        return ReleaseInfo(
+            version: tag,
+            sizeBytes: asset.flatMap { int64($0, ["size"]) },
+            downloadUrl: asset.flatMap { str($0, ["browser_download_url"]) },
+            publishedAt: date(d, ["published_at", "created_at"]),
+            notes: str(d, ["body"]),
+            etag: result.etag,
+            notModified: false
+        )
+    }
+}

@@ -1,0 +1,65 @@
+{
+  "apps": [
+    {
+      "bundleIdentifier": "com.maoyue.app",
+      "developerName": "laimao570",
+      "downloadURL": "https://github.com/laimao570/meowlody/releases/download/v1.4.1/Meowlody-1.4.1-unsigned.ipa",
+      "iconURL": "https://raw.githubusercontent.com/laimao570/meowlody/main/docs/assets/icon.png",
+      "isLanZouCloud": "0",
+      "localizedDescription": "Meowlody，喵的旋律。Meow 是小猫的叫声，Melody 是旋律——把两个词拼在一起，就是一只爱听歌的猫，把喜欢的歌都收进爪心里，陪你一首一首慢慢听。网易云、QQ、酷狗、汽水、波点多平台，官方动态封面、歌词跟随、七种进度样式、跨平台歌单与自建歌单。iOS 16 起，未签名 IPA 需自备证书签名。",
+      "lock": "0",
+      "name": "Meowlody",
+      "size": 15191991,
+      "subtitle": "喵的旋律 · 多平台音乐",
+      "tintColor": "1A6EE0",
+      "type": "1",
+      "version": "1.4.1",
+      "versionDate": "2026-12-29T12:00:00+08:00",
+      "versionDescription": "Meowlody，喵的旋律。\nMeowlody 1.3.9\n修复：主题色全软件主色统一；大号小组件去切歌暂停。\n优化：头像真3D环绕无外圈；动态声波胶囊频谱真实律动。\n新增：跨平台自建歌单；预加载1-10首仅Wi-Fi默认开。\n未签名 IPA，需要自行签名安装。",
+      "versions": [
+        {
+          "date": "2026-12-29",
+          "downloadURL": "https://github.com/laimao570/meowlody/releases/download/v1.4.1/Meowlody-1.4.1-unsigned.ipa",
+          "localizedDescription": "Meowlody 1.4.1。未签名 IPA，需自行签名。",
+          "minOSVersion": "16.0",
+          "size": 15191991,
+          "version": "1.4.1"
+        }
+      ]
+    },
+    {
+      "bundleIdentifier": "com.maoguo.app",
+      "developerName": "laimao570",
+      "downloadURL": "https://github.com/laimao570/meowdrama/releases/download/v1.1.8/Meowdrama-1.1.8-unsigned.ipa",
+      "iconURL": "https://raw.githubusercontent.com/laimao570/meowdrama/main/docs/brand/app-icon.png?v=118",
+      "isLanZouCloud": "0",
+      "localizedDescription": "Meowdrama，喵的短剧。Meow 是小猫的叫声，Drama 是短剧——爪尖轻轻一集，喜欢的故事一个接一个，陪你慢慢追。红果短剧，只保留布局一首页，底部菜单胶囊可拖动，视频圆圈拖动紧跟手指，书架、历史、追剧，适配 iPhone、iPad 与折叠屏。数据来自红果平台接口（非官方）。iOS 18.4 起，未签名 IPA 需自备证书签名。仅供个人学习交流。",
+      "lock": "0",
+      "name": "Meowdrama",
+      "size": "11476310",
+      "subtitle": "喵的短剧 · 布局一，菜单胶囊，圆圈跟手",
+      "tintColor": "1B2F5D",
+      "type": "1",
+      "version": "1.1.8",
+      "versionDate": "2026-12-29T11:17:00+08:00",
+      "versionDescription": "Meowdrama，喵的短剧。\nMeowdrama 1.1.8\n修复：圆圈（悬浮按钮）跟手修复，拖动时圆圈紧跟手指，治上一版拖动滞后/不跟手。\n未签名 IPA（build 19），iOS 18.4 起，需要自备证书签名。非红果官方，仅供个人学习交流。",
+      "versions": [
+        {
+          "date": "2026-12-29",
+          "downloadURL": "https://github.com/laimao570/meowdrama/releases/download/v1.1.8/Meowdrama-1.1.8-unsigned.ipa",
+          "localizedDescription": "Meowdrama，喵的短剧。修复：圆圈（悬浮按钮）跟手修复，拖动紧跟手指。未签名 IPA，需要自行签名安装。",
+          "minOSVersion": "18.4",
+          "size": 11476310,
+          "version": "1.1.8"
+        }
+      ]
+    }
+  ],
+  "identifier": "com.laimao.source",
+  "message": "欢迎使用赖猫软件源，只保留各应用最新版。安装包来自各仓库 GitHub Releases，为未签名 IPA，需要自备证书签名后安装。非官方，仅供个人学习交流。",
+  "name": "赖猫软件源",
+  "payURL": "",
+  "sourceURL": "https://raw.githubusercontent.com/laimao570/laimao-source/main/source.json",
+  "sourceicon": "https://raw.githubusercontent.com/laimao570/laimao-source/main/cover.jpg",
+  "unlockURL": ""
+}

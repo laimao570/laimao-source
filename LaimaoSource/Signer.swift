@@ -1,0 +1,130 @@
+import Foundation
+import UIKit
+
+/// 一键转签配置表：模板均来自各签名器官方文档/源码核实（2026-12-30），
+/// 未核实的一律 copyOnly（只复制直链），不编造 scheme。
+/// 占位符：{IPA} = 直链原样；{IPA_ENCODED} = 直链百分号编码。
+struct SignerOption: Identifiable, Hashable {
+    var id: String
+    var name: String
+    /// nil = 只复制直链
+    var template: String?
+    var note: String?
+    /// 出处说明（设置/致谢里展示）
+    var sourceNote: String?
+
+    var isCopyOnly: Bool { template == nil }
+}
+
+enum Signer {
+    static let builtIn: [SignerOption] = [
+        SignerOption(
+            id: "lcsign",
+            name: "LCSign",
+            template: nil,
+            note: "未核实唤起方式：复制直链后用系统分享打开，或在 LCSign 内粘贴链接",
+            sourceNote: "LCSign 官方未公开 URL Scheme，未核实前只复制直链"
+        ),
+        SignerOption(
+            id: "feather",
+            name: "Feather",
+            template: "feather://install/{IPA}",
+            note: "直链必须 https 且不能编码",
+            sourceNote: "claration/feather issue #193 及提交 e4b0dac"
+        ),
+        SignerOption(
+            id: "sidestore",
+            name: "SideStore",
+            template: "sidestore://install?url={IPA_ENCODED}",
+            note: nil,
+            sourceNote: "SideStore 官方文档 URL Schema 页（docs.sidestore.io）"
+        ),
+        SignerOption(
+            id: "altstore",
+            name: "AltStore",
+            template: "altstore://install?url={IPA_ENCODED}",
+            note: nil,
+            sourceNote: "AltStore 官方源码 SceneDelegate"
+        ),
+        SignerOption(
+            id: "trollstore",
+            name: "TrollStore",
+            template: "apple-magnifier://install?url={IPA}",
+            note: "需已装 TrollStore，仅 iOS 14–16.6.1 / 17.0；系统无法探测是否已装",
+            sourceNote: "TrollStore 官方 README"
+        ),
+        SignerOption(
+            id: "livecontainer",
+            name: "LiveContainer",
+            template: "livecontainer://install?url={IPA}",
+            note: nil,
+            sourceNote: "LiveContainer 官方 3.3.0 Release 说明"
+        ),
+    ]
+
+    static let copyOption = SignerOption(id: "copy", name: "复制直链", template: nil, note: nil, sourceNote: nil)
+
+    static func option(id: String, customName: String, customTemplate: String) -> SignerOption {
+        if id == "custom" {
+            return SignerOption(
+                id: "custom",
+                name: customName.isEmpty ? "自定义安装器" : customName,
+                template: customTemplate.isEmpty ? nil : customTemplate,
+                note: customTemplate.isEmpty ? "还没在设置里填自定义模板，先复制直链" : nil,
+                sourceNote: "用户自填模板"
+            )
+        }
+        if id == "copy" { return copyOption }
+        return builtIn.first(where: { $0.id == id }) ?? builtIn[0]
+    }
+
+    static func allOptions(customName: String, customTemplate: String) -> [SignerOption] {
+        builtIn + [option(id: "custom", customName: customName, customTemplate: customTemplate), copyOption]
+    }
+
+    /// 执行转签：能唤起就唤起，失败/未核实回退复制直链。completion 回一句给用户看的话。
+    static func perform(option: SignerOption, ipaUrl: String, completion: @escaping (String) -> Void) {
+        guard let template = option.template else {
+            copy(ipaUrl)
+            if let note = option.note {
+                completion("直链已复制。\(note)")
+            } else {
+                completion("直链已复制")
+            }
+            return
+        }
+        // Feather 要求 https 直链且禁止编码
+        if option.id == "feather", !ipaUrl.lowercased().hasPrefix("https://") {
+            copy(ipaUrl)
+            completion("Feather 只接受 https 直链，已复制直链")
+            return
+        }
+        let encoded = ipaUrl.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? ipaUrl
+        var urlString = template
+            .replacingOccurrences(of: "{IPA_ENCODED}", with: encoded)
+            .replacingOccurrences(of: "{IPA}", with: ipaUrl)
+            // 自定义模板占位符 {url} / {url_encoded}
+            .replacingOccurrences(of: "{url_encoded}", with: encoded)
+            .replacingOccurrences(of: "{url}", with: ipaUrl)
+        urlString = urlString.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let url = URL(string: urlString) else {
+            copy(ipaUrl)
+            completion("模板拼出的链接不合法，已复制直链")
+            return
+        }
+        UIApplication.shared.open(url, options: [:]) { success in
+            DispatchQueue.main.async {
+                if success {
+                    completion("已交给 \(option.name) 安装")
+                } else {
+                    copy(ipaUrl)
+                    completion("没唤起 \(option.name)（可能没装），直链已复制")
+                }
+            }
+        }
+    }
+
+    static func copy(_ text: String) {
+        UIPasteboard.general.string = text
+    }
+}

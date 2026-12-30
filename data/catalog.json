@@ -1,0 +1,50 @@
+{
+  "apps": [
+    {
+      "bundleId": "com.maoyue.app",
+      "category": "音乐",
+      "downloadUrl": "https://github.com/laimao570/meowlody/releases/download/v1.4.1/Meowlody-1.4.1-unsigned.ipa",
+      "featured": true,
+      "iconUrl": "https://raw.githubusercontent.com/laimao570/meowlody/main/docs/assets/icon.png",
+      "minOS": "16.0",
+      "name": "Meowlody",
+      "repo": "laimao570/meowlody",
+      "sizeBytes": 15191991,
+      "stars": null,
+      "summary": "喵的旋律 · 多平台音乐",
+      "updatedAt": "2026-12-29",
+      "version": "1.4.1"
+    },
+    {
+      "bundleId": "com.maoguo.app",
+      "category": "短剧",
+      "downloadUrl": "https://github.com/laimao570/meowdrama/releases/download/v1.1.8/Meowdrama-1.1.8-unsigned.ipa",
+      "featured": true,
+      "iconUrl": "https://raw.githubusercontent.com/laimao570/meowdrama/main/docs/brand/app-icon.png?v=118",
+      "minOS": "18.4",
+      "name": "Meowdrama",
+      "repo": "laimao570/meowdrama",
+      "sizeBytes": 11476310,
+      "stars": null,
+      "summary": "喵的短剧 · 布局一，菜单胶囊，圆圈跟手",
+      "updatedAt": "2026-12-29",
+      "version": "1.1.8"
+    },
+    {
+      "bundleId": null,
+      "category": "工具",
+      "downloadUrl": null,
+      "featured": false,
+      "iconUrl": null,
+      "minOS": "16.0",
+      "name": "Polaris",
+      "repo": "capbeard/polaris",
+      "sizeBytes": null,
+      "stars": null,
+      "summary": "开源应用与侧载雷达",
+      "updatedAt": null,
+      "version": null
+    }
+  ],
+  "name": "赖猫目录"
+}
