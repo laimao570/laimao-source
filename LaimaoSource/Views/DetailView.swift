@@ -57,7 +57,7 @@ struct DetailView: View {
             .padding(.horizontal, 16)
             .padding(.bottom, 24)
         }
-        .background(Color.pageBackground)
+        .ambientPageBackground()
         .dynamicTypeSize(.xSmall ... .xLarge)
         .navigationTitle(current.name)
         .navigationBarTitleDisplayMode(.inline)

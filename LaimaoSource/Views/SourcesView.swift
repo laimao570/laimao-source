@@ -92,7 +92,7 @@ struct SourcesView: View {
                 .padding(.horizontal, 16)
                 .padding(.bottom, 112)  // 悬浮玻璃栏留白
             }
-            .background(Color.pageBackground)
+            .ambientPageBackground()
             .navigationBarHidden(true)
             .navigationDestination(for: CatalogApp.self) { app in
                 DetailView(app: app)
@@ -285,7 +285,7 @@ struct SourceDetailView: View {
             }
             .padding(16)
         }
-        .background(Color.pageBackground)
+        .ambientPageBackground()
         .navigationTitle(source?.name ?? "软件源")
         .navigationBarTitleDisplayMode(.inline)
         .refreshable { await store.refreshSource(id: sourceId) }

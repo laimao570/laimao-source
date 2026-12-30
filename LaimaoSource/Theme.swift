@@ -48,6 +48,36 @@ enum Format {
 
 
 
+
+/// 通透玻璃的环境背景（1.0.9）：玻璃要通透，背后必须有颜色可透。
+/// 旧版纯灰底 + 白色高光层 = 奶白实心（洋洋哥哥真机反馈）。
+/// 现在页面底是柔和彩色光晕（深蓝/青/紫，浅深色都克制），
+/// 卡片/胶囊/悬浮栏的清澈玻璃把光晕透出来，边缘高光折射。
+struct AmbientBackground: View {
+    @Environment(\.colorScheme) private var scheme
+    var body: some View {
+        ZStack {
+            Color(.systemGroupedBackground)
+            RadialGradient(colors: [Color(red:0.16,green:0.42,blue:0.95).opacity(scheme == .dark ? 0.38 : 0.30), .clear],
+                           center: .topLeading, startRadius: 0, endRadius: 520)
+            RadialGradient(colors: [Color(red:0.10,green:0.85,blue:0.80).opacity(scheme == .dark ? 0.30 : 0.24), .clear],
+                           center: .topTrailing, startRadius: 0, endRadius: 460)
+            RadialGradient(colors: [Color(red:0.55,green:0.35,blue:0.95).opacity(scheme == .dark ? 0.32 : 0.22), .clear],
+                           center: .bottomLeading, startRadius: 0, endRadius: 560)
+            RadialGradient(colors: [Color(red:0.98,green:0.55,blue:0.35).opacity(scheme == .dark ? 0.20 : 0.16), .clear],
+                           center: .bottomTrailing, startRadius: 0, endRadius: 440)
+        }
+        .ignoresSafeArea()
+    }
+}
+
+extension View {
+    func ambientPageBackground() -> some View {
+        background(AmbientBackground())
+    }
+}
+
+/// 全局液态玻璃（1.0.9 通透版：原生 Glass.clear，降级极低不透明清澈材质）
 /// 全局液态玻璃（洋洋哥哥 1.0.6 定）：iOS 26 走原生 glassEffect，
 /// 旧系统降级 regularMaterial + 细描边（明说降级，不冒充原生）。
 /// 性能护栏：列表行只用 regular 非交互玻璃、无阴影无模糊叠加，
@@ -61,7 +91,7 @@ extension View {
     func glassSurface(cornerRadius: CGFloat = 18, tint: Color? = nil, interactive: Bool = false) -> some View {
         #if compiler(>=6.2)
         if #available(iOS 26.0, *) {
-            var glass = Glass.regular
+            var glass = Glass.clear
             if let tint { glass = glass.tint(tint) }
             if interactive { glass = glass.interactive() }
             self.glassEffect(glass, in: .rect(cornerRadius: cornerRadius))
@@ -77,7 +107,7 @@ extension View {
     func glassCapsule(tint: Color? = nil, interactive: Bool = true) -> some View {
         #if compiler(>=6.2)
         if #available(iOS 26.0, *) {
-            var glass = Glass.regular
+            var glass = Glass.clear
             if let tint { glass = glass.tint(tint) }
             if interactive { glass = glass.interactive() }
             self.glassEffect(glass, in: .capsule)
@@ -98,9 +128,9 @@ extension View {
             ZStack {
                 shape.fill(.ultraThinMaterial)
                 shape.fill(LinearGradient(
-                    colors: [Color.white.opacity(0.38), Color.white.opacity(0.06)],
+                    colors: [Color.white.opacity(0.14), Color.white.opacity(0.02)],
                     startPoint: .top, endPoint: .bottom))
-                if let tint { shape.fill(tint.opacity(0.14)) }
+                if let tint { shape.fill(tint.opacity(0.10)) }
             }
         )
         .overlay(shape.strokeBorder(glassEdge, lineWidth: 1))
@@ -111,10 +141,10 @@ extension View {
             ZStack {
                 Capsule().fill(.ultraThinMaterial)
                 Capsule().fill(LinearGradient(
-                    colors: [Color.white.opacity(0.42), Color.white.opacity(0.08)],
+                    colors: [Color.white.opacity(0.16), Color.white.opacity(0.03)],
                     startPoint: .top, endPoint: .bottom))
                 // 选中态品牌色玻璃要够实，白字才读得清
-                if let tint { Capsule().fill(tint.opacity(0.82)) }
+                if let tint { Capsule().fill(tint.opacity(0.58)) }
             }
         )
         .overlay(Capsule().strokeBorder(glassEdge, lineWidth: 1))
@@ -131,7 +161,7 @@ extension View {
     func floatingGlassCapsule() -> some View {
         #if compiler(>=6.2)
         if #available(iOS 26.0, *) {
-            return AnyView(self.glassEffect(.regular.interactive(), in: .capsule)
+            return AnyView(self.glassEffect(.clear.interactive(), in: .capsule)
                 .shadow(color: Color.black.opacity(0.18), radius: 18, y: 8))
         }
         #endif
@@ -140,7 +170,7 @@ extension View {
                 ZStack {
                     Capsule().fill(.ultraThinMaterial)
                     Capsule().fill(LinearGradient(
-                        colors: [Color.white.opacity(0.45), Color.white.opacity(0.10)],
+                        colors: [Color.white.opacity(0.18), Color.white.opacity(0.04)],
                         startPoint: .top, endPoint: .bottom))
                 }
             )

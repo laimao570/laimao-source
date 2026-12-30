@@ -46,7 +46,7 @@ struct FavoritesView: View {
                 .padding(.horizontal, 16)
                 .padding(.bottom, 112)  // 悬浮玻璃栏留白
             }
-            .background(Color.pageBackground)
+            .ambientPageBackground()
             .navigationBarHidden(true)
             .navigationDestination(for: CatalogApp.self) { app in
                 DetailView(app: app)

@@ -188,7 +188,7 @@ struct FloatingTabBar: View {
             .background {
                 if selected {
                     Capsule().fill(LinearGradient(
-                        colors: [Color.brand.opacity(0.92), Color.brand.opacity(0.78)],
+                        colors: [Color.brand.opacity(0.66), Color.brand.opacity(0.52)],
                         startPoint: .top, endPoint: .bottom))
                     .overlay(Capsule().strokeBorder(
                         LinearGradient(colors: [Color.white.opacity(0.85), Color.white.opacity(0.25)],

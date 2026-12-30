@@ -35,7 +35,7 @@ struct DiscoverView: View {
                 .padding(.horizontal, 16)
                 .padding(.bottom, 112)  // 悬浮玻璃栏留白
             }
-            .background(Color.pageBackground)
+            .ambientPageBackground()
             .dynamicTypeSize(.xSmall ... .xLarge)
             .safeAreaInset(edge: .top) {
                 VStack(spacing: 12) {
@@ -45,7 +45,7 @@ struct DiscoverView: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 8)
                 .padding(.bottom, 12)
-                .background(Color.pageBackground)
+                .ambientPageBackground()
             }
             .navigationBarHidden(true)
             .navigationDestination(for: CatalogApp.self) { app in
