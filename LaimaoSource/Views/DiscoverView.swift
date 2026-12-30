@@ -102,8 +102,7 @@ struct DiscoverView: View {
             .font(.subheadline)
             .padding(.horizontal, 14)
             .padding(.vertical, 11)
-            .background(Color.cardBackground)
-            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .glassSurface(cornerRadius: 12)
         }
         .buttonStyle(.plain)
     }

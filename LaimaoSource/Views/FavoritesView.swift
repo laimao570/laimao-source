@@ -150,10 +150,10 @@ struct FavoritesView: View {
                         .font(.subheadline)
                         .fontWeight(.semibold)
                         .foregroundColor(.brand)
+                        .lineLimit(1)
+                        .frame(height: 38)
                         .padding(.horizontal, 18)
-                        .padding(.vertical, 8)
-                        .background(Color.white)
-                        .clipShape(Capsule())
+                        .glassCapsule()
                 }
                 .buttonStyle(.plain)
             }
@@ -168,8 +168,7 @@ struct FavoritesView: View {
         }
         .foregroundColor(.white)
         .padding(16)
-        .background(Color.brand)
-        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .glassSurface(cornerRadius: 20, tint: .brand)
     }
 
     private var myFavoritesSection: some View {

@@ -137,8 +137,7 @@ struct DetailView: View {
             metaItem(value: Format.date(current.updatedAt) ?? "—", label: "更新")
         }
         .padding(.vertical, 14)
-        .background(Color.cardBackground)
-        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .glassSurface(cornerRadius: 18)
     }
 
     private func metaItem(value: String, label: String) -> some View {
@@ -219,8 +218,7 @@ struct DetailView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
-        .background(Color.cardBackground)
-        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .glassSurface(cornerRadius: 18)
     }
 
     private var versionsCard: some View {
@@ -264,8 +262,7 @@ struct DetailView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
-        .background(Color.cardBackground)
-        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .glassSurface(cornerRadius: 18)
     }
 
     private var repoCard: some View {
@@ -288,8 +285,7 @@ struct DetailView: View {
             }
         }
         .padding(16)
-        .background(Color.cardBackground)
-        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .glassSurface(cornerRadius: 18)
     }
 
     /// 分裂按钮：左点默认签名器，右点 ▾ 展开 LCSign/Feather/SideStore/AltStore/

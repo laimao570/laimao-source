@@ -29,10 +29,8 @@ struct SourcesView: View {
                                 .fontWeight(.semibold)
                         }
                         .foregroundColor(.white)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 15)
-                        .background(Color.brand)
-                        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .frame(maxWidth: .infinity, minHeight: 52)
+                        .glassSurface(cornerRadius: 16, tint: .brand, interactive: true)
                     }
 
                     HStack {
@@ -116,14 +114,15 @@ struct SourcesView: View {
             }
             HStack(spacing: 10) {
                 NavigationLink(value: source) {
-                    Text("查看 \(source.apps.count) 个应用")
+                    // 统一定宽定高单行：数字再长也不换行撑成圆（洋洋哥哥 1.0.6）
+                    Text("查看 \(source.apps.count.formatted()) 个应用")
                         .font(.subheadline)
-                        .fontWeight(.medium)
+                        .fontWeight(.semibold)
                         .foregroundColor(.brand)
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 8)
-                        .background(Color.brand.opacity(0.12))
-                        .clipShape(Capsule())
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.85)
+                        .frame(width: 158, height: 40)
+                        .glassCapsule(tint: .brand)
                 }
                 .buttonStyle(.plain)
                 Button("刷新") {
@@ -147,15 +146,14 @@ struct SourcesView: View {
                     Button(role: .destructive) {
                         store.removeSource(id: source.id)
                     } label: {
-                        Image(systemName: "trash")
+                        Image(systemName: "trash").frame(width: 44, height: 44)
                     }
                     .accessibilityLabel("删除源")
                 }
             }
         }
         .padding(14)
-        .background(Color.cardBackground)
-        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .glassSurface(cornerRadius: 18)
         .opacity(source.enabled ? 1 : 0.55)
     }
 
@@ -179,8 +177,7 @@ struct SourcesView: View {
                 formatRow("Polaris JSON", "开源雷达目录")
             }
             .padding(14)
-            .background(Color.cardBackground)
-            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .glassSurface(cornerRadius: 18)
         }
     }
 

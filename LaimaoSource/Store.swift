@@ -533,12 +533,22 @@ final class AppStore: ObservableObject {
     /// 校验 Token 并显示配额：剩余/上限/重置时间，失败中文提示
     func checkTokenQuota() async {
         tokenChecking = true; defer { tokenChecking = false }
+        // 先清洗再存回：粘贴带的空格/换行/Bearer 前缀不再让正确令牌吃 401
+        let cleaned = Network.sanitizeToken(githubToken)
+        if let cleaned, cleaned != githubToken { githubToken = cleaned }
         do {
-            let q = try await Network.fetchRateLimit(token: githubToken.isEmpty ? nil : githubToken)
+            let q = try await Network.fetchRateLimit(token: cleaned)
             let reset = q.reset.map { Format.fullDate($0) ?? "" } ?? ""
-            tokenQuota = "配额剩余 \(q.remaining) / \(q.limit) 次" + (reset.isEmpty ? "" : "，\(reset) 重置")
+            let kind = cleaned == nil ? "未填 Token（匿名）"
+                : (cleaned!.hasPrefix("github_pat_") ? "fine-grained Token" : "classic Token")
+            tokenQuota = "校验通过（\(kind)）：配额剩余 \(q.remaining) / \(q.limit) 次"
+                + (reset.isEmpty ? "" : "，\(reset) 重置")
+        } catch let NetError.http(code, _) where code == 401 {
+            tokenQuota = "校验失败：GitHub 拒绝了这个 Token（401）。已自动清理粘贴格式，仍被拒说明令牌已失效/被撤销，请重新生成后粘贴"
+        } catch let NetError.http(code, _) where code == 403 {
+            tokenQuota = "校验失败：GitHub 返回 403，可能是接口限流或令牌权限不足，稍后再试"
         } catch {
-            tokenQuota = "校验失败：\(Network.chineseMessage(for: error))，检查 Token 是否正确"
+            tokenQuota = "校验失败：\(Network.chineseMessage(for: error))"
         }
     }
 

@@ -160,8 +160,7 @@ struct SearchView: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 12)
-        .background(Color.cardBackground)
-        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .glassSurface(cornerRadius: 14)
         .overlay(
             RoundedRectangle(cornerRadius: 14, style: .continuous)
                 .stroke(Color.brand.opacity(0.35), lineWidth: 1)
@@ -175,10 +174,10 @@ struct SearchView: View {
                     Button(chip) { query = chip }
                         .font(.subheadline)
                         .foregroundColor(query == chip ? .white : .primary)
+                        .lineLimit(1)
+                        .frame(height: 38)
                         .padding(.horizontal, 16)
-                        .padding(.vertical, 8)
-                        .background(query == chip ? Color.brand : Color.cardBackground)
-                        .clipShape(Capsule())
+                        .glassCapsule(tint: query == chip ? .brand : nil)
                 }
             }
         }
@@ -232,15 +231,14 @@ struct SearchView: View {
                     .font(.subheadline)
                     .fontWeight(.semibold)
                     .foregroundColor(.brand)
+                    .lineLimit(1)
+                    .frame(height: 38)
                     .padding(.horizontal, 16)
-                    .padding(.vertical, 8)
-                    .background(Color.brand.opacity(0.12))
-                    .clipShape(Capsule())
+                    .glassCapsule(tint: .brand)
             }
         }
         .padding(14)
-        .background(Color.cardBackground)
-        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .glassSurface(cornerRadius: 18)
     }
 
     private func searchGitHub() {

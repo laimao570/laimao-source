@@ -47,15 +47,34 @@ enum Network {
         return "拉取失败，稍后再试"
     }
 
+    /// 清洗粘贴进来的 Token：去首尾/内部空白换行、去引号、去 Bearer/token 前缀。
+    /// 洋洋哥哥令牌是对的却 401，根源就是旧版原样发送，粘贴带空格换行必被拒。
+    /// classic（ghp_）与 fine-grained（github_pat_）都走 Bearer，不用区分。
+    static func sanitizeToken(_ raw: String?) -> String? {
+        guard var s = raw else { return nil }
+        s = s.trimmingCharacters(in: .whitespacesAndNewlines)
+        for prefix in ["Bearer ", "bearer ", "token ", "Token "] where s.hasPrefix(prefix) {
+            s = String(s.dropFirst(prefix.count))
+        }
+        s = s.trimmingCharacters(in: CharacterSet(charactersIn: "\"'`“”‘’ "))
+        s = s.components(separatedBy: .whitespacesAndNewlines).joined()
+        return s.isEmpty ? nil : s
+    }
+
     static func fetch(url: URL, etag: String? = nil, token: String? = nil) async throws -> FetchResult {
         var request = URLRequest(url: url)
         request.timeoutInterval = 20
         request.setValue("LaimaoSource/\(AppConfig.version) (iOS)", forHTTPHeaderField: "User-Agent")
-        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        if url.host == "api.github.com" {
+            request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
+            request.setValue("2022-11-28", forHTTPHeaderField: "X-GitHub-Api-Version")
+        } else {
+            request.setValue("application/json", forHTTPHeaderField: "Accept")
+        }
         if let etag, !etag.isEmpty {
             request.setValue(etag, forHTTPHeaderField: "If-None-Match")
         }
-        if let token, !token.isEmpty, url.host == "api.github.com" {
+        if let token = sanitizeToken(token), url.host == "api.github.com" {
             request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         }
         let start = Date()

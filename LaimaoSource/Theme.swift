@@ -47,6 +47,47 @@ enum Format {
 }
 
 
+
+/// 全局液态玻璃（洋洋哥哥 1.0.6 定）：iOS 26 走原生 glassEffect，
+/// 旧系统降级 regularMaterial + 细描边（明说降级，不冒充原生）。
+/// 性能护栏：列表行只用 regular 非交互玻璃、无阴影无模糊叠加，
+/// 交互玻璃只给按钮/胶囊；底栏是系统 TabView，iOS 26 自动液态玻璃。
+extension View {
+    @ViewBuilder
+    func glassSurface(cornerRadius: CGFloat = 18, tint: Color? = nil, interactive: Bool = false) -> some View {
+        if #available(iOS 26.0, *) {
+            var glass = Glass.regular
+            if let tint { glass = glass.tint(tint) }
+            if interactive { glass = glass.interactive() }
+            self.glassEffect(glass, in: .rect(cornerRadius: cornerRadius))
+        } else {
+            self.background(
+                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                    .fill(tint.map { AnyShapeStyle($0.opacity(0.16)) } ?? AnyShapeStyle(.regularMaterial))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                    .strokeBorder(Color.primary.opacity(0.08), lineWidth: 0.5)
+            )
+        }
+    }
+
+    @ViewBuilder
+    func glassCapsule(tint: Color? = nil, interactive: Bool = true) -> some View {
+        if #available(iOS 26.0, *) {
+            var glass = Glass.regular
+            if let tint { glass = glass.tint(tint) }
+            if interactive { glass = glass.interactive() }
+            self.glassEffect(glass, in: .capsule)
+        } else {
+            self.background(
+                Capsule().fill(tint.map { AnyShapeStyle($0.opacity(0.16)) } ?? AnyShapeStyle(.regularMaterial))
+            )
+            .overlay(Capsule().strokeBorder(Color.primary.opacity(0.08), lineWidth: 0.5))
+        }
+    }
+}
+
 /// 图标缓存：内存 NSCache + 磁盘缓存 + ImageIO 降采样。
 /// 1.0.4 深挖卡顿：1.0.3 的下载任务是 Task.detached + 信号量，
 /// 行滑出屏幕任务也不取消，快速下滑时成百上千个已滑过的图标
@@ -344,20 +385,14 @@ struct AppRow: View, Equatable {
                     .font(.subheadline)
                     .fontWeight(.semibold)
                     .foregroundColor(trailingFilled ? .white : .brand)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 7)
-                    .background(
-                        Capsule().fill(trailingFilled ? Color.brand : Color.brand.opacity(0.12))
-                    )
+                    .lineLimit(1)
+                    .frame(width: 72, height: 36)
+                    .glassCapsule(tint: .brand)
             }
         }
         .padding(14)
         .frame(minHeight: 80)
-        // 形状填充代替 clipShape：每行少一次离屏裁剪，滑动更顺
-        .background(
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .fill(Color.cardBackground)
-        )
+        .glassSurface(cornerRadius: 18)
         .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 
@@ -437,10 +472,10 @@ struct CategoryFilterBar: View {
                             .font(.subheadline)
                             .fontWeight(selection == filter ? .semibold : .regular)
                             .foregroundColor(selection == filter ? .white : .primary)
+                            .lineLimit(1)
+                            .frame(height: 38)
                             .padding(.horizontal, 14)
-                            .padding(.vertical, 8)
-                            .background(selection == filter ? Color.brand : Color.cardBackground)
-                            .clipShape(Capsule())
+                            .glassCapsule(tint: selection == filter ? .brand : nil)
                     }
                     .buttonStyle(.plain)
                 }
@@ -514,8 +549,7 @@ struct DownloadRow: View {
             .foregroundColor(.brand)
         }
         .padding(14)
-        .background(Color.cardBackground)
-        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .glassSurface(cornerRadius: 18)
     }
 
     private var statusLine: String {
