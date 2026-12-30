@@ -61,6 +61,13 @@ final class AppStore: ObservableObject {
     @Published var githubToken: String {
         didSet { defaults.set(githubToken, forKey: Keys.githubToken) }
     }
+    /// 软件源排序方式：manual=手动顺序 / name / count / recent，持久化
+    @Published var sourceSortMode: String {
+        didSet { defaults.set(sourceSortMode, forKey: Keys.sourceSortMode) }
+    }
+    /// GitHub 配额（填 Token 后校验显示，旧版填了没任何反应）
+    @Published var tokenQuota: String?
+    @Published var tokenChecking = false
 
     private let defaults = UserDefaults.standard
     private var catalogEtags: [String: String] = [:]
@@ -79,6 +86,7 @@ final class AppStore: ObservableObject {
         static let deleteAfterTransfer = "deleteAfterTransfer"
         static let directLinkRoute = "directLinkRoute"
         static let githubToken = "githubToken"
+        static let sourceSortMode = "sourceSortMode"
         static let catalogEtags = "catalogEtags"
     }
 
@@ -91,6 +99,7 @@ final class AppStore: ObservableObject {
         deleteAfterTransfer = defaults.object(forKey: Keys.deleteAfterTransfer) as? Bool ?? true
         directLinkRoute = defaults.string(forKey: Keys.directLinkRoute) ?? "mirror"
         githubToken = defaults.string(forKey: Keys.githubToken) ?? ""
+        sourceSortMode = defaults.string(forKey: Keys.sourceSortMode) ?? "manual"
         catalogEtags = defaults.dictionary(forKey: Keys.catalogEtags) as? [String: String] ?? [:]
         loadPersisted()
         recomputeDerived()
@@ -502,6 +511,37 @@ final class AppStore: ObservableObject {
         persistSources()
     }
 
+    /// 源排序：手动上移/下移，或按名称/条数/最近更新一键排，顺序落盘持久化
+    func moveSource(id: String, offset: Int) {
+        guard let i = sources.firstIndex(where: { $0.id == id }) else { return }
+        let j = i + offset
+        guard sources.indices.contains(j) else { return }
+        sources.swapAt(i, j)
+        sourceSortMode = "manual"
+        recomputeDerived(); persistSources()
+    }
+    func sortSources(mode: String) {
+        sourceSortMode = mode
+        switch mode {
+        case "name": sources.sort { $0.name.localizedCompare($1.name) == .orderedAscending }
+        case "count": sources.sort { $0.apps.count > $1.apps.count }
+        case "recent": sources.sort { ($0.lastCheckedAt ?? .distantPast) > ($1.lastCheckedAt ?? .distantPast) }
+        default: break
+        }
+        recomputeDerived(); persistSources()
+    }
+    /// 校验 Token 并显示配额：剩余/上限/重置时间，失败中文提示
+    func checkTokenQuota() async {
+        tokenChecking = true; defer { tokenChecking = false }
+        do {
+            let q = try await Network.fetchRateLimit(token: githubToken.isEmpty ? nil : githubToken)
+            let reset = q.reset.map { Format.fullDate($0) ?? "" } ?? ""
+            tokenQuota = "配额剩余 \(q.remaining) / \(q.limit) 次" + (reset.isEmpty ? "" : "，\(reset) 重置")
+        } catch {
+            tokenQuota = "校验失败：\(Network.chineseMessage(for: error))，检查 Token 是否正确"
+        }
+    }
+
     func setSourceEnabled(id: String, enabled: Bool) {
         guard let index = sources.firstIndex(where: { $0.id == id }) else { return }
         sources[index].enabled = enabled
@@ -709,12 +749,14 @@ final class AppStore: ObservableObject {
             await MainActor.run { [weak self] in
                 guard let self else { return }
                 if var loadedSources, !loadedSources.isEmpty {
-                    // 解析规则升级（1.0.4 简介字段全兼容）后，旧 ETag 会让
-                    // 服务器回 304、缓存永远补不上简介：清掉强制重拉一次
-                    if self.defaults.integer(forKey: "parseVersion") < 2 {
+                    // 解析规则升级（1.0.4 简介、1.0.5 图标字段全兼容）后，
+                    // 旧 ETag 会让服务器回 304、缓存永远补不上：清掉强制重拉，
+                    // 图标负缓存一并清，旧失败结果不钉死
+                    if self.defaults.integer(forKey: "parseVersion") < 3 {
                         for index in loadedSources.indices { loadedSources[index].etag = nil }
                         self.catalogEtags = [:]
-                        self.defaults.set(2, forKey: "parseVersion")
+                        IconCache.shared.clearFailures()
+                        self.defaults.set(3, forKey: "parseVersion")
                     }
                     self.sources = loadedSources
                 }

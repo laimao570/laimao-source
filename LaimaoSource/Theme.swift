@@ -61,15 +61,15 @@ final class IconCache: @unchecked Sendable {
     private let lock = NSLock()
     private var inFlight: [String: Task<UIImage?, Never>] = [:]
     private var failures: [String: Date] = [:]
-    private let gate = AsyncGate(permits: 6)
+    private let gate = AsyncGate(permits: 8)
     private let session: URLSession
     private let diskDir: URL
 
     init() {
-        memory.countLimit = 400
+        memory.countLimit = 600
         memory.totalCostLimit = 48 * 1024 * 1024
         let config = URLSessionConfiguration.default
-        config.httpMaximumConnectionsPerHost = 6
+        config.httpMaximumConnectionsPerHost = 8
         config.timeoutIntervalForRequest = 12
         config.requestCachePolicy = .returnCacheDataElseLoad
         session = URLSession(configuration: config)
@@ -83,6 +83,11 @@ final class IconCache: @unchecked Sendable {
         var hash: UInt64 = 5381
         for byte in key.utf8 { hash = hash &* 33 &+ UInt64(byte) }
         return diskDir.appendingPathComponent(String(hash, radix: 16) + ".img")
+    }
+
+    /// 解析规则升级时清负缓存：旧解析失败的结果别钉死 10 分钟
+    func clearFailures() {
+        lock.lock(); failures.removeAll(); lock.unlock()
     }
 
     /// 同步查内存：列表行首帧就能出图，不先闪字母牌再跳
@@ -116,6 +121,16 @@ final class IconCache: @unchecked Sendable {
                 var request = URLRequest(url: url)
                 request.timeoutInterval = 12
                 data = try? await session.data(for: request).0
+                // http 图标先试 https（多数主机支持），不行再靠 ATS 例外走原 http
+                if data == nil, url.scheme == "http",
+                   var comps = URLComponents(url: url, resolvingAgainstBaseURL: false) {
+                    comps.scheme = "https"
+                    if let httpsURL = comps.url {
+                        var retry = URLRequest(url: httpsURL)
+                        retry.timeoutInterval = 12
+                        data = try? await session.data(for: retry).0
+                    }
+                }
                 if let data, data.count > 100 {
                     let toWrite = data
                     Task.detached(priority: .background) {
@@ -124,7 +139,12 @@ final class IconCache: @unchecked Sendable {
                 }
             }
             guard let data, data.count > 100, !Task.isCancelled else { return nil }
-            return Self.downsample(data: data, maxPixel: maxPixel)
+            let image = Self.downsample(data: data, maxPixel: maxPixel)
+            if image == nil {
+                // 磁盘里存了坏数据（错误页等）会永远解码失败：删掉下次重拉
+                try? FileManager.default.removeItem(at: file)
+            }
+            return image
         }
         inFlight[key] = task
         lock.unlock()
@@ -231,9 +251,9 @@ struct AppIconView: View {
         .clipShape(RoundedRectangle(cornerRadius: size * 0.24, style: .continuous))
         .task(id: urlString) {
             guard image == nil, let urlString, let url = URL(string: urlString) else { return }
-            // 快速下滑时行一闪而过：停稳 90ms 还在屏上才加载，
+            // 快速下滑时行一闪而过：停稳 40ms 还在屏上才加载，
             // 飞过去的行不发请求、不解码
-            try? await Task.sleep(nanoseconds: 90_000_000)
+            try? await Task.sleep(nanoseconds: 40_000_000)
             guard !Task.isCancelled else { return }
             let loaded = await IconCache.shared.image(url: url, maxPixel: min(size * 3, 180))
             if !Task.isCancelled { image = loaded }

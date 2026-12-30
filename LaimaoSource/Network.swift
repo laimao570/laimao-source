@@ -130,6 +130,47 @@ enum Network {
         return (summary, detail, notes)
     }
 
+    /// 图标字段全兼容：各源键名五花八门（iconURL/iconUrl/icon/logo/
+    /// image/appIcon/avatar 等），还有嵌套 {icon:{url:...}}、数组写法。
+    /// 1.0.4 只认 iconURL/iconUrl/icon，冰冷小宅等源图标全变字母牌。
+    static let iconKeys = ["iconURL", "iconUrl", "icon_url", "icon", "appIcon",
+                           "app_icon", "logo", "logoURL", "logoUrl", "image",
+                           "imageURL", "imageUrl", "img", "imgURL", "imgUrl",
+                           "avatar", "cover", "thumbnail", "thumb"]
+    static func iconField(_ d: [String: Any]) -> String? {
+        for key in iconKeys {
+            guard let value = d[key] else { continue }
+            if let s = value as? String,
+               !s.trimmingCharacters(in: .whitespaces).isEmpty {
+                return s.trimmingCharacters(in: .whitespacesAndNewlines)
+            }
+            if let nested = value as? [String: Any],
+               let s = str(nested, ["url", "URL", "src", "href", "value", "text"]) {
+                return s
+            }
+            if let arr = value as? [Any] {
+                for item in arr {
+                    if let s = item as? String, !s.isEmpty { return s }
+                    if let nested = item as? [String: Any],
+                       let s = str(nested, ["url", "URL", "src", "href"]) { return s }
+                }
+            }
+        }
+        // versions 里偶尔带图标，兜底
+        if let versions = array(d["versions"]) {
+            for item in versions {
+                if let v = dict(item), let s = iconFieldShallow(v) { return s }
+            }
+        }
+        return nil
+    }
+    private static func iconFieldShallow(_ d: [String: Any]) -> String? {
+        for key in iconKeys {
+            if let s = d[key] as? String, !s.isEmpty { return s }
+        }
+        return nil
+    }
+
     static func int64(_ d: [String: Any], _ keys: [String]) -> Int64? {
         for key in keys {
             if let n = d[key] as? NSNumber { return n.int64Value }
@@ -245,7 +286,7 @@ enum Network {
         return CatalogApp(
             name: name,
             bundleId: str(d, ["bundleId", "bundleIdentifier", "canonicalId"]),
-            iconUrl: fixedIconUrl(name: name, iconUrl: str(d, ["iconUrl", "iconURL", "icon"])),
+            iconUrl: fixedIconUrl(name: name, iconUrl: iconField(d)),
             summary: intro.summary,
             detailText: intro.detail,
             category: AppCategory.classify(raw: str(d, ["category", "categories"]), name: name, summary: intro.summary, detail: intro.detail).rawValue,
@@ -299,7 +340,7 @@ enum Network {
             items = arr
         } else if let d = dict(json) {
             sourceName = str(d, ["name", "title", "sourceName"])
-            sourceIcon = str(d, ["sourceicon", "sourceIcon", "iconURL", "iconUrl", "icon"])
+            sourceIcon = str(d, ["sourceicon", "sourceIcon", "source_icon"]) ?? iconField(d)
             items = array(d["apps"]) ?? array(d["items"]) ?? array(d["data"]) ?? array(d["list"]) ?? []
         } else {
             throw NetError.parse("源内容不是 JSON 对象或数组")
@@ -326,7 +367,7 @@ enum Network {
             let app = CatalogApp(
                 name: name,
                 bundleId: str(d, ["bundleIdentifier", "bundleId", "bundle_id", "packageName"]),
-                iconUrl: fixedIconUrl(name: name, iconUrl: str(d, ["iconURL", "iconUrl", "icon"])),
+                iconUrl: fixedIconUrl(name: name, iconUrl: iconField(d)),
                 summary: intro.summary,
                 detailText: intro.detail,
                 category: AppCategory.classify(raw: str(d, ["category"]), name: name, summary: intro.summary, detail: intro.detail).rawValue,
@@ -372,12 +413,23 @@ enum Network {
             apps[index].iconUrl = resolveRelative(apps[index].iconUrl, base: sourceUrl)
             apps[index].downloadUrl = resolveRelative(apps[index].downloadUrl, base: sourceUrl)
         }
-        return ParsedSource(name: sourceName, iconUrl: sourceIcon, apps: apps)
+        return ParsedSource(name: sourceName, iconUrl: resolveRelative(sourceIcon, base: sourceUrl), apps: apps)
     }
 
     /// 相对链接按源地址补全（大源里图标/下载常是相对路径）
     static func resolveRelative(_ value: String?, base: String) -> String? {
-        guard let value, !value.isEmpty else { return value }
+        guard var value, !value.isEmpty else { return value }
+        value = value.trimmingCharacters(in: .whitespacesAndNewlines)
+        // 协议相对 //cdn.example.com/icon.png：按源协议补，默认 https
+        if value.hasPrefix("//") {
+            let scheme = URL(string: base)?.scheme ?? "https"
+            value = scheme + ":" + value
+        }
+        // 空格/中文等未编码字符会让 URL(string:) 直接 nil、图标静默变字母牌
+        if URL(string: value) == nil,
+           let encoded = value.addingPercentEncoding(withAllowedCharacters: .urlFragmentAllowed) {
+            value = encoded
+        }
         if value.hasPrefix("http://") || value.hasPrefix("https://") { return value }
         guard let baseURL = URL(string: base),
               let resolved = URL(string: value, relativeTo: baseURL) else { return value }
@@ -385,6 +437,20 @@ enum Network {
     }
 
     // MARK: - GitHub
+
+    struct RateLimit { var remaining: Int; var limit: Int; var reset: Date? }
+    static func fetchRateLimit(token: String?) async throws -> RateLimit {
+        let url = URL(string: "https://api.github.com/rate_limit")!
+        let result = try await fetch(url: url, token: token)
+        let json = try JSONSerialization.jsonObject(with: result.data)
+        guard let d = dict(json), let core = dict(dict(d["resources"])?["core"]) ?? dict(d["rate"]) else {
+            throw NetError.parse("配额返回格式不对")
+        }
+        let resetTs = int64(core, ["reset"])
+        return RateLimit(remaining: int(core, ["remaining"]) ?? 0,
+                         limit: int(core, ["limit"]) ?? 0,
+                         reset: resetTs.map { Date(timeIntervalSince1970: TimeInterval($0)) })
+    }
 
     static func searchGitHub(query: String, token: String?) async throws -> [CatalogApp] {
         var components = URLComponents(string: "https://api.github.com/search/repositories")!

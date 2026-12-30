@@ -124,6 +124,21 @@ struct SettingsView: View {
             SecureField("GitHub Token（可选）", text: $store.githubToken)
                 .autocorrectionDisabled()
                 .textInputAutocapitalization(.never)
+                .frame(minHeight: 44)
+            Button {
+                Task { await store.checkTokenQuota() }
+            } label: {
+                HStack {
+                    Text(store.githubToken.isEmpty ? "查看当前配额" : "校验 Token 并查看配额")
+                    Spacer()
+                    if store.tokenChecking { ProgressView() }
+                }.frame(minHeight: 44)
+            }
+            .disabled(store.tokenChecking)
+            if let quota = store.tokenQuota {
+                Text(quota).font(.subheadline)
+                    .foregroundColor(quota.hasPrefix("校验失败") ? .red : .green)
+            }
         } header: {
             Text("GitHub")
         } footer: {

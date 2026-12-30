@@ -35,7 +35,19 @@ struct SourcesView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                     }
 
-                    SectionHeader(title: "已订阅")
+                    HStack {
+                        SectionHeader(title: "已订阅")
+                        Spacer()
+                        Menu {
+                            Button("手动顺序") { store.sortSources(mode: "manual") }
+                            Button("按名称") { store.sortSources(mode: "name") }
+                            Button("按应用条数") { store.sortSources(mode: "count") }
+                            Button("按最近更新") { store.sortSources(mode: "recent") }
+                        } label: {
+                            Label("排序", systemImage: "arrow.up.arrow.down")
+                                .frame(minHeight: 44)
+                        }
+                    }
                     ForEach(store.sources) { source in
                         sourceCard(source)
                     }
@@ -119,6 +131,12 @@ struct SourcesView: View {
                 }
                 .font(.subheadline)
                 Spacer()
+                Button { store.moveSource(id: source.id, offset: -1) } label: {
+                    Image(systemName: "chevron.up").frame(width: 44, height: 44)
+                }.accessibilityLabel("上移")
+                Button { store.moveSource(id: source.id, offset: 1) } label: {
+                    Image(systemName: "chevron.down").frame(width: 44, height: 44)
+                }.accessibilityLabel("下移")
                 Toggle("", isOn: Binding(
                     get: { source.enabled },
                     set: { store.setSourceEnabled(id: source.id, enabled: $0) }
@@ -183,7 +201,7 @@ struct SourceDetailView: View {
     @EnvironmentObject private var store: AppStore
     var sourceId: String
     /// 分页渲染：大源两万条也只先画 100 行，滑到底再加一批，绝不全量渲染
-    @State private var visibleCount = 100
+    @State private var visibleCount = 60
     @State private var category: CategoryFilter = .all
     /// 分类过滤结果（后台算好缓存，滑动时不重复过滤两万条）
     @State private var filteredApps: [CatalogApp] = []
@@ -208,10 +226,10 @@ struct SourceDetailView: View {
                         Text(category == .all ? "共 \(source.apps.count) 个应用" : "「\(category.rawValue)」共 \(filteredApps.count) 个应用")
                             .font(.caption)
                             .foregroundColor(.secondary)
-                        if filteredApps.isEmpty {
+                        if filteredApps.isEmpty && category != .all {
                             EmptyHint(icon: "tray", title: "这一类没有应用", message: "源内按名称和简介粗分，换个分类或切「全部」看看。")
                         }
-                        ForEach(Array(filteredApps.prefix(visibleCount))) { app in
+                        ForEach(Array((filteredApps.isEmpty && category == .all ? source.apps : filteredApps).prefix(visibleCount))) { app in
                             NavigationLink(value: app) {
                                 AppRow(app: app, trailingText: "获取").equatable()
                             }
@@ -258,7 +276,7 @@ struct SourceDetailView: View {
         guard filter == category else { return }
         filteredApps = result.0
         categoryCounts = result.1
-        visibleCount = 100
+        visibleCount = 60
     }
 }
 
