@@ -53,6 +53,34 @@
           "version": "1.1.8"
         }
       ]
+    },
+    {
+      "bundleIdentifier": "com.laimao570.source",
+      "developerName": "赖猫",
+      "downloadURL": "https://github.com/laimao570/laimao-source/releases/download/v1.0.0/LaimaoSource-1.0.0-unsigned.ipa",
+      "iconURL": "https://raw.githubusercontent.com/laimao570/laimao-source/main/cover.jpg",
+      "isLanZouCloud": "0",
+      "localizedDescription": "赖猫软件源，赖猫自用软件源。开源应用与侧载雷达：聚合软件源与 GitHub 开源应用，双目录合并去重，收藏追更，一键转签到常用签名器，数据放 GitHub、零服务器。借鉴 capbeard/polaris（AGPL-3.0），原生 SwiftUI 自行重写，致谢保留。iOS 16 起，未签名 IPA 需自备证书签名。仅供个人学习交流。",
+      "lock": "0",
+      "name": "赖猫软件源",
+      "size": 1250842,
+      "subtitle": "赖猫自用软件源",
+      "tintColor": "1B2F5D",
+      "type": "1",
+      "version": "1.0.0",
+      "versionDate": "2026-12-30T12:00:00+08:00",
+      "versionDescription": "赖猫软件源，赖猫自用软件源。\n赖猫软件源 1.0.0（build 1）首版\n新增：发现（赖猫精选+开源库雷达）、软件源订阅、跨源搜索、收藏追更、应用详情与一键转签、设置。\n借鉴 capbeard/polaris（AGPL-3.0）。未签名 IPA，iOS 16 起，需要自备证书签名。",
+      "versions": [
+        {
+          "buildVersion": "1",
+          "date": "2026-12-30",
+          "downloadURL": "https://github.com/laimao570/laimao-source/releases/download/v1.0.0/LaimaoSource-1.0.0-unsigned.ipa",
+          "localizedDescription": "赖猫软件源 1.0.0（build 1）首版。未签名 IPA，需自行签名。",
+          "minOSVersion": "16.0",
+          "size": 1250842,
+          "version": "1.0.0"
+        }
+      ]
     }
   ],
   "identifier": "com.laimao.source",
