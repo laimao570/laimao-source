@@ -6,6 +6,7 @@ enum CatalogOrigin: String, Codable, Hashable {
     case polaris     // Polaris 目录
     case source      // 用户订阅的软件源
     case github      // GitHub 搜索
+    case manual      // 手动录入
 
     var label: String {
         switch self {
@@ -13,6 +14,7 @@ enum CatalogOrigin: String, Codable, Hashable {
         case .polaris: return "Polaris 目录"
         case .source: return "软件源"
         case .github: return "GitHub"
+        case .manual: return "手动录入"
         }
     }
 }
@@ -300,4 +302,8 @@ func isVersion(_ candidate: String?, newerThan known: String?) -> Bool {
     guard let candidate, !candidate.isEmpty else { return false }
     guard let known, !known.isEmpty else { return false }
     return compareVersions(candidate, known) == .orderedDescending
+}
+
+extension String {
+    var nilIfEmpty: String? { isEmpty ? nil : self }
 }

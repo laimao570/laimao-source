@@ -5,6 +5,7 @@ import UIKit
 struct SourcesView: View {
     @EnvironmentObject private var store: AppStore
     @State private var showAdd = false
+    @State private var showManual = false
 
     var body: some View {
         NavigationStack {
@@ -31,6 +32,39 @@ struct SourcesView: View {
                         .foregroundColor(.white)
                         .frame(maxWidth: .infinity, minHeight: 52)
                         .glassSurface(cornerRadius: 16, tint: .brand, interactive: true)
+                    }
+
+                    Button { showManual = true } label: {
+                        HStack {
+                            Image(systemName: "square.and.pencil")
+                            Text("手动录入单个软件").fontWeight(.semibold)
+                            Spacer()
+                            Text("\(store.manualApps.count) 个").foregroundColor(.secondary)
+                        }
+                        .foregroundColor(.brand)
+                        .frame(maxWidth: .infinity, minHeight: 52)
+                        .padding(.horizontal, 14)
+                        .glassSurface(cornerRadius: 16, interactive: true)
+                    }
+                    if !store.manualApps.isEmpty {
+                        ForEach(store.manualApps) { app in
+                            HStack(spacing: 12) {
+                                AppIconView(urlString: app.iconUrl, name: app.name, size: 44)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(app.name).font(.headline).lineLimit(1)
+                                    Text(app.summary ?? app.bundleId ?? "").font(.caption)
+                                        .foregroundColor(.secondary).lineLimit(1)
+                                }
+                                Spacer()
+                                ShareLink(item: store.exportManualAppsJSON()) {
+                                    Image(systemName: "square.and.arrow.up").frame(width: 44, height: 44)
+                                }.accessibilityLabel("导出源条目")
+                                Button(role: .destructive) { store.removeManualApp(id: app.id) } label: {
+                                    Image(systemName: "trash").frame(width: 44, height: 44)
+                                }.accessibilityLabel("删除录入")
+                            }
+                            .padding(12).glassSurface(cornerRadius: 16)
+                        }
                     }
 
                     HStack {
@@ -69,6 +103,10 @@ struct SourcesView: View {
             .refreshable { await store.refreshAll() }
             .sheet(isPresented: $showAdd) {
                 AddSourceView()
+                    .environmentObject(store)
+            }
+            .sheet(isPresented: $showManual) {
+                ManualAppFormView()
                     .environmentObject(store)
             }
         }
@@ -339,6 +377,51 @@ struct AddSourceView: View {
                 errorText = error
             } else {
                 dismiss()
+            }
+        }
+    }
+}
+
+
+/// 手动录入单个软件：名称/图标/版本/BundleID/IPA链接/简介
+struct ManualAppFormView: View {
+    @EnvironmentObject private var store: AppStore
+    @Environment(\.dismiss) private var dismiss
+    @State private var name = ""
+    @State private var iconUrl = ""
+    @State private var version = ""
+    @State private var bundleId = ""
+    @State private var downloadUrl = ""
+    @State private var summary = ""
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("软件信息") {
+                    TextField("名称（必填）", text: $name)
+                    TextField("图标链接", text: $iconUrl).keyboardType(.URL).autocorrectionDisabled()
+                    TextField("版本，如 1.0.0", text: $version)
+                    TextField("Bundle ID", text: $bundleId).autocorrectionDisabled()
+                    TextField("IPA 下载链接（必填）", text: $downloadUrl).keyboardType(.URL).autocorrectionDisabled()
+                    TextField("简介", text: $summary, axis: .vertical).lineLimit(2...5)
+                }
+                Section {
+                    Text("录入后在发现和搜索里可见，标「手动录入」；软件源页可导出 JSON 条目同步到自己的源。")
+                        .font(.caption).foregroundColor(.secondary)
+                }
+            }
+            .navigationTitle("手动录入")
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("取消") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("保存") {
+                        store.addManualApp(name: name, iconUrl: iconUrl, version: version,
+                                           bundleId: bundleId, downloadUrl: downloadUrl, summary: summary)
+                        dismiss()
+                    }
+                    .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty
+                              || downloadUrl.trimmingCharacters(in: .whitespaces).isEmpty)
+                }
             }
         }
     }

@@ -32,8 +32,8 @@ enum AppConfig {
 
     static let appName = "赖猫软件源"
     static let slogan = "赖猫自用软件源"
-    static let version = "1.0.7"
-    static let build = "8"
+    static let version = "1.0.8"
+    static let build = "9"
     /// 本 App 自己的 bundleId，更新检测在源里按它找自己的条目
     static let bundleId = "com.laimao570.source"
 

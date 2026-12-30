@@ -8,6 +8,8 @@ final class AppStore: ObservableObject {
     @Published var polarisApps: [CatalogApp] = []
     @Published var sources: [SourceSubscription] = []
     @Published var favorites: [Favorite] = []
+    /// 手动录入的单个软件（本机保存，发现/搜索可见，可导出源条目）
+    @Published var manualApps: [CatalogApp] = []
     @Published var isRefreshing = false
     /// 检测到的本 App 新版条目（源里自己的条目），有值时根视图弹窗
     @Published var availableUpdate: CatalogApp?
@@ -146,11 +148,11 @@ final class AppStore: ObservableObject {
     /// 派生列表纯计算（后台线程跑）：两万级大源去重/建索引不在主线程做，
     /// 旧版在主线程多趟扫全表，刷新/导入后滑动明显卡。
     nonisolated static func computeDerived(
-        sources: [SourceSubscription], laimao: [CatalogApp], polaris: [CatalogApp]
+        sources: [SourceSubscription], laimao: [CatalogApp], polaris: [CatalogApp], manual: [CatalogApp] = []
     ) -> Derived {
         var seen = Set<String>()
         var merged: [CatalogApp] = []
-        for app in laimao + polaris {
+        for app in manual + laimao + polaris {
             if app.dedupKeys.contains(where: { seen.contains($0) }) { continue }
             seen.formUnion(app.dedupKeys)
             merged.append(app)
@@ -214,9 +216,13 @@ final class AppStore: ObservableObject {
         let snapshotSources = sources
         let snapshotLaimao = laimaoApps
         let snapshotPolaris = polarisApps
+        let snapshotManual = manualApps
         Task.detached(priority: .userInitiated) { [weak self] in
             let derived = Self.computeDerived(
-                sources: snapshotSources, laimao: snapshotLaimao, polaris: snapshotPolaris)
+                sources: snapshotSources, laimao: snapshotLaimao, polaris: snapshotPolaris, manual: snapshotManual)
+            if let data = try? Data(contentsOf: dir.appendingPathComponent("manual-apps.json")) {
+                loadedManual = try? JSONDecoder().decode([CatalogApp].self, from: data)
+            }
             await MainActor.run { [weak self] in
                 guard let self, self.derivedToken == token else { return }
                 self.featuredApps = derived.featured
@@ -673,6 +679,41 @@ final class AppStore: ObservableObject {
         )
     }
 
+    // MARK: - 手动录入单个软件
+
+    func addManualApp(name: String, iconUrl: String, version: String, bundleId: String, downloadUrl: String, summary: String) {
+        let app = CatalogApp(
+            name: name.trimmingCharacters(in: .whitespacesAndNewlines),
+            bundleId: bundleId.trimmingCharacters(in: .whitespacesAndNewlines).nilIfEmpty,
+            iconUrl: iconUrl.trimmingCharacters(in: .whitespacesAndNewlines).nilIfEmpty,
+            summary: summary.trimmingCharacters(in: .whitespacesAndNewlines).nilIfEmpty,
+            version: version.trimmingCharacters(in: .whitespacesAndNewlines).nilIfEmpty,
+            downloadUrl: downloadUrl.trimmingCharacters(in: .whitespacesAndNewlines).nilIfEmpty,
+            updatedAt: Date(), origin: .manual, sourceName: "手动录入")
+        manualApps.removeAll { $0.id == app.id }
+        manualApps.insert(app, at: 0)
+        persistManualApps(); recomputeDerived()
+    }
+
+    func removeManualApp(id: String) {
+        manualApps.removeAll { $0.id == id }
+        persistManualApps(); recomputeDerived()
+    }
+
+    /// 导出为 AltSource 条目 JSON，可粘进自己的 source.json 同步
+    func exportManualAppsJSON() -> String {
+        let entries: [[String: Any]] = manualApps.map { app in
+            var e: [String: Any] = ["name": app.name, "bundleIdentifier": app.bundleId ?? "",
+                                    "developerName": "手动录入", "localizedDescription": app.summary ?? "",
+                                    "iconURL": app.iconUrl ?? ""]
+            e["versions"] = [["version": app.version ?? "1.0", "downloadURL": app.downloadUrl ?? ""]]
+            return e
+        }
+        let data = (try? JSONSerialization.data(withJSONObject: ["apps": entries],
+                    options: [.prettyPrinted, .sortedKeys])) ?? Data()
+        return String(data: data, encoding: .utf8) ?? "{}"
+    }
+
     // MARK: - 导入导出（不含 GitHub Token）
 
     struct Backup: Codable {
@@ -749,6 +790,7 @@ final class AppStore: ObservableObject {
             var loadedSources: [SourceSubscription]?
             var loadedFavorites: [Favorite]?
             var loadedCatalog: [String: [CatalogApp]]?
+            var loadedManual: [CatalogApp]?
             if let data = try? Data(contentsOf: dir.appendingPathComponent("sources.json")) {
                 loadedSources = try? JSONDecoder().decode([SourceSubscription].self, from: data)
             }
@@ -757,6 +799,9 @@ final class AppStore: ObservableObject {
             }
             if let data = try? Data(contentsOf: dir.appendingPathComponent("catalog-cache.json")) {
                 loadedCatalog = try? JSONDecoder().decode([String: [CatalogApp]].self, from: data)
+            }
+            if let data = try? Data(contentsOf: dir.appendingPathComponent("manual-apps.json")) {
+                loadedManual = try? JSONDecoder().decode([CatalogApp].self, from: data)
             }
             await MainActor.run { [weak self] in
                 guard let self else { return }
@@ -773,6 +818,7 @@ final class AppStore: ObservableObject {
                     self.sources = loadedSources
                 }
                 if let loadedFavorites { self.favorites = loadedFavorites }
+                if let loadedManual { self.manualApps = loadedManual }
                 if let loadedCatalog {
                     self.laimaoApps = loadedCatalog["laimao"] ?? []
                     self.polarisApps = loadedCatalog["polaris"] ?? []
@@ -784,6 +830,7 @@ final class AppStore: ObservableObject {
 
     private func persistSources() { write(sources, to: "sources.json") }
     private func persistFavorites() { write(favorites, to: "favorites.json") }
+    private func persistManualApps() { write(manualApps, to: "manual-apps.json") }
     private func persistCatalogCache() {
         write(["laimao": laimaoApps, "polaris": polarisApps], to: "catalog-cache.json")
     }
