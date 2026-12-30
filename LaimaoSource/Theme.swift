@@ -91,10 +91,19 @@ extension View {
     func glassSurface(cornerRadius: CGFloat = 18, tint: Color? = nil, interactive: Bool = false) -> some View {
         #if compiler(>=6.2)
         if #available(iOS 26.0, *) {
-            var glass = Glass.clear
-            if let tint { glass = glass.tint(tint) }
-            if interactive { glass = glass.interactive() }
-            self.glassEffect(glass, in: .rect(cornerRadius: cornerRadius))
+            // 按 Apple 官方示例链式直传，不用变量赋值：
+            // var glass = Glass.clear; glass = glass.tint(tint) 在 Xcode 26
+            // 报 type '()' cannot conform to 'GlassEffect'（1.1.0 新机器实测）。
+            switch (tint, interactive) {
+            case let (.some(tint), true):
+                self.glassEffect(.clear.tint(tint).interactive(), in: .rect(cornerRadius: cornerRadius))
+            case let (.some(tint), false):
+                self.glassEffect(.clear.tint(tint), in: .rect(cornerRadius: cornerRadius))
+            case (.none, true):
+                self.glassEffect(.clear.interactive(), in: .rect(cornerRadius: cornerRadius))
+            case (.none, false):
+                self.glassEffect(.clear, in: .rect(cornerRadius: cornerRadius))
+            }
         } else {
             materialSurface(cornerRadius: cornerRadius, tint: tint)
         }
@@ -107,10 +116,16 @@ extension View {
     func glassCapsule(tint: Color? = nil, interactive: Bool = true) -> some View {
         #if compiler(>=6.2)
         if #available(iOS 26.0, *) {
-            var glass = Glass.clear
-            if let tint { glass = glass.tint(tint) }
-            if interactive { glass = glass.interactive() }
-            self.glassEffect(glass, in: .capsule)
+            switch (tint, interactive) {
+            case let (.some(tint), true):
+                self.glassEffect(.clear.tint(tint).interactive(), in: .capsule)
+            case let (.some(tint), false):
+                self.glassEffect(.clear.tint(tint), in: .capsule)
+            case (.none, true):
+                self.glassEffect(.clear.interactive(), in: .capsule)
+            case (.none, false):
+                self.glassEffect(.clear, in: .capsule)
+            }
         } else {
             materialCapsule(tint: tint)
         }
