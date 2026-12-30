@@ -9,6 +9,9 @@ struct LaimaoSourceApp: App {
     var body: some Scene {
         WindowGroup {
             ZStack {
+                // 第一帧就深蓝：系统启动图被缓存成旧白图时，
+                // 首帧也不闪白（1.0.9 真机依旧闪白的兜底）
+                Color.brand.ignoresSafeArea()
                 RootView()
                     .environmentObject(store)
                     .environmentObject(downloads)
@@ -44,19 +47,11 @@ struct SplashView: View {
         ZStack {
             Color.brand.ignoresSafeArea()
             VStack(spacing: 18) {
-                AsyncImage(url: AppConfig.coverURL) { phase in
-                    switch phase {
-                    case .success(let image):
-                        image.resizable().scaledToFill()
-                    default:
-                        ZStack {
-                            Color.white.opacity(0.15)
-                            Image(systemName: "shippingbox.fill")
-                                .font(.system(size: 44))
-                                .foregroundColor(.white)
-                        }
-                    }
-                }
+                // 本地启动图，与系统启动页同一张：不再远程加载，
+                // 免得网络慢时开屏先空一帧（闪白/闪空的另一半根源）
+                Image("LaunchIcon")
+                    .resizable()
+                    .scaledToFill()
                 .frame(width: 112, height: 112)
                 .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
                 VStack(spacing: 6) {
@@ -188,7 +183,7 @@ struct FloatingTabBar: View {
             .background {
                 if selected {
                     Capsule().fill(LinearGradient(
-                        colors: [Color.brand.opacity(0.66), Color.brand.opacity(0.52)],
+                        colors: [Color.brand.opacity(0.58), Color.brand.opacity(0.46)],
                         startPoint: .top, endPoint: .bottom))
                     .overlay(Capsule().strokeBorder(
                         LinearGradient(colors: [Color.white.opacity(0.85), Color.white.opacity(0.25)],

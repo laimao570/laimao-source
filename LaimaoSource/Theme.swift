@@ -49,7 +49,7 @@ enum Format {
 
 
 
-/// 通透玻璃的环境背景（1.0.9）：玻璃要通透，背后必须有颜色可透。
+/// 通透玻璃的环境背景（1.1.0 光晕加浓）：玻璃要通透，背后必须有颜色可透。
 /// 旧版纯灰底 + 白色高光层 = 奶白实心（洋洋哥哥真机反馈）。
 /// 现在页面底是柔和彩色光晕（深蓝/青/紫，浅深色都克制），
 /// 卡片/胶囊/悬浮栏的清澈玻璃把光晕透出来，边缘高光折射。
@@ -57,14 +57,14 @@ struct AmbientBackground: View {
     @Environment(\.colorScheme) private var scheme
     var body: some View {
         ZStack {
-            Color(.systemGroupedBackground)
-            RadialGradient(colors: [Color(red:0.16,green:0.42,blue:0.95).opacity(scheme == .dark ? 0.38 : 0.30), .clear],
+            LinearGradient(colors: scheme == .dark ? [Color(red:0.05,green:0.09,blue:0.20), Color(red:0.10,green:0.06,blue:0.22)] : [Color(red:0.82,green:0.89,blue:1.0), Color(red:0.92,green:0.86,blue:1.0)], startPoint: .topLeading, endPoint: .bottomTrailing)
+            RadialGradient(colors: [Color(red:0.10,green:0.38,blue:1.0).opacity(scheme == .dark ? 0.55 : 0.58), .clear],
                            center: .topLeading, startRadius: 0, endRadius: 520)
-            RadialGradient(colors: [Color(red:0.10,green:0.85,blue:0.80).opacity(scheme == .dark ? 0.30 : 0.24), .clear],
+            RadialGradient(colors: [Color(red:0.0,green:0.85,blue:0.78).opacity(scheme == .dark ? 0.45 : 0.48), .clear],
                            center: .topTrailing, startRadius: 0, endRadius: 460)
-            RadialGradient(colors: [Color(red:0.55,green:0.35,blue:0.95).opacity(scheme == .dark ? 0.32 : 0.22), .clear],
+            RadialGradient(colors: [Color(red:0.58,green:0.28,blue:1.0).opacity(scheme == .dark ? 0.48 : 0.45), .clear],
                            center: .bottomLeading, startRadius: 0, endRadius: 560)
-            RadialGradient(colors: [Color(red:0.98,green:0.55,blue:0.35).opacity(scheme == .dark ? 0.20 : 0.16), .clear],
+            RadialGradient(colors: [Color(red:1.0,green:0.50,blue:0.28).opacity(scheme == .dark ? 0.34 : 0.36), .clear],
                            center: .bottomTrailing, startRadius: 0, endRadius: 440)
         }
         .ignoresSafeArea()
@@ -77,7 +77,7 @@ extension View {
     }
 }
 
-/// 全局液态玻璃（1.0.9 通透版：原生 Glass.clear，降级极低不透明清澈材质）
+/// 全局液态玻璃（1.1.0 极清澈：原生 Glass.clear，降级去磨砂近乎透明）
 /// 全局液态玻璃（洋洋哥哥 1.0.6 定）：iOS 26 走原生 glassEffect，
 /// 旧系统降级 regularMaterial + 细描边（明说降级，不冒充原生）。
 /// 性能护栏：列表行只用 regular 非交互玻璃、无阴影无模糊叠加，
@@ -126,34 +126,37 @@ extension View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
         return self.background(
             ZStack {
-                shape.fill(.ultraThinMaterial)
+                // 1.1.0 极清澈：去掉 ultraThinMaterial——浅色下它本身就是奶白磨砂，
+                // 是 1.0.9 真机不通透的根源。改近乎透明填充，背景光晕强透出，
+                // 只靠边缘高光 + 顶部反光勾出玻璃；文字靠深色字 + 光晕克制保可读。
+                shape.fill(Color(.systemBackground).opacity(0.10))
                 shape.fill(LinearGradient(
-                    colors: [Color.white.opacity(0.14), Color.white.opacity(0.02)],
-                    startPoint: .top, endPoint: .bottom))
-                if let tint { shape.fill(tint.opacity(0.10)) }
+                    colors: [Color.white.opacity(0.20), Color.white.opacity(0.0)],
+                    startPoint: .top, endPoint: .center))
+                if let tint { shape.fill(tint.opacity(0.08)) }
             }
         )
-        .overlay(shape.strokeBorder(glassEdge, lineWidth: 1))
+        .overlay(shape.strokeBorder(glassEdge, lineWidth: 1.2))
     }
 
     private func materialCapsule(tint: Color?) -> some View {
         self.background(
             ZStack {
-                Capsule().fill(.ultraThinMaterial)
+                Capsule().fill(Color(.systemBackground).opacity(0.12))
                 Capsule().fill(LinearGradient(
-                    colors: [Color.white.opacity(0.16), Color.white.opacity(0.03)],
-                    startPoint: .top, endPoint: .bottom))
-                // 选中态品牌色玻璃要够实，白字才读得清
-                if let tint { Capsule().fill(tint.opacity(0.58)) }
+                    colors: [Color.white.opacity(0.22), Color.white.opacity(0.0)],
+                    startPoint: .top, endPoint: .center))
+                // 选中态品牌色玻璃：清澈但白字要读得清，0.52 保底
+                if let tint { Capsule().fill(tint.opacity(0.52)) }
             }
         )
-        .overlay(Capsule().strokeBorder(glassEdge, lineWidth: 1))
+        .overlay(Capsule().strokeBorder(glassEdge, lineWidth: 1.2))
     }
 
     /// 玻璃边缘高光：顶部近白、底部带一点环境色，描边 1pt 看得见
     private var glassEdge: LinearGradient {
         LinearGradient(
-            colors: [Color.white.opacity(0.95), Color.white.opacity(0.35), Color.primary.opacity(0.18)],
+            colors: [Color.white.opacity(1.0), Color.white.opacity(0.45), Color.primary.opacity(0.28)],
             startPoint: .top, endPoint: .bottom)
     }
 
@@ -168,10 +171,12 @@ extension View {
         return AnyView(self
             .background(
                 ZStack {
-                    Capsule().fill(.ultraThinMaterial)
+                    // 悬浮栏同样去磨砂：内容从胶囊下清晰透出才是通透，
+                    // 填充略高于卡片保标签可读
+                    Capsule().fill(Color(.systemBackground).opacity(0.24))
                     Capsule().fill(LinearGradient(
-                        colors: [Color.white.opacity(0.18), Color.white.opacity(0.04)],
-                        startPoint: .top, endPoint: .bottom))
+                        colors: [Color.white.opacity(0.26), Color.white.opacity(0.02)],
+                        startPoint: .top, endPoint: .center))
                 }
             )
             .overlay(Capsule().strokeBorder(glassEdge, lineWidth: 1.2))
