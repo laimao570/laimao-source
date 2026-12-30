@@ -4,6 +4,9 @@ import SwiftUI
 struct FavoritesView: View {
     @EnvironmentObject private var store: AppStore
     @EnvironmentObject private var downloads: DownloadManager
+    @State private var shareFileURL: URL?
+    @State private var sharingRecordUrl: String?
+    @State private var toast: String?
 
     var body: some View {
         NavigationStack {
@@ -49,23 +52,66 @@ struct FavoritesView: View {
                 DetailView(app: app)
             }
             .refreshable { await store.refreshAll() }
+            .sheet(item: $shareFileURL) { url in
+                ShareSheet(items: [url]) { completed in
+                    handleShareCompleted(completed)
+                }
+            }
+            .overlay(alignment: .bottom) {
+                if let toast {
+                    Text(toast)
+                        .font(.caption)
+                        .foregroundColor(.white)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 8)
+                        .background(Color.black.opacity(0.75))
+                        .clipShape(Capsule())
+                        .padding(.bottom, 16)
+                }
+            }
         }
     }
 
     /// 已下载分区：进行中/暂停/完成都在这管理，完成后转签/分享/删除
+    @ViewBuilder
     private var downloadedSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
             SectionHeader(title: "已下载", subtitle: "\(downloads.records.count) 个")
             ForEach(downloads.records) { record in
+                // 默认分享本机 IPA 文件给 LCSign 本地导入，不走 URL 直连
                 DownloadRow(record: record) {
-                    let signer = Signer.option(
-                        id: store.defaultSignerId,
-                        customName: store.customSignerName,
-                        customTemplate: store.customSignerTemplate
-                    )
-                    Signer.perform(option: signer, ipaUrl: record.url) { _ in }
+                    sharingRecordUrl = record.url
+                    shareFileURL = downloads.fileURL(for: record)
                 }
             }
+    }
+
+    /// 分享转签结束：与详情页一致，设置开着就自动清理本地 IPA 并提示。
+    private func handleShareCompleted(_ completed: Bool) {
+        guard let recordUrl = sharingRecordUrl else { return }
+        sharingRecordUrl = nil
+        guard completed else {
+            showToast("未分享，本地包已保留")
+            return
+        }
+        guard store.deleteAfterTransfer,
+              let record = downloads.record(forUrl: recordUrl) else {
+            showToast("已分享，本地包保留在「已下载」")
+            return
+        }
+        Task {
+            try? await Task.sleep(nanoseconds: 1_500_000_000)
+            await MainActor.run {
+                downloads.remove(record)
+                showToast("已转签，本地包已自动清理")
+            }
+        }
+    }
+
+    private func showToast(_ message: String) {
+        withAnimation { toast = message }
+        Task {
+            try? await Task.sleep(nanoseconds: 3_500_000_000)
+            withAnimation { if toast == message { toast = nil } }
         }
     }
 

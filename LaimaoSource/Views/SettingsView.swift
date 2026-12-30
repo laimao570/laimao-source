@@ -38,7 +38,7 @@ struct SettingsView: View {
                 case .success:
                     message = "备份已导出（不含 GitHub Token）"
                 case .failure(let error):
-                    message = "导出失败：\(error.localizedDescription)"
+                    message = "导出失败，检查存储空间后重试"
                 }
             }
             .fileImporter(
@@ -49,7 +49,7 @@ struct SettingsView: View {
                 case .success(let url):
                     importBackup(from: url)
                 case .failure(let error):
-                    message = "导入失败：\(error.localizedDescription)"
+                    message = "导入失败，确认文件是赖猫软件源备份"
                 }
             }
             .sheet(isPresented: $showUpdateDetail, onDismiss: {
@@ -89,6 +89,12 @@ struct SettingsView: View {
                     Text(option.name).tag(option.id)
                 }
             }
+            Toggle("转签后自动删除本地包", isOn: $store.deleteAfterTransfer)
+                .tint(.brand)
+            Picker("直链转签线路", selection: $store.directLinkRoute) {
+                Text("加速镜像（失效自动回退原链）").tag("mirror")
+                Text("GitHub 原链").tag("original")
+            }
             TextField("自定义安装器名称", text: $store.customSignerName)
             TextField("自定义模板，如 myapp://install?url={url}", text: $store.customSignerTemplate)
                 .autocorrectionDisabled()
@@ -97,7 +103,7 @@ struct SettingsView: View {
         } header: {
             Text("一键转签")
         } footer: {
-            Text("自定义模板占位符：{url} 直链原样、{url_encoded} 直链编码。内置签名器模板均来自官方文档/开源源码核实；LCSign 走 loadcontroller://import 一键转入。唤起失败会自动回退复制直链。")
+            Text("默认本机下载后分享 IPA 文件给签名器本地导入，转完按开关自动删本地包不占空间；直链转签不落本地，GitHub 直链可走加速镜像、探活不通自动回退原链，但签名器自行下载仍可能中断。自定义模板占位符：{url} 直链原样、{url_encoded} 直链编码。")
         }
     }
 
@@ -132,7 +138,7 @@ struct SettingsView: View {
                     exportDocument = BackupDocument(data: try store.exportData())
                     showExporter = true
                 } catch {
-                    message = "导出失败：\(error.localizedDescription)"
+                    message = "导出失败，检查存储空间后重试"
                 }
             }
             Button("导入备份 JSON") {
@@ -195,7 +201,7 @@ struct SettingsView: View {
             message = "备份已导入"
             Task { await store.refreshAll() }
         } catch {
-            message = "导入失败：\(error.localizedDescription)"
+            message = "导入失败，确认文件是赖猫软件源备份"
         }
     }
 }

@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 import UIKit
 
 /// 一键转签配置表：模板均来自各签名器官方文档/源码核实（2026-12-30），
@@ -22,7 +23,7 @@ enum Signer {
             id: "lcsign",
             name: "LCSign",
             template: "loadcontroller://import?url={IPA_ENCODED}&name={NAME_ENCODED}",
-            note: "LCSign 会自行下载并导入为新项目，签名与安装在 LCSign 内完成",
+            note: "URL 转入：LCSign 自行下载直链，GitHub 直连可能中断；推荐本机下载后分享文件",
             sourceNote: "借鉴开源项目 sngxpro3/Getipa（Apache-2.0）LCSign 联动实现核实：loadcontroller://import?url=&name=&sha256="
         ),
         SignerOption(
@@ -82,6 +83,45 @@ enum Signer {
         builtIn + [option(id: "custom", customName: customName, customTemplate: customTemplate), copyOption]
     }
 
+    /// GitHub 直链加速镜像前缀（2026-12-30 实测 gh-proxy.com 对 Release 直链返回 206）。
+    /// 只对 github.com / raw.githubusercontent.com 生效，其他直链原样。
+    static func mirrored(_ ipaUrl: String) -> String? {
+        guard let host = URL(string: ipaUrl)?.host?.lowercased(),
+              host == "github.com" || host.hasSuffix(".githubusercontent.com") else { return nil }
+        return "https://gh-proxy.com/" + ipaUrl
+    }
+
+    /// 直链转签（不落本地）：route=mirror 时先探活镜像（Range 请求 1 字节，6 秒超时），
+    /// 通了用镜像交给签名器，不通自动回退 GitHub 原链；route=original 直接用原链。
+    static func performDirect(
+        option: SignerOption, ipaUrl: String, route: String,
+        completion: @escaping (String) -> Void
+    ) {
+        guard route == "mirror", option.template != nil, let mirror = mirrored(ipaUrl),
+              let probeUrl = URL(string: mirror) else {
+            perform(option: option, ipaUrl: ipaUrl, completion: completion)
+            return
+        }
+        completion("正在探活加速镜像…")
+        var request = URLRequest(url: probeUrl)
+        request.timeoutInterval = 6
+        request.setValue("bytes=0-0", forHTTPHeaderField: "Range")
+        URLSession.shared.dataTask(with: request) { _, response, _ in
+            let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+            DispatchQueue.main.async {
+                if status == 200 || status == 206 {
+                    perform(option: option, ipaUrl: mirror) { message in
+                        completion(message + "（加速镜像，不占本地）")
+                    }
+                } else {
+                    perform(option: option, ipaUrl: ipaUrl) { message in
+                        completion("镜像不通，已回退原链。" + message)
+                    }
+                }
+            }
+        }.resume()
+    }
+
     /// 执行转签：能唤起就唤起，失败/未核实回退复制直链。completion 回一句给用户看的话。
     static func perform(option: SignerOption, ipaUrl: String, completion: @escaping (String) -> Void) {
         guard let template = option.template else {
@@ -132,4 +172,22 @@ enum Signer {
     static func copy(_ text: String) {
         UIPasteboard.general.string = text
     }
+}
+
+/// 系统分享面板：把本机已下载的 IPA 文件分享给 LCSign 等签名器本地导入，
+/// 不让签名器自己去下 GitHub 直链（直连易断，-1005）。
+extension URL: Identifiable { public var id: String { absoluteString } }
+
+struct ShareSheet: UIViewControllerRepresentable {
+    var items: [Any]
+    /// 分享结束回调：completed=true 表示用户选了目标（如 LCSign），取消为 false
+    var onComplete: ((Bool) -> Void)? = nil
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        let controller = UIActivityViewController(activityItems: items, applicationActivities: nil)
+        controller.completionWithItemsHandler = { _, completed, _, _ in
+            onComplete?(completed)
+        }
+        return controller
+    }
+    func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
 }

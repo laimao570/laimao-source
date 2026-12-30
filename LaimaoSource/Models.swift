@@ -119,7 +119,9 @@ struct CatalogApp: Codable, Hashable, Identifiable {
 
     /// 统一分类：旧缓存/第三方源没标或标得五花八门时，按名称与简介现场归类。
     var appCategory: AppCategory {
-        AppCategory.classify(raw: category, name: name, summary: summary, detail: detailText)
+        // 解析时已定类的直接用，不再跑关键词分类（两万条列表每行都算会卡）
+        if let category, let known = AppCategory(rawValue: category) { return known }
+        return AppCategory.classify(raw: category, name: name, summary: summary, detail: detailText)
     }
 
     func matchesCategory(_ filter: CategoryFilter) -> Bool {

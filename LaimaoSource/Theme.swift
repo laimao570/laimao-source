@@ -48,11 +48,22 @@ enum Format {
 
 
 /// 图标缓存：内存 NSCache + 磁盘缓存 + ImageIO 降采样。
-/// 之前 AsyncImage 直载 1024 原图、无缓存，滚动时反复下载解码大图是卡顿主因。
-actor IconCache {
+/// 1.0.3 深挖卡顿：旧实现是 actor，下载/读盘/解码全串行排队，
+/// 一屏图标逐个等；失败图标无负缓存、每行出现都重试打网络（请求风暴）。
+/// 现在：内存命中同步直出（不闪占位），下载解码并行但限并发 6，
+/// 失败记负缓存 10 分钟不再重试。
+final class IconCache: @unchecked Sendable {
     static let shared = IconCache()
     private let memory = NSCache<NSString, UIImage>()
+    private let lock = NSLock()
     private var inFlight: [String: Task<UIImage?, Never>] = [:]
+    private var failures: [String: Date] = [:]
+    private let gate = DispatchSemaphore(value: 6)
+
+    init() {
+        memory.countLimit = 400
+        memory.totalCostLimit = 48 * 1024 * 1024
+    }
 
     private var diskDir: URL {
         let base = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first
@@ -68,26 +79,52 @@ actor IconCache {
         return diskDir.appendingPathComponent(String(hash, radix: 16) + ".img")
     }
 
+    /// 同步查内存：列表行首帧就能出图，不先闪字母牌再跳
+    func peek(urlString: String?) -> UIImage? {
+        guard let urlString else { return nil }
+        return memory.object(forKey: urlString as NSString)
+    }
+
     func image(url: URL, maxPixel: CGFloat) async -> UIImage? {
         let key = url.absoluteString
         if let hit = memory.object(forKey: key as NSString) { return hit }
-        if let task = inFlight[key] { return await task.value }
-        let task = Task<UIImage?, Never> { [diskURL] in
-            let file = diskURL(key)
+        lock.lock()
+        if let failedAt = failures[key], Date().timeIntervalSince(failedAt) < 600 {
+            lock.unlock()
+            return nil
+        }
+        if let task = inFlight[key] {
+            lock.unlock()
+            return await task.value
+        }
+        let task = Task.detached(priority: .utility) { [self] () -> UIImage? in
+            gate.wait()
+            defer { gate.signal() }
+            let file = diskURL(for: key)
             var data = try? Data(contentsOf: file)
             if data == nil {
                 var request = URLRequest(url: url)
-                request.timeoutInterval = 20
+                request.timeoutInterval = 15
+                request.cachePolicy = .returnCacheDataElseLoad
                 data = try? await URLSession.shared.data(for: request).0
-                if let data { try? data.write(to: file, options: [.atomic]) }
+                if let data, data.count > 100 {
+                    try? data.write(to: file, options: [.atomic])
+                }
             }
-            guard let data else { return nil }
+            guard let data, data.count > 100 else { return nil }
             return Self.downsample(data: data, maxPixel: maxPixel)
         }
         inFlight[key] = task
+        lock.unlock()
         let image = await task.value
+        lock.lock()
         inFlight[key] = nil
-        if let image { memory.setObject(image, forKey: key as NSString) }
+        if image == nil { failures[key] = Date() }
+        lock.unlock()
+        if let image {
+            let cost = Int(image.size.width * image.size.height * 4)
+            memory.setObject(image, forKey: key as NSString, cost: cost)
+        }
         return image
     }
 
@@ -100,6 +137,7 @@ actor IconCache {
             kCGImageSourceCreateThumbnailFromImageAlways: true,
             kCGImageSourceThumbnailMaxPixelSize: max(64, Int(maxPixel)),
             kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceShouldCacheImmediately: true,
         ]
         guard let cg = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else {
             return UIImage(data: data)
@@ -115,6 +153,13 @@ struct AppIconView: View {
     var size: CGFloat = 52
 
     @State private var image: UIImage?
+
+    init(urlString: String?, name: String, size: CGFloat = 52) {
+        self.urlString = urlString
+        self.name = name
+        self.size = size
+        _image = State(initialValue: IconCache.shared.peek(urlString: urlString))
+    }
 
     var body: some View {
         Group {
@@ -199,6 +244,7 @@ struct AppRow: View {
             }
         }
         .padding(14)
+        .frame(minHeight: 80)
         .background(Color.cardBackground)
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
@@ -297,7 +343,7 @@ struct CategoryFilterBar: View {
 struct DownloadRow: View {
     @EnvironmentObject private var downloads: DownloadManager
     var record: DownloadRecord
-    /// 完成后「转签」动作（用直链唤起默认签名器），由调用方传入
+    /// 完成后「分享给签名器」动作（分享本机 IPA 文件），由调用方传入
     var onTransfer: (() -> Void)? = nil
 
     var body: some View {
@@ -338,7 +384,7 @@ struct DownloadRow: View {
                     Button("删除", role: .destructive) { downloads.remove(record) }
                 case .completed:
                     if let onTransfer {
-                        Button("转签安装") { onTransfer() }
+                        Button("分享给签名器") { onTransfer() }
                             .fontWeight(.semibold)
                     }
                     ShareLink(item: downloads.fileURL(for: record)) {

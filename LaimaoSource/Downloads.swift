@@ -44,13 +44,18 @@ final class DownloadManager: NSObject, ObservableObject {
     @Published private(set) var speeds: [String: Double] = [:]
 
     private var tasks: [String: URLSessionDownloadTask] = [:]
+    /// 自动重试次数（网络中断类错误）：最多 3 次，断点续传
+    private var retryCounts: [String: Int] = [:]
+    private var retryTasks: [String: Task<Void, Never>] = [:]
     private var lastPublish: [String: Date] = [:]
     private var lastSample: [String: (bytes: Int64, at: Date)] = [:]
 
     private lazy var session: URLSession = {
         let config = URLSessionConfiguration.default
-        config.timeoutIntervalForRequest = 30
+        config.timeoutIntervalForRequest = 60
+        config.timeoutIntervalForResource = 3600
         config.waitsForConnectivity = true
+        config.httpMaximumConnectionsPerHost = 4
         return URLSession(configuration: config, delegate: self, delegateQueue: nil)
     }()
 
@@ -112,6 +117,8 @@ final class DownloadManager: NSObject, ObservableObject {
     }
 
     func pause(_ record: DownloadRecord) {
+        retryTasks[record.url]?.cancel()
+        retryTasks[record.url] = nil
         guard let task = tasks[record.url] else {
             update(record.url) { $0.state = .paused }
             return
@@ -130,6 +137,9 @@ final class DownloadManager: NSObject, ObservableObject {
     }
 
     func resume(_ record: DownloadRecord) {
+        retryCounts[record.url] = 0
+        retryTasks[record.url]?.cancel()
+        retryTasks[record.url] = nil
         let resumeURL = resumeDataURL(for: record)
         let task: URLSessionDownloadTask
         if let data = try? Data(contentsOf: resumeURL), !data.isEmpty {
@@ -145,8 +155,28 @@ final class DownloadManager: NSObject, ObservableObject {
         task.resume()
     }
 
+    /// 真正建任务（手动继续与自动重试共用；重试不重置次数）
+    private func startTask(for record: DownloadRecord) {
+        let resumeURL = resumeDataURL(for: record)
+        let task: URLSessionDownloadTask
+        if let data = try? Data(contentsOf: resumeURL), !data.isEmpty {
+            task = session.downloadTask(withResumeData: data)
+        } else if let url = URL(string: record.url) {
+            task = session.downloadTask(with: url)
+        } else {
+            return
+        }
+        task.taskDescription = record.url
+        tasks[record.url] = task
+        update(record.url) { $0.state = .downloading }
+        task.resume()
+    }
+
     /// 取消并删除（文件+续传数据+记录一起清）
     func remove(_ record: DownloadRecord) {
+        retryTasks[record.url]?.cancel()
+        retryTasks[record.url] = nil
+        retryCounts[record.url] = nil
         tasks[record.url]?.cancel()
         tasks[record.url] = nil
         speeds[record.url] = nil
@@ -210,8 +240,8 @@ extension DownloadManager: URLSessionDownloadDelegate {
     ) {
         guard let url = downloadTask.taskDescription else { return }
         let now = Date()
-        // 节流：最多约 4 次/秒刷界面，下载本身在后台队列跑
-        if let last = lastPublish[url], now.timeIntervalSince(last) < 0.25,
+        // 节流：最多约 2 次/秒刷界面，下载本身在后台队列跑
+        if let last = lastPublish[url], now.timeIntervalSince(last) < 0.5,
            totalBytesWritten < totalBytesExpectedToWrite {
             return
         }
@@ -225,9 +255,13 @@ extension DownloadManager: URLSessionDownloadDelegate {
                 }
             }
             self.lastSample[url] = (totalBytesWritten, now)
-            self.update(url) {
-                $0.bytesWritten = totalBytesWritten
-                if totalBytesExpectedToWrite > 0 { $0.totalBytes = totalBytesExpectedToWrite }
+            // 进度只改内存不落盘：之前每 0.25 秒编码写一次 records.json，
+            // 滑动时跟界面抢资源；状态变化时才持久化
+            if let index = self.records.firstIndex(where: { $0.url == url }) {
+                self.records[index].bytesWritten = totalBytesWritten
+                if totalBytesExpectedToWrite > 0 {
+                    self.records[index].totalBytes = totalBytesExpectedToWrite
+                }
             }
         }
     }
@@ -241,6 +275,19 @@ extension DownloadManager: URLSessionDownloadDelegate {
               let record = record(forUrl: url) else { return }
         let destination = fileURL(for: record)
         try? FileManager.default.removeItem(at: destination)
+        // 校验真是 IPA（zip 头 PK）：下到错误页/截断文件不冒充完成
+        let header = (try? FileHandle(forReadingFrom: location).readData(ofLength: 2)) ?? Data()
+        guard header == Data([0x50, 0x4B]) else {
+            DispatchQueue.main.async { [weak self] in
+                self?.tasks[url] = nil
+                self?.speeds[url] = nil
+                self?.update(url) {
+                    $0.state = .failed
+                    $0.errorMessage = "下载到的文件不对（可能链接失效），换个版本或稍后重试"
+                }
+            }
+            return
+        }
         do {
             try FileManager.default.moveItem(at: location, to: destination)
             let size = (try? FileManager.default.attributesOfItem(atPath: destination.path)[.size] as? NSNumber)??.int64Value
@@ -248,6 +295,7 @@ extension DownloadManager: URLSessionDownloadDelegate {
                 guard let self else { return }
                 self.tasks[url] = nil
                 self.speeds[url] = nil
+                self.retryCounts[url] = nil
                 try? FileManager.default.removeItem(at: self.resumeDataURL(for: record))
                 self.update(url) {
                     $0.state = .completed
@@ -278,10 +326,40 @@ extension DownloadManager: URLSessionDownloadDelegate {
            let record = record(forUrl: url) {
             try? data.write(to: resumeDataURL(for: record))
         }
+        // 网络中断类错误自动重试+断点续传（最多 3 次，间隔递增），
+        // 不把英文原始报错甩给用户；真失败才报中文人话
+        let transientCodes: Set<Int> = [
+            NSURLErrorNetworkConnectionLost, NSURLErrorTimedOut,
+            NSURLErrorNotConnectedToInternet, NSURLErrorCannotConnectToHost,
+            NSURLErrorDNSLookupFailed, NSURLErrorCannotFindHost,
+        ]
         DispatchQueue.main.async { [weak self] in
             guard let self else { return }
             self.tasks[url] = nil
             self.speeds[url] = nil
+            let attempt = (self.retryCounts[url] ?? 0) + 1
+            if nsError.domain == NSURLErrorDomain,
+               transientCodes.contains(nsError.code), attempt <= 3,
+               let record = self.record(forUrl: url) {
+                self.retryCounts[url] = attempt
+                self.update(url) {
+                    $0.state = .downloading
+                    $0.errorMessage = "网络中断，正在自动重试（第 \(attempt) 次），已下载部分会保留"
+                }
+                let delay = UInt64(attempt * 2) * 1_000_000_000
+                self.retryTasks[url] = Task { [weak self] in
+                    try? await Task.sleep(nanoseconds: delay)
+                    guard !Task.isCancelled else { return }
+                    await MainActor.run { [weak self] in
+                        guard let self, let current = self.record(forUrl: url),
+                              current.state == .downloading else { return }
+                        self.startTask(for: current)
+                    }
+                }
+                _ = record
+                return
+            }
+            self.retryCounts[url] = nil
             self.update(url) {
                 $0.state = .failed
                 $0.errorMessage = Network.chineseMessage(for: error) + "，点继续可断点续传"

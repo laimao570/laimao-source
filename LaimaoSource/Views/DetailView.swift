@@ -11,6 +11,11 @@ struct DetailView: View {
     @State private var selectedVersionLabel: String?
     @State private var toast: String?
     @State private var isLoadingRelease = false
+    /// 本机下载完成后自动弹分享面板，把 IPA 文件交给签名器本地导入
+    @State private var pendingShareAfterDownload = false
+    @State private var shareFileURL: URL?
+    /// 正在分享转签的下载记录直链（分享完成后按设置自动清理本地 IPA）
+    @State private var sharingRecordUrl: String?
 
     /// 优先用本地最新条目，避免快照过期
     private var current: CatalogApp {
@@ -85,6 +90,24 @@ struct DetailView: View {
             .padding(.bottom, 8)
         }
         .task { await loadReleaseIfNeeded() }
+        .sheet(item: $shareFileURL) { url in
+            ShareSheet(items: [url]) { completed in
+                handleShareCompleted(completed)
+            }
+        }
+        .onChange(of: downloads.records) { records in
+            guard pendingShareAfterDownload, let url = downloadUrl,
+                  let record = records.first(where: { $0.url == url }) else { return }
+            if record.state == .completed {
+                pendingShareAfterDownload = false
+                sharingRecordUrl = record.url
+                shareFileURL = downloads.fileURL(for: record)
+                showToast("下载完成，选 LCSign 分享导入")
+            } else if record.state == .failed {
+                pendingShareAfterDownload = false
+                showToast(record.errorMessage ?? "下载失败，点继续可断点续传")
+            }
+        }
     }
 
     private var header: some View {
@@ -154,7 +177,14 @@ struct DetailView: View {
     private var downloadSection: some View {
         if let url = downloadUrl {
             if let record = downloads.record(forUrl: url) {
-                DownloadRow(record: record) { perform(signer: defaultSigner) }
+                DownloadRow(record: record) {
+                    if record.state == .completed {
+                        sharingRecordUrl = record.url
+                        shareFileURL = downloads.fileURL(for: record)
+                    } else {
+                        downloadThenShare()
+                    }
+                }
             } else {
                 Button {
                     downloads.start(app: current, urlString: url, version: selectedVersionLabel)
@@ -267,7 +297,7 @@ struct DetailView: View {
     private var splitButton: some View {
         HStack(spacing: 2) {
             Button {
-                perform(signer: defaultSigner)
+                downloadThenShare()
             } label: {
                 HStack(spacing: 8) {
                     if isLoadingRelease {
@@ -286,7 +316,17 @@ struct DetailView: View {
                 .background(Color.brand)
             }
             Menu {
-                Section("换个签名器安装") {
+                Section("推荐：本机下载后分享文件") {
+                    Button {
+                        downloadThenShare()
+                    } label: {
+                        Label("下载完成后分享给签名器", systemImage: "square.and.arrow.up")
+                        Text(store.deleteAfterTransfer
+                            ? "本地导入最稳，转完自动删本地包不占空间"
+                            : "本地导入最稳，不让签名器自己下直链")
+                    }
+                }
+                Section("直链转签（不占本地，签名器自行下载，可能断）") {
                     ForEach(Signer.allOptions(
                         customName: store.customSignerName,
                         customTemplate: store.customSignerTemplate
@@ -337,11 +377,43 @@ struct DetailView: View {
         if downloadUrl == nil {
             return isLoadingRelease ? "正在查最新 Release…" : "暂无 IPA 直链，复制仓库链接"
         }
-        let versionSuffix = selectedVersionLabel.map { "（\($0)）" } ?? ""
-        if defaultSigner.isCopyOnly {
-            return "复制直链去 \(defaultSigner.name) 安装\(versionSuffix)"
+        if let record = downloads.record(forUrl: downloadUrl) {
+            switch record.state {
+            case .completed: return "分享 IPA 给签名器安装"
+            case .downloading: return "下载中 \(Int(record.progress * 100))%，下完自动分享"
+            case .paused, .failed: return "继续下载，下完分享给签名器"
+            }
         }
-        return "用 \(defaultSigner.name) 安装\(versionSuffix)"
+        let versionSuffix = selectedVersionLabel.map { "（\($0)）" } ?? ""
+        return "下载并转签\(versionSuffix)"
+    }
+
+    /// 默认转签：本机下载完成后分享 IPA 文件给 LCSign 等签名器本地导入。
+    /// 之前 URL 转入让 LCSign 自己下 GitHub 直链，真机报 -1005 连接中断。
+    private func downloadThenShare() {
+        guard let url = downloadUrl else {
+            perform(signer: defaultSigner)
+            return
+        }
+        if let record = downloads.record(forUrl: url) {
+            switch record.state {
+            case .completed:
+                sharingRecordUrl = record.url
+                shareFileURL = downloads.fileURL(for: record)
+                showToast("选 LCSign 分享导入")
+            case .downloading:
+                pendingShareAfterDownload = true
+                showToast("正在下载，下完自动弹出分享")
+            case .paused, .failed:
+                pendingShareAfterDownload = true
+                downloads.resume(record)
+                showToast("继续下载，下完自动弹出分享")
+            }
+            return
+        }
+        pendingShareAfterDownload = true
+        downloads.start(app: current, urlString: url, version: selectedVersionLabel)
+        showToast("开始下载，下完自动弹出分享选 LCSign")
     }
 
     private func perform(signer: SignerOption) {
@@ -354,8 +426,31 @@ struct DetailView: View {
             }
             return
         }
-        Signer.perform(option: signer, ipaUrl: url) { message in
+        Signer.performDirect(option: signer, ipaUrl: url, route: store.directLinkRoute) { message in
             showToast(message)
+        }
+    }
+
+    /// 分享转签结束：选了签名器且设置开着，稍等目标 App 收完文件后
+    /// 自动删除本地 IPA 并提示已清理；取消分享则保留文件。
+    private func handleShareCompleted(_ completed: Bool) {
+        guard let recordUrl = sharingRecordUrl else { return }
+        sharingRecordUrl = nil
+        guard completed else {
+            showToast("未分享，本地包已保留")
+            return
+        }
+        guard store.deleteAfterTransfer,
+              let record = downloads.record(forUrl: recordUrl) else {
+            showToast("已分享，本地包保留在「已下载」")
+            return
+        }
+        Task {
+            try? await Task.sleep(nanoseconds: 1_500_000_000)
+            await MainActor.run {
+                downloads.remove(record)
+                showToast("已转签，本地包已自动清理")
+            }
         }
     }
 

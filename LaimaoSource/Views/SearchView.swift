@@ -187,14 +187,12 @@ struct SearchView: View {
     @ViewBuilder
     private func resultSection(title: String, apps: [CatalogApp], subtitle: String? = nil) -> some View {
         if !apps.isEmpty {
-            VStack(alignment: .leading, spacing: 12) {
-                SectionHeader(title: title, subtitle: subtitle ?? "\(apps.count) 个结果")
-                ForEach(apps) { app in
-                    NavigationLink(value: app) {
-                        AppRow(app: app, trailingText: "获取")
-                    }
-                    .buttonStyle(.plain)
+            SectionHeader(title: title, subtitle: subtitle ?? "\(apps.count) 个结果")
+            ForEach(apps) { app in
+                NavigationLink(value: app) {
+                    AppRow(app: app, trailingText: "获取")
                 }
+                .buttonStyle(.plain)
             }
         }
     }

@@ -169,8 +169,10 @@ struct DiscoverView: View {
         visibleImportedCount = 60
     }
 
+    // 分区直接平铺进外层 LazyVStack：旧版每段套 VStack，懒加载失效、
+    // 全部行（含聚合段几百行）一次性实例化，是下滑卡顿主因之一
+    @ViewBuilder
     private var featuredSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
             SectionHeader(
                 title: "赖猫精选",
                 subtitle: store.featuredApps.first?.updatedAt.map { "来自赖猫软件源 · \(Format.date($0) ?? "")更新" }
@@ -189,11 +191,10 @@ struct DiscoverView: View {
                     .buttonStyle(.plain)
                 }
             }
-        }
     }
 
+    @ViewBuilder
     private var radarSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
             SectionHeader(title: "开源库热度雷达", subtitle: "双目录合并 · 已去重")
             if filteredRadar.isEmpty {
                 EmptyHint(
@@ -209,13 +210,12 @@ struct DiscoverView: View {
                     .buttonStyle(.plain)
                 }
             }
-        }
     }
 
     /// 我的软件源：导入并启用的源，其应用聚合回发现页一起逛；
     /// 来源标签标明哪个源，与精选/雷达重复的已去重（目录优先）。
+    @ViewBuilder
     private var importedSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
             SectionHeader(
                 title: "我的软件源",
                 subtitle: importedSubtitle
@@ -245,10 +245,9 @@ struct DiscoverView: View {
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 10)
-                    .onAppear { visibleImportedCount += 200 }
+                    .onAppear { visibleImportedCount += 100 }
                 }
             }
-        }
     }
 
     private var importedSubtitle: String? {

@@ -26,6 +26,13 @@ final class AppStore: ObservableObject {
     @Published private(set) var importedApps: [CatalogApp] = []
     /// 已启用导入源的名称（聚合段副标题用）
     @Published private(set) var importedSourceNames: [String] = []
+    /// 双目录合并缓存（搜索用，不再每帧现算）
+    @Published private(set) var mergedCatalogCache: [CatalogApp] = []
+    /// 去重键 → 最新条目索引：详情页查最新版 O(1)，
+    /// 旧版每次渲染全表扫两万条建 Set，是详情/滑动卡顿源头之一
+    private var latestIndex: [String: CatalogApp] = [:]
+    private var derivedToken = 0
+    private var persistTasks: [String: Task<Void, Never>] = [:]
 
     // 设置（UserDefaults；Token 只存本机、不进导出）
     @Published var defaultSignerId: String {
@@ -42,6 +49,14 @@ final class AppStore: ObservableObject {
     }
     @Published var splashEnabled: Bool {
         didSet { defaults.set(splashEnabled, forKey: Keys.splash) }
+    }
+    /// 转签分享完成后自动删除本地 IPA（默认开，不长期占手机空间）
+    @Published var deleteAfterTransfer: Bool {
+        didSet { defaults.set(deleteAfterTransfer, forKey: Keys.deleteAfterTransfer) }
+    }
+    /// 直链转签线路：mirror=加速镜像（失效自动回退原链）/ original=GitHub 原链
+    @Published var directLinkRoute: String {
+        didSet { defaults.set(directLinkRoute, forKey: Keys.directLinkRoute) }
     }
     @Published var githubToken: String {
         didSet { defaults.set(githubToken, forKey: Keys.githubToken) }
@@ -61,6 +76,8 @@ final class AppStore: ObservableObject {
         static let customSignerTemplate = "customSignerTemplate"
         static let appearance = "appearance"
         static let splash = "splashEnabled"
+        static let deleteAfterTransfer = "deleteAfterTransfer"
+        static let directLinkRoute = "directLinkRoute"
         static let githubToken = "githubToken"
         static let catalogEtags = "catalogEtags"
     }
@@ -71,6 +88,8 @@ final class AppStore: ObservableObject {
         customSignerTemplate = defaults.string(forKey: Keys.customSignerTemplate) ?? ""
         appearance = AppearanceMode(rawValue: defaults.string(forKey: Keys.appearance) ?? "") ?? .system
         splashEnabled = defaults.object(forKey: Keys.splash) as? Bool ?? true
+        deleteAfterTransfer = defaults.object(forKey: Keys.deleteAfterTransfer) as? Bool ?? true
+        directLinkRoute = defaults.string(forKey: Keys.directLinkRoute) ?? "mirror"
         githubToken = defaults.string(forKey: Keys.githubToken) ?? ""
         catalogEtags = defaults.dictionary(forKey: Keys.catalogEtags) as? [String: String] ?? [:]
         loadPersisted()
@@ -99,45 +118,54 @@ final class AppStore: ObservableObject {
 
     // MARK: - 派生数据
 
-    /// 双目录合并去重：赖猫优先，其次 Polaris；按 bundleId/仓库/名称判重。
-    var mergedCatalogApps: [CatalogApp] {
-        var seen = Set<String>()
-        var result: [CatalogApp] = []
-        for app in laimaoApps + polarisApps {
-            if app.dedupKeys.contains(where: { seen.contains($0) }) { continue }
-            seen.formUnion(app.dedupKeys)
-            result.append(app)
-        }
-        return result
+    /// 双目录合并去重缓存（recomputeDerived 后台算好）
+    var mergedCatalogApps: [CatalogApp] { mergedCatalogCache }
+
+    struct Derived {
+        var featured: [CatalogApp]
+        var radar: [CatalogApp]
+        var merged: [CatalogApp]
+        var enabledSourceApps: [CatalogApp]
+        var allLocal: [CatalogApp]
+        var imported: [CatalogApp]
+        var importedNames: [String]
+        var latestIndex: [String: CatalogApp]
     }
 
-    /// 数据变化后重算派生列表（合并去重只做一次）
-    func recomputeDerived() {
-        enabledSourceApps = sources.filter { $0.enabled }.flatMap { $0.apps }
-        if let preset = sources.first(where: { $0.isPreset }), !preset.apps.isEmpty {
-            featuredApps = preset.apps
-        } else {
-            featuredApps = laimaoApps
-        }
-        let featuredKeys = Set(featuredApps.flatMap { $0.dedupKeys })
-        radarApps = mergedCatalogApps.filter { app in
-            !app.dedupKeys.contains(where: { featuredKeys.contains($0) })
-        }
+    /// 派生列表纯计算（后台线程跑）：两万级大源去重/建索引不在主线程做，
+    /// 旧版在主线程多趟扫全表，刷新/导入后滑动明显卡。
+    nonisolated static func computeDerived(
+        sources: [SourceSubscription], laimao: [CatalogApp], polaris: [CatalogApp]
+    ) -> Derived {
         var seen = Set<String>()
-        var result: [CatalogApp] = []
-        for app in mergedCatalogApps + enabledSourceApps {
+        var merged: [CatalogApp] = []
+        for app in laimao + polaris {
             if app.dedupKeys.contains(where: { seen.contains($0) }) { continue }
             seen.formUnion(app.dedupKeys)
-            result.append(app)
+            merged.append(app)
         }
-        allLocalApps = result
-        // 导入源聚合回发现页：只收已启用的非预置源；与精选/雷达同 bundle 的
-        // 以目录条目为准（上面两段已展示，这里不再重复），多个导入源之间也去重。
-        // 两万级大源也只在数据变化时算这一次，渲染走分页。
+        let enabled = sources.filter { $0.enabled }.flatMap { $0.apps }
+        let featured: [CatalogApp]
+        if let preset = sources.first(where: { $0.isPreset }), !preset.apps.isEmpty {
+            featured = preset.apps
+        } else {
+            featured = laimao
+        }
+        let featuredKeys = Set(featured.flatMap { $0.dedupKeys })
+        let radar = merged.filter { app in
+            !app.dedupKeys.contains(where: { featuredKeys.contains($0) })
+        }
+        var seenAll = Set<String>()
+        var allLocal: [CatalogApp] = []
+        allLocal.reserveCapacity(merged.count + enabled.count)
+        for app in merged + enabled {
+            if app.dedupKeys.contains(where: { seenAll.contains($0) }) { continue }
+            seenAll.formUnion(app.dedupKeys)
+            allLocal.append(app)
+        }
         let importedSources = sources.filter { $0.enabled && !$0.isPreset }
-        importedSourceNames = importedSources.map { $0.name }
-        var importedSeen = Set(featuredApps.flatMap { $0.dedupKeys })
-        importedSeen.formUnion(radarApps.flatMap { $0.dedupKeys })
+        var importedSeen = featuredKeys
+        importedSeen.formUnion(radar.flatMap { $0.dedupKeys })
         var imported: [CatalogApp] = []
         imported.reserveCapacity(importedSources.reduce(0) { $0 + $1.apps.count })
         for source in importedSources {
@@ -147,7 +175,49 @@ final class AppStore: ObservableObject {
                 imported.append(app)
             }
         }
-        importedApps = imported
+        var index: [String: CatalogApp] = [:]
+        index.reserveCapacity(allLocal.count * 2)
+        for app in allLocal {
+            for key in app.dedupKeys {
+                if let existing = index[key] {
+                    if compareVersions(app.version ?? "0", existing.version ?? "0") == .orderedDescending {
+                        index[key] = app
+                    }
+                } else {
+                    index[key] = app
+                }
+            }
+        }
+        return Derived(
+            featured: featured, radar: radar, merged: merged,
+            enabledSourceApps: enabled, allLocal: allLocal,
+            imported: imported, importedNames: importedSources.map { $0.name },
+            latestIndex: index
+        )
+    }
+
+    /// 数据变化后重算派生列表：后台算、主线程只赋值（防旧结果覆盖新数据）
+    func recomputeDerived() {
+        derivedToken += 1
+        let token = derivedToken
+        let snapshotSources = sources
+        let snapshotLaimao = laimaoApps
+        let snapshotPolaris = polarisApps
+        Task.detached(priority: .userInitiated) { [weak self] in
+            let derived = Self.computeDerived(
+                sources: snapshotSources, laimao: snapshotLaimao, polaris: snapshotPolaris)
+            await MainActor.run { [weak self] in
+                guard let self, self.derivedToken == token else { return }
+                self.featuredApps = derived.featured
+                self.radarApps = derived.radar
+                self.mergedCatalogCache = derived.merged
+                self.enabledSourceApps = derived.enabledSourceApps
+                self.allLocalApps = derived.allLocal
+                self.importedApps = derived.imported
+                self.importedSourceNames = derived.importedNames
+                self.latestIndex = derived.latestIndex
+            }
+        }
     }
 
     func sorted(_ apps: [CatalogApp], by mode: SortMode) -> [CatalogApp] {
@@ -173,11 +243,11 @@ final class AppStore: ObservableObject {
 
     /// 在本地数据里找同一应用的最新条目（详情/追更用）。
     func latestEntry(for app: CatalogApp) -> CatalogApp? {
-        let keys = Set(app.dedupKeys)
-        let candidates = allLocalApps.filter { !Set($0.dedupKeys).isDisjoint(with: keys) }
-        return candidates.max { a, b in
-            compareVersions(a.version ?? "0", b.version ?? "0") == .orderedAscending
+        // 索引 O(1)；索引还没建好时退回原条目，不全表扫
+        for key in app.dedupKeys {
+            if let hit = latestIndex[key] { return hit }
         }
+        return nil
     }
 
     // MARK: - 刷新（双目录 + 软件源 + 追更核对）
@@ -555,6 +625,8 @@ final class AppStore: ObservableObject {
         var customSignerTemplate: String
         var appearance: String
         var splashEnabled: Bool
+        var deleteAfterTransfer: Bool?
+        var directLinkRoute: String?
     }
 
     func exportData() throws -> Data {
@@ -567,7 +639,9 @@ final class AppStore: ObservableObject {
             customSignerName: customSignerName,
             customSignerTemplate: customSignerTemplate,
             appearance: appearance.rawValue,
-            splashEnabled: splashEnabled
+            splashEnabled: splashEnabled,
+            deleteAfterTransfer: deleteAfterTransfer,
+            directLinkRoute: directLinkRoute
         )
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
@@ -591,6 +665,8 @@ final class AppStore: ObservableObject {
         customSignerTemplate = backup.customSignerTemplate
         appearance = AppearanceMode(rawValue: backup.appearance) ?? .system
         splashEnabled = backup.splashEnabled
+        if let value = backup.deleteAfterTransfer { deleteAfterTransfer = value }
+        if let value = backup.directLinkRoute { directLinkRoute = value }
         recomputeDerived()
         persistSources()
         persistFavorites()
@@ -642,9 +718,13 @@ final class AppStore: ObservableObject {
     }
 
     private func write<T: Encodable>(_ value: T, to file: String) {
-        // 编码+落盘放后台，导入大源时不卡主线程
+        // 编码+落盘放后台并防抖合并：大源缓存十几 MB，
+        // 旧版每次状态变化都整表编码写盘，滑动时抢资源
+        persistTasks[file]?.cancel()
         let url = supportDir.appendingPathComponent(file)
-        Task.detached(priority: .utility) {
+        persistTasks[file] = Task.detached(priority: .utility) {
+            try? await Task.sleep(nanoseconds: 800_000_000)
+            guard !Task.isCancelled else { return }
             if let data = try? JSONEncoder().encode(value) {
                 try? data.write(to: url, options: [.atomic])
             }
