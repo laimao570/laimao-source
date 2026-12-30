@@ -495,7 +495,7 @@ struct AppRow: View, Equatable {
                 Text(trailingText)
                     .font(.subheadline)
                     .fontWeight(.semibold)
-                    .foregroundColor(trailingFilled ? .white : .brand)
+                    .foregroundColor(.white) // 深蓝玻璃底统一白字，trailingFilled 不再区分字色
                     .lineLimit(1)
                     .frame(width: 72, height: 36)
                     .glassCapsule(tint: .brand)

@@ -525,6 +525,14 @@ final class AppStore: ObservableObject {
         sourceSortMode = "manual"
         recomputeDerived(); persistSources()
     }
+    /// 长按拖动调顺序：移到目标位，落盘持久化
+    func moveSource(from: Int, to: Int) {
+        guard sources.indices.contains(from), sources.indices.contains(to), from != to else { return }
+        let item = sources.remove(at: from)
+        sources.insert(item, at: to)
+        sourceSortMode = "manual"
+        recomputeDerived(); persistSources()
+    }
     func sortSources(mode: String) {
         sourceSortMode = mode
         switch mode {

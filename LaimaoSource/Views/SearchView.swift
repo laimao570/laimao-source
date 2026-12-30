@@ -230,7 +230,7 @@ struct SearchView: View {
                 Button("去搜索") { searchGitHub() }
                     .font(.subheadline)
                     .fontWeight(.semibold)
-                    .foregroundColor(.brand)
+                    .foregroundColor(.white)
                     .lineLimit(1)
                     .frame(height: 38)
                     .padding(.horizontal, 16)

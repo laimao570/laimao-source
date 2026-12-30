@@ -6,9 +6,12 @@ struct SourcesView: View {
     @EnvironmentObject private var store: AppStore
     @State private var showAdd = false
     @State private var showManual = false
+    @State private var draggingId: String? = nil
+    @State private var dragOffsetY: CGFloat = 0
+    @State private var path = NavigationPath()
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 18) {
                     VStack(alignment: .leading, spacing: 4) {
@@ -80,9 +83,39 @@ struct SourcesView: View {
                                 .frame(minHeight: 44)
                         }
                     }
-                    ForEach(store.sources) { source in
-                        sourceCard(source)
+                    // 错位堆叠：等高卡片往上收紧重叠，被压住的只露名称行，
+                    // 点名称进源；长按拖动调顺序（去掉上下箭头），顺序持久化
+                    VStack(spacing: -92) {
+                        ForEach(Array(store.sources.enumerated()), id: \.element.id) { index, source in
+                            sourceCard(source)
+                                .contentShape(Rectangle())
+                                .onTapGesture { path.append(source) }
+                                .offset(y: draggingId == source.id ? dragOffsetY : 0)
+                                .scaleEffect(draggingId == source.id ? 1.03 : 1)
+                                .zIndex(draggingId == source.id ? 99 : Double(index))
+                                .gesture(
+                                    LongPressGesture(minimumDuration: 0.35)
+                                        .sequenced(before: DragGesture())
+                                        .onChanged { value in
+                                            if case .second(true, let drag?) = value {
+                                                draggingId = source.id
+                                                dragOffsetY = drag.translation.height
+                                            }
+                                        }
+                                        .onEnded { value in
+                                            defer { draggingId = nil; dragOffsetY = 0 }
+                                            guard case .second(true, let drag?) = value else { return }
+                                            let step: CGFloat = 56 // 卡高148-重叠92，只露名称行
+                                            let delta = Int((drag.translation.height / step).rounded())
+                                            let target = min(max(index + delta, 0), store.sources.count - 1)
+                                            withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) {
+                                                store.moveSource(from: index, to: target)
+                                            }
+                                        }
+                                )
+                        }
                     }
+                    .padding(.bottom, 22)
 
                     formatCard
                     Text("健康状态点：绿正常 / 黄缓慢 / 红拉取失败。第三方源内容由源站负责，界面如实标注来源。")
@@ -169,12 +202,6 @@ struct SourcesView: View {
                 }
                 .font(.subheadline)
                 Spacer()
-                Button { store.moveSource(id: source.id, offset: -1) } label: {
-                    Image(systemName: "chevron.up").frame(width: 34, height: 44)
-                }.accessibilityLabel("上移")
-                Button { store.moveSource(id: source.id, offset: 1) } label: {
-                    Image(systemName: "chevron.down").frame(width: 34, height: 44)
-                }.accessibilityLabel("下移")
                 Toggle("", isOn: Binding(
                     get: { source.enabled },
                     set: { store.setSourceEnabled(id: source.id, enabled: $0) }
@@ -193,6 +220,7 @@ struct SourcesView: View {
             }
         }
         .padding(14)
+        .frame(height: 148, alignment: .top) // 卡片等高对齐
         .glassSurface(cornerRadius: 18)
         .opacity(source.enabled ? 1 : 0.55)
     }
