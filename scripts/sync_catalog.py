@@ -13,6 +13,7 @@ import json
 import os
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -53,6 +54,45 @@ def pick_ipa_asset(assets, app_name: str):
     return ipas[0]
 
 
+def gitee_get(path: str):
+    token = os.environ.get("GITEE_TOKEN", "").strip()
+    sep = "&" if "?" in path else "?"
+    url = "https://gitee.com/api/v5" + path + (f"{sep}access_token={urllib.parse.quote(token)}" if token else "")
+    request = urllib.request.Request(url, headers={"User-Agent": "laimao-source-catalog-sync"})
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return json.loads(response.read().decode("utf-8"))
+    except (urllib.error.URLError, TimeoutError, ValueError) as exc:
+        print(f"  ! Gitee GET {path} 失败（保留旧值）：{exc}", file=sys.stderr)
+        return None
+
+
+def sync_gitee_entry(entry: dict, repo: str) -> bool:
+    changed = False
+    info = gitee_get(f"/repos/{repo}")
+    if isinstance(info, dict) and isinstance(info.get("stargazers_count"), int):
+        if entry.get("stars") != info["stargazers_count"]:
+            entry["stars"] = info["stargazers_count"]; changed = True
+    release = gitee_get(f"/repos/{repo}/releases/latest")
+    if isinstance(release, dict) and release.get("id"):
+        files = gitee_get(f"/repos/{repo}/releases/{release['id']}/attach_files")
+        if isinstance(files, list):
+            for asset in files:
+                if str(asset.get("name") or "").lower().endswith(".ipa"):
+                    tag = str(release.get("tag_name") or "").strip()
+                    updates = {}
+                    if tag: updates["version"] = tag[1:] if tag[:1] in ("v","V") else tag
+                    if isinstance(asset.get("size"), int) and asset["size"]: updates["sizeBytes"] = asset["size"]
+                    url = asset.get("browser_download_url") or asset.get("download_url")
+                    if url: updates["downloadUrl"] = url
+                    published = str(release.get("created_at") or "")[:10]
+                    if published: updates["updatedAt"] = published
+                    for k,v in updates.items():
+                        if entry.get(k) != v: entry[k]=v; changed=True
+                    break
+    return changed
+
+
 def sync_entry(entry: dict) -> bool:
     """同步一条，返回是否有变化。失败保留旧值。"""
     repo = (entry.get("repo") or "").strip()
@@ -60,6 +100,8 @@ def sync_entry(entry: dict) -> bool:
         print(f"- {entry.get('name')}: 无 repo，跳过")
         return False
     print(f"- {entry.get('name')} ({repo})")
+    if repo.startswith("gitee:"):
+        return sync_gitee_entry(entry, repo[len("gitee:"):])
     changed = False
 
     repo_info = github_get(f"/repos/{repo}")
