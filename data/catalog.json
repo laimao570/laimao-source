@@ -3,32 +3,32 @@
     {
       "bundleId": "com.maoyue.app",
       "category": "影音",
-      "downloadUrl": "https://github.com/laimao570/meowlody/releases/download/v1.4.3/Meowlody-1.4.3-unsigned.ipa",
+      "downloadUrl": "https://github.com/laimao570/meowlody/releases/download/v1.4.6/Meowlody-1.4.6-unsigned.ipa",
       "featured": true,
       "iconUrl": "https://raw.githubusercontent.com/laimao570/meowlody/main/docs/assets/icon.png",
       "minOS": "16.0",
       "name": "Meowlody",
       "repo": "laimao570/meowlody",
-      "sizeBytes": 15134395,
+      "sizeBytes": 15994059,
       "stars": 3,
       "summary": "喵的旋律 · 多平台音乐",
       "updatedAt": "2026-12-30",
-      "version": "1.4.3"
+      "version": "1.4.6"
     },
     {
       "bundleId": "com.maoguo.app",
       "category": "影音",
-      "downloadUrl": "https://github.com/laimao570/meowdrama/releases/download/v1.1.8/Meowdrama-1.1.8-unsigned.ipa",
+      "downloadUrl": "https://github.com/laimao570/meowdrama/releases/download/v1.1.9/Meowdrama-1.1.9-unsigned.ipa",
       "featured": true,
       "iconUrl": "https://raw.githubusercontent.com/laimao570/meowdrama/main/docs/brand/app-icon.png?v=118",
       "minOS": "18.4",
       "name": "Meowdrama",
       "repo": "laimao570/meowdrama",
-      "sizeBytes": 11476310,
+      "sizeBytes": 11481254,
       "stars": 2,
       "summary": "喵的短剧 · 布局一，菜单胶囊，圆圈跟手",
-      "updatedAt": "2026-12-29",
-      "version": "1.1.8"
+      "updatedAt": "2026-12-30",
+      "version": "1.1.9"
     },
     {
       "bundleId": null,
@@ -56,7 +56,7 @@
       "name": "AltStore",
       "repo": "altstoreio/AltStore",
       "sizeBytes": 40616419,
-      "stars": 15438,
+      "stars": 15448,
       "summary": "侧载安装器",
       "updatedAt": "2026-09-30",
       "version": "2.3"
@@ -72,7 +72,7 @@
       "name": "SideStore",
       "repo": "SideStore/SideStore",
       "sizeBytes": 27770821,
-      "stars": 8438,
+      "stars": 8450,
       "summary": "免电脑侧载安装器",
       "updatedAt": "2026-09-15",
       "version": "0.7.0-alpha"
@@ -88,7 +88,7 @@
       "name": "Feather",
       "repo": "claration/Feather",
       "sizeBytes": 14207944,
-      "stars": 5529,
+      "stars": 5537,
       "summary": "证书签名安装器",
       "updatedAt": "2026-12-09",
       "version": "2.10.1"
@@ -104,7 +104,7 @@
       "name": "LiveContainer",
       "repo": "LiveContainer/LiveContainer",
       "sizeBytes": 35403538,
-      "stars": 16224,
+      "stars": 16245,
       "summary": "免签名运行 IPA 容器",
       "updatedAt": "2026-07-17",
       "version": "3.8.0"
@@ -120,7 +120,7 @@
       "name": "UTM",
       "repo": "utmapp/UTM",
       "sizeBytes": 150730267,
-      "stars": 37692,
+      "stars": 37700,
       "summary": "虚拟机",
       "updatedAt": "2026-11-18",
       "version": "5.0.9-2"
@@ -136,7 +136,7 @@
       "name": "iSH",
       "repo": "ish-app/ish",
       "sizeBytes": 4232682,
-      "stars": 20946,
+      "stars": 20950,
       "summary": "Linux Shell 终端",
       "updatedAt": "2023-05-20",
       "version": "builds/494"
@@ -152,7 +152,7 @@
       "name": "PiliPlus",
       "repo": "bggRGjQaUbCoE/PiliPlus",
       "sizeBytes": 25433314,
-      "stars": 22960,
+      "stars": 22979,
       "summary": "哔哩哔哩第三方客户端",
       "updatedAt": "2026-12-30",
       "version": "2.2.2-pre3"
@@ -168,7 +168,7 @@
       "name": "Kazumi",
       "repo": "Predidit/Kazumi",
       "sizeBytes": 31508308,
-      "stars": 47304,
+      "stars": 47333,
       "summary": "番剧聚合播放",
       "updatedAt": "2026-12-28",
       "version": "2.5.2"
@@ -216,7 +216,7 @@
       "name": "Aidoku",
       "repo": "Aidoku/Aidoku",
       "sizeBytes": 15039389,
-      "stars": 4983,
+      "stars": 4984,
       "summary": "漫画阅读器",
       "updatedAt": "2026-11-30",
       "version": "0.9.1"
@@ -232,7 +232,7 @@
       "name": "Hiddify",
       "repo": "hiddify/hiddify-app",
       "sizeBytes": 117699653,
-      "stars": 35580,
+      "stars": 35597,
       "summary": "代理客户端",
       "updatedAt": "2026-11-19",
       "version": "5.9.15"
@@ -248,7 +248,7 @@
       "name": "StikDebug",
       "repo": "StephenDev0/StikDebug",
       "sizeBytes": 17399661,
-      "stars": 3695,
+      "stars": 3697,
       "summary": "JIT 调试工具",
       "updatedAt": "2026-12-16",
       "version": "3.4.0"
@@ -296,7 +296,7 @@
       "name": "PPSSPP",
       "repo": "hrydgard/ppsspp",
       "sizeBytes": 20556282,
-      "stars": 15432,
+      "stars": 15438,
       "summary": "PSP 模拟器",
       "updatedAt": "2026-12-22",
       "version": "2.0.2"
@@ -312,7 +312,7 @@
       "name": "Delta",
       "repo": "rileytestut/Delta",
       "sizeBytes": 87734964,
-      "stars": 6350,
+      "stars": 6351,
       "summary": "多平台游戏模拟器",
       "updatedAt": "2024-07-11",
       "version": "1.6"
@@ -472,7 +472,7 @@
       "name": "EnSign",
       "repo": "cc158999/EnSign",
       "sizeBytes": 15576147,
-      "stars": 120,
+      "stars": 121,
       "summary": "易能签 EnSIgn —— iPhone/iPad 上的一体化签名工具，支持一键自动更新、插件注入、软件源与文件管理，无需电脑与越狱 | All-in-one ",
       "updatedAt": "2026-08-09",
       "version": "2.1.5"
