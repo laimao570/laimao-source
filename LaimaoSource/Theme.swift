@@ -89,22 +89,63 @@ extension View {
         #endif
     }
 
+    // 1.0.7 玻璃加强（洋洋哥哥：一点玻璃效果都没看到）：旧 SDK 也要看得见——
+    // ultraThinMaterial 让背景内容透出 + 白色渐变高光层 + 渐变描边（上亮下暗）。
+    // 列表行仍无阴影（滑动性能），阴影只给悬浮底栏（floatingGlassCapsule）。
     private func materialSurface(cornerRadius: CGFloat, tint: Color?) -> some View {
-        self.background(
-            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                .fill(tint.map { AnyShapeStyle($0.opacity(0.16)) } ?? AnyShapeStyle(.regularMaterial))
+        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        return self.background(
+            ZStack {
+                shape.fill(.ultraThinMaterial)
+                shape.fill(LinearGradient(
+                    colors: [Color.white.opacity(0.38), Color.white.opacity(0.06)],
+                    startPoint: .top, endPoint: .bottom))
+                if let tint { shape.fill(tint.opacity(0.14)) }
+            }
         )
-        .overlay(
-            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                .strokeBorder(Color.primary.opacity(0.08), lineWidth: 0.5)
-        )
+        .overlay(shape.strokeBorder(glassEdge, lineWidth: 1))
     }
 
     private func materialCapsule(tint: Color?) -> some View {
         self.background(
-            Capsule().fill(tint.map { AnyShapeStyle($0.opacity(0.16)) } ?? AnyShapeStyle(.regularMaterial))
+            ZStack {
+                Capsule().fill(.ultraThinMaterial)
+                Capsule().fill(LinearGradient(
+                    colors: [Color.white.opacity(0.42), Color.white.opacity(0.08)],
+                    startPoint: .top, endPoint: .bottom))
+                // 选中态品牌色玻璃要够实，白字才读得清
+                if let tint { Capsule().fill(tint.opacity(0.82)) }
+            }
         )
-        .overlay(Capsule().strokeBorder(Color.primary.opacity(0.08), lineWidth: 0.5))
+        .overlay(Capsule().strokeBorder(glassEdge, lineWidth: 1))
+    }
+
+    /// 玻璃边缘高光：顶部近白、底部带一点环境色，描边 1pt 看得见
+    private var glassEdge: LinearGradient {
+        LinearGradient(
+            colors: [Color.white.opacity(0.95), Color.white.opacity(0.35), Color.primary.opacity(0.18)],
+            startPoint: .top, endPoint: .bottom)
+    }
+
+    /// 悬浮功能区专用：清澈玻璃胶囊 + 柔和阴影浮在内容之上（全屏只此一处阴影）
+    func floatingGlassCapsule() -> some View {
+        #if compiler(>=6.2)
+        if #available(iOS 26.0, *) {
+            return AnyView(self.glassEffect(.regular.interactive(), in: .capsule)
+                .shadow(color: Color.black.opacity(0.18), radius: 18, y: 8))
+        }
+        #endif
+        return AnyView(self
+            .background(
+                ZStack {
+                    Capsule().fill(.ultraThinMaterial)
+                    Capsule().fill(LinearGradient(
+                        colors: [Color.white.opacity(0.45), Color.white.opacity(0.10)],
+                        startPoint: .top, endPoint: .bottom))
+                }
+            )
+            .overlay(Capsule().strokeBorder(glassEdge, lineWidth: 1.2))
+            .shadow(color: Color.black.opacity(0.20), radius: 18, y: 8))
     }
 }
 

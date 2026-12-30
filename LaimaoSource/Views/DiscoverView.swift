@@ -33,7 +33,7 @@ struct DiscoverView: View {
                     importedSection
                 }
                 .padding(.horizontal, 16)
-                .padding(.bottom, 24)
+                .padding(.bottom, 112)  // 悬浮玻璃栏留白
             }
             .background(Color.pageBackground)
             .dynamicTypeSize(.xSmall ... .xLarge)

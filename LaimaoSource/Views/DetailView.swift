@@ -89,6 +89,8 @@ struct DetailView: View {
             .padding(.horizontal, 16)
             .padding(.bottom, 8)
         }
+        .onAppear { store.floatingBarHiddenCount += 1 }
+        .onDisappear { store.floatingBarHiddenCount = max(0, store.floatingBarHiddenCount - 1) }
         .task { await loadReleaseIfNeeded() }
         .sheet(item: $shareFileURL) { url in
             ShareSheet(items: [url]) { completed in

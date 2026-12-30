@@ -56,7 +56,7 @@ struct SourcesView: View {
                         .foregroundColor(.secondary)
                 }
                 .padding(.horizontal, 16)
-                .padding(.bottom, 24)
+                .padding(.bottom, 112)  // 悬浮玻璃栏留白
             }
             .background(Color.pageBackground)
             .navigationBarHidden(true)
@@ -251,6 +251,8 @@ struct SourceDetailView: View {
         .navigationTitle(source?.name ?? "软件源")
         .navigationBarTitleDisplayMode(.inline)
         .refreshable { await store.refreshSource(id: sourceId) }
+        .onAppear { store.floatingBarHiddenCount += 1 }
+        .onDisappear { store.floatingBarHiddenCount = max(0, store.floatingBarHiddenCount - 1) }
         .task(id: category.rawValue + "|" + String(source?.apps.count ?? 0)) {
             await refilter()
         }

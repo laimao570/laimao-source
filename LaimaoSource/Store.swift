@@ -16,6 +16,8 @@ final class AppStore: ObservableObject {
     @Published var updatePresentedInSettings = false
     @Published var lastRefreshAt: Date?
     @Published var statusMessage: String?
+    /// 推入详情页时 +1，悬浮底栏据此隐藏（自定义栏不会像系统栏自动让位）
+    @Published var floatingBarHiddenCount = 0
     // 派生列表缓存：数据变化时重算一次，渲染时不再每帧合并去重排序
     @Published private(set) var featuredApps: [CatalogApp] = []
     @Published private(set) var radarApps: [CatalogApp] = []
