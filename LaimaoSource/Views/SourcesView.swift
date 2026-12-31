@@ -8,12 +8,24 @@ struct SourcesView: View {
     @State private var showManual = false
     @State private var draggingId: String? = nil
     @State private var dragOffsetY: CGFloat = 0
+    /// 1.1.4：堆叠展开看全局——下滑自动展开全部卡片，回顶部收起堆叠
+    @State private var stackExpanded = false
+    @State private var pressedId: String? = nil
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    private var stackAnimation: Animation? {
+        reduceMotion ? nil : .spring(response: 0.45, dampingFraction: 0.82)
+    }
     @State private var path = NavigationPath()
 
     var body: some View {
         NavigationStack(path: $path) {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 18) {
+                    GeometryReader { geo in
+                        Color.clear.preference(key: ScrollOffsetKey.self,
+                                               value: geo.frame(in: .named("sourcesScroll")).minY)
+                    }
+                    .frame(height: 0)
                     VStack(alignment: .leading, spacing: 4) {
                         Text("软件源")
                             .font(.largeTitle)
@@ -73,6 +85,16 @@ struct SourcesView: View {
                     HStack {
                         SectionHeader(title: "已订阅")
                         Spacer()
+                        Button {
+                            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                            withAnimation(stackAnimation) { stackExpanded.toggle() }
+                        } label: {
+                            Label(stackExpanded ? "收起堆叠" : "展开全部",
+                                  systemImage: stackExpanded ? "rectangle.stack.fill" : "rectangle.stack")
+                                .font(.subheadline)
+                                .frame(minHeight: 44)
+                                .contentTransition(.symbolEffect(.replace))
+                        }
                         Menu {
                             Button("手动顺序") { store.sortSources(mode: "manual") }
                             Button("按名称") { store.sortSources(mode: "name") }
@@ -85,19 +107,32 @@ struct SourcesView: View {
                     }
                     // 错位堆叠：等高卡片往上收紧重叠，被压住的只露名称行，
                     // 点名称进源；长按拖动调顺序（去掉上下箭头），顺序持久化
-                    VStack(spacing: -92) {
+                    VStack(spacing: stackExpanded ? 14 : -92) {
                         ForEach(Array(store.sources.enumerated()), id: \.element.id) { index, source in
                             sourceCard(source)
                                 .contentShape(Rectangle())
                                 .onTapGesture { path.append(source) }
                                 .offset(y: draggingId == source.id ? dragOffsetY : 0)
-                                .scaleEffect(draggingId == source.id ? 1.03 : 1)
+                                .scaleEffect(draggingId == source.id ? 1.03
+                                             : (pressedId == source.id ? 0.985 : 1))
+                                .shadow(color: .black.opacity(draggingId == source.id ? 0.18 : 0),
+                                        radius: 16, y: 8)
+                                .animation(stackAnimation, value: pressedId)
+                                .animation(stackAnimation, value: draggingId)
+                                .simultaneousGesture(
+                                    DragGesture(minimumDistance: 0)
+                                        .onChanged { _ in pressedId = source.id }
+                                        .onEnded { _ in pressedId = nil }
+                                )
                                 .zIndex(draggingId == source.id ? 99 : Double(index))
                                 .gesture(
                                     LongPressGesture(minimumDuration: 0.35)
                                         .sequenced(before: DragGesture())
                                         .onChanged { value in
                                             if case .second(true, let drag?) = value {
+                                                if draggingId != source.id {
+                                                    UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                                                }
                                                 draggingId = source.id
                                                 dragOffsetY = drag.translation.height
                                             }
@@ -105,7 +140,7 @@ struct SourcesView: View {
                                         .onEnded { value in
                                             defer { draggingId = nil; dragOffsetY = 0 }
                                             guard case .second(true, let drag?) = value else { return }
-                                            let step: CGFloat = 56 // 卡高148-重叠92，只露名称行
+                                            let step: CGFloat = stackExpanded ? 162 : 56 // 展开卡高148+间距14；堆叠只露名称行
                                             let delta = Int((drag.translation.height / step).rounded())
                                             let target = min(max(index + delta, 0), store.sources.count - 1)
                                             withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) {
@@ -115,6 +150,7 @@ struct SourcesView: View {
                                 )
                         }
                     }
+                    .animation(stackAnimation, value: stackExpanded)
                     .padding(.bottom, 22)
 
                     formatCard
@@ -124,6 +160,15 @@ struct SourcesView: View {
                 }
                 .padding(.horizontal, 16)
                 .padding(.bottom, 112)  // 悬浮玻璃栏留白
+            }
+            .coordinateSpace(name: "sourcesScroll")
+            .onPreferenceChange(ScrollOffsetKey.self) { offset in
+                // 下滑展开看全局，回到顶部收起堆叠（滞回防抖）
+                if offset < -140, !stackExpanded {
+                    withAnimation(stackAnimation) { stackExpanded = true }
+                } else if offset > -30, stackExpanded {
+                    withAnimation(stackAnimation) { stackExpanded = false }
+                }
             }
             .ambientPageBackground()
             .navigationBarHidden(true)
@@ -269,6 +314,11 @@ struct SourcesView: View {
             Spacer()
         }
     }
+}
+
+private struct ScrollOffsetKey: PreferenceKey {
+    static var defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = nextValue() }
 }
 
 /// 某个源的应用列表

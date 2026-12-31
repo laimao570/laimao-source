@@ -198,6 +198,13 @@ struct SettingsView: View {
                 Text("\(AppConfig.currentVersion) (\(AppConfig.currentBuild))")
                     .foregroundColor(.secondary)
             }
+            NavigationLink("更新公告") {
+                UpdateAnnouncementView()
+            }
+            Toggle("新版公告提醒", isOn: Binding(
+                get: { !store.announcementMuted },
+                set: { store.announcementMuted = !$0 }
+            ))
             Button {
                 Task {
                     let result = await store.checkForUpdate(manual: true)

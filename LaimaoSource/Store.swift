@@ -16,6 +16,11 @@ final class AppStore: ObservableObject {
     @Published var isCheckingUpdate = false
     /// 设置页正在展示更新详情时，根视图弹窗让位，避免双弹
     @Published var updatePresentedInSettings = false
+    /// 1.1.4 更新公告：升级到新版首次打开弹窗，关闭后本版不再弹
+    @Published var showAnnouncement = false
+    @Published var announcementMuted: Bool {
+        didSet { defaults.set(announcementMuted, forKey: Keys.announcementMuted) }
+    }
     @Published var lastRefreshAt: Date?
     @Published var statusMessage: String?
     /// 推入详情页时 +1，悬浮底栏据此隐藏（自定义栏不会像系统栏自动让位）
@@ -92,6 +97,10 @@ final class AppStore: ObservableObject {
         static let githubToken = "githubToken"
         static let sourceSortMode = "sourceSortMode"
         static let catalogEtags = "catalogEtags"
+        /// 用户点「忽略此版」记住的版本号：该版不再自动弹窗，更高版本仍提醒
+        static let ignoredUpdateVersion = "ignoredUpdateVersion"
+        static let lastSeenVersion = "lastSeenVersion"
+        static let announcementMuted = "announcementMuted"
     }
 
     init() {
@@ -105,6 +114,7 @@ final class AppStore: ObservableObject {
         githubToken = defaults.string(forKey: Keys.githubToken) ?? ""
         sourceSortMode = defaults.string(forKey: Keys.sourceSortMode) ?? "manual"
         catalogEtags = defaults.dictionary(forKey: Keys.catalogEtags) as? [String: String] ?? [:]
+        announcementMuted = defaults.bool(forKey: Keys.announcementMuted)
         loadPersisted()
         // 1.1.3：内置三源（赖猫/SUASM/N1）放设置里开关，默认全关；
         // 首次升级先移除这三条，设置里打开才订阅显示
@@ -543,9 +553,37 @@ final class AppStore: ObservableObject {
         availableUpdate = nil
     }
 
-    /// 查赖猫软件源 source.json 里自己的条目，与当前版本比较。
-    /// 自动检查失败静默（返回 nil）；手动检查返回中文结果文案。
-    /// 发现新版时写入 availableUpdate 供弹窗/设置页跳转详情。
+    /// 点「忽略此版」：记住该版本号，之后启动自动检查不再为这一版弹窗；
+    /// 出了更高版本仍会提醒，设置里手动「检查更新」也照样能看到这一版。
+    func ignoreAvailableUpdate() {
+        if let version = availableUpdate?.version, !version.isEmpty {
+            defaults.set(version, forKey: Keys.ignoredUpdateVersion)
+        }
+        dismissUpdateForThisLaunch()
+    }
+
+    /// 更新公告：版本变了且没关提醒就弹窗；首次安装只记版本不弹
+    func checkAnnouncementIfNeeded() {
+        let seen = defaults.string(forKey: Keys.lastSeenVersion)
+        if seen == nil {
+            defaults.set(AppConfig.currentVersion, forKey: Keys.lastSeenVersion)
+        } else if seen != AppConfig.currentVersion, !announcementMuted {
+            showAnnouncement = true
+        }
+    }
+    func dismissAnnouncement(mute: Bool) {
+        defaults.set(AppConfig.currentVersion, forKey: Keys.lastSeenVersion)
+        if mute { announcementMuted = true }
+        showAnnouncement = false
+    }
+
+    /// 查赖猫软件源 source.json 里自己的条目（按 bundleId 匹配），与当前版本比较。
+    /// 选源里条目不选 GitHub Release 接口：发版流程本来就同步 source.json，
+    /// 条目自带版本号+更新说明+IPA 直链+大小，且不吃 GitHub 接口 60 次/小时限额，
+    /// 还能复用现成的源解析；代价是 source.json 没同步时不会提醒（发版同步规矩兜底）。
+    /// 自动检查失败静默（返回 nil）；手动检查返回中文结果文案（含已是最新/失败原因）。
+    /// 发现新版时写入 availableUpdate 供弹窗/设置页跳转详情；
+    /// 自动检查遇到用户忽略过的版本不弹窗，手动检查不受忽略影响。
     @discardableResult
     func checkForUpdate(manual: Bool) async -> String? {
         if isCheckingUpdate { return manual ? "正在检查更新，稍等一下" : nil }
@@ -574,7 +612,8 @@ final class AppStore: ObservableObject {
                     return manual ? "源里没找到赖猫软件源的条目，稍后再试" : nil
                 }
                 if isVersion(own.version, newerThan: AppConfig.currentVersion) {
-                    if manual || !updateDismissedThisLaunch {
+                    let ignored = defaults.string(forKey: Keys.ignoredUpdateVersion)
+                    if manual || (!updateDismissedThisLaunch && own.version != ignored) {
                         availableUpdate = own
                     }
                     return "发现新版 \(own.version ?? "")"

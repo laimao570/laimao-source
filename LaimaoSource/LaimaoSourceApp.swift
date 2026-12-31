@@ -28,6 +28,8 @@ struct LaimaoSourceApp: App {
                 store.startUpdateCheckIfNeeded()
                 try? await Task.sleep(nanoseconds: 1_200_000_000)
                 withAnimation(.easeOut(duration: 0.35)) { showSplash = false }
+                try? await Task.sleep(nanoseconds: 500_000_000)
+                store.checkAnnouncementIfNeeded()
             }
         }
     }
@@ -69,6 +71,7 @@ struct SplashView: View {
 
 struct RootView: View {
     @EnvironmentObject private var store: AppStore
+    @Environment(\.openURL) private var openURL
     @State private var selectedTab = 0
     @State private var showUpdateDetail = false
 
@@ -107,10 +110,24 @@ struct RootView: View {
                 set: { if !$0 && !showUpdateDetail { store.dismissUpdateForThisLaunch() } }
             )
         ) {
-            Button("去更新") { showUpdateDetail = true }
+            // 去下载：直达源条目里的 IPA 直链；查看详情走应用内下载+一键转签
+            Button("去下载") {
+                if let link = store.availableUpdate?.downloadUrl,
+                   let url = URL(string: link) {
+                    openURL(url)
+                } else {
+                    showUpdateDetail = true
+                }
+            }
+            Button("查看详情") { showUpdateDetail = true }
+            Button("忽略此版") { store.ignoreAvailableUpdate() }
             Button("稍后", role: .cancel) { store.dismissUpdateForThisLaunch() }
         } message: {
             Text(updateAlertMessage)
+        }
+        .sheet(isPresented: $store.showAnnouncement) {
+            UpdateAnnouncementView()
+                .environmentObject(store)
         }
         .sheet(isPresented: $showUpdateDetail, onDismiss: {
             store.dismissUpdateForThisLaunch()
@@ -227,5 +244,46 @@ struct PressScaleButtonStyle: ButtonStyle {
             .scaleEffect(configuration.isPressed ? 0.96 : 1)
             .opacity(configuration.isPressed ? 0.85 : 1)
             .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
+    }
+}
+
+
+/// 更新公告：新版弹窗更新内容，可关闭不再提醒，设置里可看（1.1.4）
+struct UpdateAnnouncementView: View {
+    @EnvironmentObject private var store: AppStore
+    @Environment(\.dismiss) private var dismiss
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    Text("赖猫软件源 \(AppConfig.currentVersion)")
+                        .font(.title2).fontWeight(.bold)
+                    Text(AppConfig.slogan)
+                        .font(.subheadline).foregroundColor(.secondary)
+                    Text(AppConfig.releaseNotes)
+                        .font(.body)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(14)
+                        .glassSurface(cornerRadius: 16)
+                    Button("知道了") { store.dismissAnnouncement(mute: false); dismiss() }
+                        .fontWeight(.semibold)
+                        .foregroundColor(.white)
+                        .frame(maxWidth: .infinity, minHeight: 50)
+                        .glassSurface(cornerRadius: 16, tint: .brand, interactive: true)
+                    Button("关闭，不再提醒") { store.dismissAnnouncement(mute: true); dismiss() }
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .padding(16)
+            }
+            .ambientPageBackground()
+            .navigationTitle("更新公告")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("完成") { store.dismissAnnouncement(mute: false); dismiss() }
+                }
+            }
+        }
+        .presentationDetents([.medium, .large])
     }
 }
