@@ -48,20 +48,28 @@
     {
       "bundleIdentifier": "com.maoguo.app",
       "developerName": "laimao570",
-      "downloadURL": "https://github.com/laimao570/meowdrama/releases/download/v1.1.9/Meowdrama-1.1.9-unsigned.ipa",
-      "iconURL": "https://raw.githubusercontent.com/laimao570/meowdrama/main/docs/brand/app-icon.png?v=119",
+      "downloadURL": "https://github.com/laimao570/meowdrama/releases/download/v1.2.0/Meowdrama-1.2.0-unsigned.ipa",
+      "iconURL": "https://raw.githubusercontent.com/laimao570/meowdrama/main/docs/brand/app-icon.png?v=120",
       "isLanZouCloud": "0",
       "localizedDescription": "Meowdrama，喵的短剧。Meow 是小猫的叫声，Drama 是短剧——爪尖轻轻一集，喜欢的故事一个接一个，陪你慢慢追。红果短剧，只保留布局一首页，底部菜单胶囊可拖动，视频圆圈拖动紧跟手指，书架、历史、追剧，适配 iPhone、iPad 与折叠屏。数据来自红果平台接口（非官方）。iOS 18.4 起，未签名 IPA 需自备证书签名。仅供个人学习交流。",
       "lock": "0",
       "name": "Meowdrama",
-      "size": 11481254,
+      "size": 11503646,
       "subtitle": "喵的短剧 · 布局一，菜单胶囊，圆圈跟手",
       "tintColor": "1B2F5D",
       "type": "1",
-      "version": "1.1.9",
+      "version": "1.2.0",
       "versionDate": "2026-12-31",
-      "versionDescription": "## 优化\n- 液态玻璃按赖猫软件源标准：极清通透、彩色光晕、深蓝启动不闪白\n\n未签名 IPA（build 20），iOS 18.4 起，需要自备证书签名。数据来自红果平台接口（非官方），接口随时可能失效。GPL-3.0 开源，基于 GuoDuo 二次开发。",
+      "versionDescription": "## 优化\n- 液态玻璃按赖猫软件源标准：极清通透、彩色光晕、启动深蓝不闪白\n- 软件内更新补强：主源 GitHub 最新发布、软件源兜底，去下载更新直达 IPA\n\n未签名 IPA（build 21），iOS 18.4 起，需要自备证书签名。数据来自红果平台接口（非官方），接口随时可能失效。GPL-3.0 开源，基于 GuoDuo 二次开发。",
       "versions": [
+        {
+          "date": "2026-12-31",
+          "downloadURL": "https://github.com/laimao570/meowdrama/releases/download/v1.2.0/Meowdrama-1.2.0-unsigned.ipa",
+          "localizedDescription": "## 优化\n- 液态玻璃按赖猫软件源标准：极清通透、彩色光晕、启动深蓝不闪白\n- 软件内更新补强：主源 GitHub 最新发布、软件源兜底，去下载更新直达 IPA\n\n未签名 IPA（build 21），iOS 18.4 起，需要自备证书签名。数据来自红果平台接口（非官方），接口随时可能失效。GPL-3.0 开源，基于 GuoDuo 二次开发。",
+          "minOSVersion": "18.4",
+          "size": 11503646,
+          "version": "1.2.0"
+        },
         {
           "date": "2026-12-31",
           "downloadURL": "https://github.com/laimao570/meowdrama/releases/download/v1.1.9/Meowdrama-1.1.9-unsigned.ipa",
