@@ -93,7 +93,7 @@ struct SourcesView: View {
                                   systemImage: stackExpanded ? "rectangle.stack.fill" : "rectangle.stack")
                                 .font(.subheadline)
                                 .frame(minHeight: 44)
-                                .contentTransition(.symbolEffect(.replace))
+                                .symbolReplaceTransition()
                         }
                         Menu {
                             Button("手动顺序") { store.sortSources(mode: "manual") }

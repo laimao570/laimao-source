@@ -75,6 +75,17 @@ extension View {
     func ambientPageBackground() -> some View {
         background(AmbientBackground())
     }
+
+    /// SF Symbol 替换过渡：symbolEffect 是 iOS 17+ API，部署目标 iOS 16，
+    /// 必须 #available 守卫；iOS 16 直接切换图标，不报错。
+    @ViewBuilder
+    func symbolReplaceTransition() -> some View {
+        if #available(iOS 17.0, *) {
+            self.contentTransition(.symbolEffect(.replace))
+        } else {
+            self
+        }
+    }
 }
 
 /// 全局液态玻璃（1.1.0 极清澈：原生 Glass.clear，降级去磨砂近乎透明）
