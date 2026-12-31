@@ -7,7 +7,7 @@
 - 图标只取仓库里的真 App 图标（AppIcon 槽位），找不到置空走字母牌，
   绝不用作者头像（avatars.githubusercontent.com）。
 - 按仓库/名称去重：已有条目不重复加（版本/大小由 sync_catalog.py 每 6 小时更新），
-  新条目标注 collectedAt 收录日期。单次最多新增 10 条，避免目录被刷量灌满。
+  新条目标注 collectedAt 收录日期。单次最多新增约 30 条（洋洋哥哥 2026-12-31 定），分类均衡、签名类限量。
 - Token 用环境变量 GITHUB_TOKEN（Actions 自动注入）；Gitee 可选 GITEE_TOKEN（仓库 Secrets，未配则匿名查，失败跳过不挡 GitHub）。只用标准库。
 """
 
@@ -26,18 +26,31 @@ API = "https://api.github.com"
 
 MIN_STARS = 50
 ACTIVE_DAYS = 180
-MAX_ADD_PER_RUN = 10
+MAX_ADD_PER_RUN = 30
+GITEE_RESERVE = 5  # 给 Gitee 留的名额，GitHub 先收满 25
+# 单轮各分类上限：签名类限量，影音/阅读/游戏/工具/社交均衡
+CATEGORY_CAPS = {"签名与容器": 4, "影音": 7, "阅读": 6, "游戏": 6, "工具": 6, "社交": 5, "其他": 4}
 MIN_IPA_BYTES = 100_000
 MAX_IPA_BYTES = 500_000_000
 
+# 按分类扩大的搜索词：影音/阅读/游戏/工具/社交优先，签名类只留一条
 QUERIES = [
-    "ios ipa sideload",
-    "ios app swiftui ipa",
+    "ios music player swift",
+    "ios video player bilibili youtube client",
+    "ios podcast audio player",
+    "ios manga reader comic",
+    "ios novel ebook reader",
+    "ios rss reader news client",
+    "ios emulator game retro",
+    "ios game swiftui",
     "iphone client swift ios",
-    "ios emulator ipa",
-    "ios reader manga",
-    "ios game emulator",
-    "ios music video player",
+    "ios chat telegram discord client",
+    "ios social mastodon twitter client",
+    "ios terminal shell utility tool",
+    "ios vpn proxy network tool",
+    "ios file manager downloader",
+    "ios app swiftui ipa",
+    "ios ipa sideload",
 ]
 
 # 与 App 内 AppCategory 同一套七大分类：按仓库 topics/名称/描述关键词自动归类，归不了进其他
@@ -121,7 +134,7 @@ def latest_ipa(repo: str):
 
 
 GITEE_API = "https://gitee.com/api/v5"
-GITEE_QUERIES = ["ios ipa", "iphone ios app", "ios 侧载", "ios 播放器", "ios 阅读", "ios 模拟器"]
+GITEE_QUERIES = ["ios 播放器", "ios 阅读 漫画", "ios 模拟器 游戏", "ios 音乐 视频", "ios 聊天 社交", "ios 工具", "ios ipa", "iphone ios app"]
 GITEE_MIN_STARS = 10
 
 
@@ -160,7 +173,7 @@ def gitee_latest_ipa(repo: str):
     return None
 
 
-def collect_gitee(apps, known_repos, known_names, cutoff, added):
+def collect_gitee(apps, known_repos, known_names, cutoff, added, added_by_category):
     """Gitee 收录：repo 字段加 gitee: 前缀区分来源，下载直链照常可用。"""
     for query in GITEE_QUERIES:
         if len(added) >= MAX_ADD_PER_RUN:
@@ -189,12 +202,15 @@ def collect_gitee(apps, known_repos, known_names, cutoff, added):
                 pushed_at = pushed_at.replace(tzinfo=timezone.utc)
             if pushed_at < cutoff:
                 continue
+            category = classify(repo_info)
+            if added_by_category.get(category, 0) >= CATEGORY_CAPS.get(category, 4):
+                continue
             ipa = gitee_latest_ipa(repo)
             if not ipa:
                 continue
             entry = {
                 "bundleId": None,
-                "category": classify(repo_info),
+                "category": category,
                 "collectedAt": date.today().isoformat(),
                 "downloadUrl": ipa["downloadUrl"],
                 "featured": False,
@@ -210,6 +226,7 @@ def collect_gitee(apps, known_repos, known_names, cutoff, added):
             }
             apps.append(entry)
             added.append(name)
+            added_by_category[category] = added_by_category.get(category, 0) + 1
             known_repos.add(f"gitee:{repo.lower()}")
             known_names.add(name.lower())
             print(f"+ Gitee 收录 {name} ({repo}) {ipa['version']} [{entry['category']}]")
@@ -223,60 +240,71 @@ def main() -> int:
     known_names = {(a.get("name") or "").lower() for a in apps}
     cutoff = datetime.now(timezone.utc) - timedelta(days=ACTIVE_DAYS)
     added = []
+    added_by_category = {}
+    checked_repos = set()  # 回填轮不重复查已判定过的仓库，省 API
 
-    for query in QUERIES:
-        if len(added) >= MAX_ADD_PER_RUN - 3:
-            break
-        q = urllib.parse.quote(f"{query} stars:>={MIN_STARS} fork:false archived:false")
-        result = github_get(f"/search/repositories?q={q}&sort=stars&order=desc&per_page=20")
-        if not result:
-            continue
-        for repo_info in result.get("items", []):
-            if len(added) >= MAX_ADD_PER_RUN - 3:
+    def collect_github(limit):
+        for query in QUERIES:
+            if len(added) >= limit:
                 break
-            repo = repo_info.get("full_name") or ""
-            name = repo_info.get("name") or ""
-            if not repo or repo.lower() in known_repos or name.lower() in known_names:
+            q = urllib.parse.quote(f"{query} stars:>={MIN_STARS} fork:false archived:false")
+            result = github_get(f"/search/repositories?q={q}&sort=stars&order=desc&per_page=30")
+            if not result:
                 continue
-            if repo_info.get("fork") or repo_info.get("archived"):
-                continue
-            if int(repo_info.get("stargazers_count") or 0) < MIN_STARS:
-                continue
-            pushed = repo_info.get("pushed_at") or ""
-            try:
-                pushed_at = datetime.fromisoformat(pushed.replace("Z", "+00:00"))
-            except ValueError:
-                continue
-            if pushed_at < cutoff:
-                continue
-            ipa = latest_ipa(repo)
-            if not ipa:
-                continue
-            icon = find_icon(repo, repo_info.get("default_branch") or "main")
-            entry = {
-                "bundleId": None,
-                "category": classify(repo_info),
-                "collectedAt": date.today().isoformat(),
-                "downloadUrl": ipa["downloadUrl"],
-                "featured": False,
-                "iconUrl": icon,
-                "minOS": None,
-                "name": name,
-                "repo": repo,
-                "sizeBytes": ipa["sizeBytes"],
-                "stars": repo_info.get("stargazers_count"),
-                "summary": (repo_info.get("description") or "")[:80],
-                "updatedAt": ipa["updatedAt"],
-                "version": ipa["version"],
-            }
-            apps.append(entry)
-            added.append(name)
-            known_repos.add(repo.lower())
-            known_names.add(name.lower())
-            print(f"+ 收录 {name} ({repo}) {ipa['version']} [{entry['category']}]")
+            for repo_info in result.get("items", []):
+                if len(added) >= limit:
+                    break
+                repo = repo_info.get("full_name") or ""
+                name = repo_info.get("name") or ""
+                if not repo or repo.lower() in known_repos or repo.lower() in checked_repos or name.lower() in known_names:
+                    continue
+                if repo_info.get("fork") or repo_info.get("archived"):
+                    continue
+                if int(repo_info.get("stargazers_count") or 0) < MIN_STARS:
+                    continue
+                pushed = repo_info.get("pushed_at") or ""
+                try:
+                    pushed_at = datetime.fromisoformat(pushed.replace("Z", "+00:00"))
+                except ValueError:
+                    continue
+                if pushed_at < cutoff:
+                    continue
+                category = classify(repo_info)
+                if added_by_category.get(category, 0) >= CATEGORY_CAPS.get(category, 4):
+                    continue
+                checked_repos.add(repo.lower())
+                ipa = latest_ipa(repo)
+                if not ipa:
+                    continue
+                icon = find_icon(repo, repo_info.get("default_branch") or "main")
+                entry = {
+                    "bundleId": None,
+                    "category": category,
+                    "collectedAt": date.today().isoformat(),
+                    "downloadUrl": ipa["downloadUrl"],
+                    "featured": False,
+                    "iconUrl": icon,
+                    "minOS": None,
+                    "name": name,
+                    "repo": repo,
+                    "sizeBytes": ipa["sizeBytes"],
+                    "stars": repo_info.get("stargazers_count"),
+                    "summary": (repo_info.get("description") or "")[:80],
+                    "updatedAt": ipa["updatedAt"],
+                    "version": ipa["version"],
+                }
+                apps.append(entry)
+                added.append(name)
+                added_by_category[category] = added_by_category.get(category, 0) + 1
+                known_repos.add(repo.lower())
+                known_names.add(name.lower())
+                print(f"+ 收录 {name} ({repo}) {ipa['version']} [{entry['category']}]")
 
-    collect_gitee(apps, known_repos, known_names, cutoff, added)
-    print(f"本次新增 {len(added)} 条：{added}")
+    collect_github(MAX_ADD_PER_RUN - GITEE_RESERVE)
+    collect_gitee(apps, known_repos, known_names, cutoff, added, added_by_category)
+    if len(added) < MAX_ADD_PER_RUN:  # Gitee 未收满预留名额时 GitHub 回填到约30
+        collect_github(MAX_ADD_PER_RUN)
+    print(f"本次新增 {len(added)} 条，分类分布 {added_by_category}：{added}")
     if dry_run:
         print("dry-run：未写回")
         return 0
