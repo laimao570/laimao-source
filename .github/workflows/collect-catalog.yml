@@ -2,7 +2,7 @@ name: Collect Catalog
 
 on:
   schedule:
-    # 每 2 小时自动收录一次（UTC 每 2 小时第 17 分钟）
+    # 每 2 小时自动收录一次（GitHub + Gitee 找 iOS 软件加进赖猫目录）
     - cron: "17 */2 * * *"
   workflow_dispatch:
 
@@ -37,4 +37,15 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/catalog.json
           git commit -m "chore: auto-collect catalog apps"
-          git push
+          # 防撞车：运行期间 main 可能被推进，先 rebase 再 push，冲突重试
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push; then
+              echo "推送成功（第 $i 次）"
+              exit 0
+            fi
+            echo "推送撞车，第 $i 次重试"
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          echo "推送失败：3 次重试仍撞车"
+          exit 1
