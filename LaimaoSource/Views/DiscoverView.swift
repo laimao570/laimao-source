@@ -18,6 +18,8 @@ struct DiscoverView: View {
     @State private var categoryCounts: [CategoryFilter: Int] = [:]
     /// 分页渲染：先画 60 行，滑到底再加 200
     @State private var visibleImportedCount = 60
+    /// 综合推荐洗牌种子：每次下拉刷新换一个，重新随机排序
+    @State private var shuffleSeed: UInt64 = UInt64.random(in: 1...UInt64.max)
 
     var body: some View {
         NavigationStack {
@@ -51,8 +53,8 @@ struct DiscoverView: View {
             .navigationDestination(for: CatalogApp.self) { app in
                 DetailView(app: app)
             }
-            .refreshable { await store.refreshAll() }
-            .task(id: category.rawValue + "|" + sortMode.rawValue + "|" + String(store.importedApps.count) + "|" + String(store.featuredApps.count) + "|" + String(store.radarApps.count) + "|" + String(store.lastRefreshAt?.timeIntervalSince1970 ?? 0)) {
+            .refreshable { shuffleSeed = UInt64.random(in: 1...UInt64.max); store.startBackgroundRefresh() } // 缓存先显示，后台刷新不转圈等
+            .task(id: category.rawValue + "|" + sortMode.rawValue + "|" + String(store.importedApps.count) + "|" + String(store.featuredApps.count) + "|" + String(store.radarApps.count) + "|" + String(store.lastRefreshAt?.timeIntervalSince1970 ?? 0) + "|" + String(shuffleSeed)) {
                 await refilterImported()
             }
             .sheet(isPresented: $showSettings) {
@@ -140,6 +142,8 @@ struct DiscoverView: View {
         let radar = store.radarApps
         let filter = category
         let mode = sortMode
+        let seed = shuffleSeed
+        if mode == .stars { store.ensureRealStars() }
         let result = await Task.detached(priority: .userInitiated) {
             var counts: [CategoryFilter: Int] = [.all: apps.count]
             for app in apps {
@@ -156,9 +160,9 @@ struct DiscoverView: View {
             }
             for (f, count) in counts { totalCounts[f, default: 0] += count }
             return (
-                AppStore.sortedApps(filtered, by: mode), counts,
-                AppStore.sortedApps(featured.filter { $0.matchesCategory(filter) }, by: mode),
-                AppStore.sortedApps(radar.filter { $0.matchesCategory(filter) }, by: mode),
+                AppStore.sortedApps(filtered, by: mode, seed: seed), counts,
+                featured.filter { $0.matchesCategory(filter) }, // 赖猫精选不受排序影响，顺序不动
+                AppStore.sortedApps(radar.filter { $0.matchesCategory(filter) }, by: mode, seed: seed),
                 totalCounts
             )
         }.value
@@ -197,12 +201,12 @@ struct DiscoverView: View {
 
     @ViewBuilder
     private var radarSection: some View {
-            SectionHeader(title: "开源库热度雷达", subtitle: "双目录合并 · 已去重")
+            SectionHeader(title: "开源库热度雷达", subtitle: "赖猫收录 · 已去重")
             if filteredRadar.isEmpty {
                 EmptyHint(
                     icon: "antenna.radiowaves.left.and.right",
-                    title: store.isRefreshing ? "正在拉取双目录…" : (category == .all ? "雷达暂无条目" : "雷达里没有「\(category.rawValue)」"),
-                    message: category == .all ? "赖猫目录与 Polaris 目录合并后会出现在这里，来源标签会标明出处。" : "这一类暂时没有收录，自动收录会陆续补上；切到「全部」看所有条目。"
+                    title: store.isRefreshing ? "正在拉取赖猫收录…" : (category == .all ? "雷达暂无条目" : "雷达里没有「\(category.rawValue)」"),
+                    message: category == .all ? "赖猫收录的开源应用会出现在这里。" : "这一类暂时没有收录，自动收录会陆续补上；切到「全部」看所有条目。"
                 )
             } else {
                 ForEach(filteredRadar) { app in

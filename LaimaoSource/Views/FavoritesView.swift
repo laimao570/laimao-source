@@ -51,7 +51,7 @@ struct FavoritesView: View {
             .navigationDestination(for: CatalogApp.self) { app in
                 DetailView(app: app)
             }
-            .refreshable { await store.refreshAll() }
+            .refreshable { store.startBackgroundRefresh() } // 缓存先显示，后台刷新不转圈等
             .sheet(item: $shareFileURL) { url in
                 ShareSheet(items: [url]) { completed in
                     handleShareCompleted(completed)

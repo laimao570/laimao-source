@@ -133,7 +133,7 @@ struct SourcesView: View {
             .navigationDestination(for: SourceSubscription.self) { source in
                 SourceDetailView(sourceId: source.id)
             }
-            .refreshable { await store.refreshAll() }
+            .refreshable { store.startBackgroundRefresh() } // 缓存先显示，后台刷新不转圈等
             .sheet(isPresented: $showAdd) {
                 AddSourceView()
                     .environmentObject(store)
@@ -146,7 +146,7 @@ struct SourcesView: View {
     }
 
     private func sourceCard(_ source: SourceSubscription) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 12) {
                 AppIconView(urlString: source.iconUrl, name: source.name, size: 46)
                 VStack(alignment: .leading, spacing: 2) {
@@ -179,9 +179,12 @@ struct SourcesView: View {
                 }
             }
             if let error = source.lastError, source.health == .failed {
+                // 1.1.3：报错收进卡内单行截断，不撑高卡片
                 Text(error + (source.apps.isEmpty ? "" : "，已显示上次缓存"))
                     .font(.caption)
                     .foregroundColor(.red)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
             }
             HStack(spacing: 6) {
                 NavigationLink(value: source) {
@@ -209,7 +212,7 @@ struct SourcesView: View {
                 .labelsHidden()
                 .fixedSize()
                 .tint(.brand)
-                if !source.isPreset {
+                if true { // 1.1.3：预置源也可删
                     Button(role: .destructive) {
                         store.removeSource(id: source.id)
                     } label: {
@@ -221,8 +224,15 @@ struct SourcesView: View {
         }
         .padding(14)
         .frame(height: 148, alignment: .top) // 卡片等高对齐
+        // 1.1.3：堆叠卡加实底遮挡下层——清澈玻璃太透，下层按钮文字透出重叠；
+        // 实底在玻璃下、内容上，只露名称干净；停用改去色不用透明（透明又透下层）
+        .background(
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .fill(Color(.systemBackground).opacity(0.92))
+        )
         .glassSurface(cornerRadius: 18)
-        .opacity(source.enabled ? 1 : 0.55)
+        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .saturation(source.enabled ? 1 : 0.35)
     }
 
     private func healthColor(_ health: SourceHealth) -> Color {

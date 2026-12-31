@@ -15,6 +15,7 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                presetSourcesSection
                 signerSection
                 appearanceSection
                 tokenSection
@@ -78,6 +79,21 @@ struct SettingsView: View {
             } message: {
                 Text(message ?? "")
             }
+        }
+    }
+
+    private var presetSourcesSection: some View {
+        Section {
+            ForEach(AppStore.presetSources(), id: \.url) { preset in
+                Toggle(preset.name, isOn: Binding(
+                    get: { store.isPresetSourceOn(url: preset.url) },
+                    set: { store.setPresetSource(url: preset.url, on: $0) }
+                ))
+            }
+        } header: {
+            Text("内置软件源")
+        } footer: {
+            Text("默认全关。打开才订阅并显示在软件源页，关掉即移除订阅。")
         }
     }
 
@@ -161,7 +177,7 @@ struct SettingsView: View {
             Button("导入备份 JSON") {
                 showImporter = true
             }
-            Button("立即刷新双目录与软件源") {
+            Button("立即刷新赖猫收录与软件源") {
                 Task { await store.refreshAll() }
             }
         } header: {
@@ -231,7 +247,7 @@ struct AboutView: View {
                 Text("本 App 借鉴了开源项目 capbeard/polaris（AGPL-3.0）的玩法与信息结构：开源应用与侧载雷达、双目录聚合、收藏追更、一键转签。界面与代码为原生 SwiftUI 自行重写，未复制其代码、素材与文案。")
                     .font(.subheadline)
                 Link("capbeard/polaris（GitHub）", destination: URL(string: "https://github.com/capbeard/polaris")!)
-                Text("发现页「Polaris 目录」条目数据来自 capbeard/polaris 的公开目录文件，界面已标注来源。")
+                Text("发现页「赖猫收录」部分条目数据借鉴 capbeard/polaris 的公开目录文件。")
                     .font(.subheadline)
                     .foregroundColor(.secondary)
                 Text("大源导入与 LCSign 一键转入机制借鉴开源项目 sngxpro3/Getipa（Apache-2.0）：列表虚拟化渲染、后台解析、loadcontroller://import 联动。代码为自行重写，未复制其源码；Apache-2.0 说明保留。")
@@ -273,7 +289,7 @@ struct AboutView: View {
                 }
             }
             Section("数据说明") {
-                Text("赖猫目录与赖猫软件源为自有数据；第三方软件源内容由源站负责，界面如实标注来源。所有收藏、订阅与设置只存本机。")
+                Text("赖猫收录与赖猫软件源为自有数据；第三方软件源内容由源站负责，界面如实标注来源。所有收藏、订阅与设置只存本机。")
                     .font(.subheadline)
                     .foregroundColor(.secondary)
             }

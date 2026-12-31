@@ -10,8 +10,8 @@ enum CatalogOrigin: String, Codable, Hashable {
 
     var label: String {
         switch self {
-        case .laimao: return "赖猫目录"
-        case .polaris: return "Polaris 目录"
+        case .laimao: return "赖猫收录"
+        case .polaris: return "赖猫收录"
         case .source: return "软件源"
         case .github: return "GitHub"
         case .manual: return "手动录入"

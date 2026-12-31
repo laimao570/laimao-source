@@ -252,7 +252,7 @@ final class IconCache: @unchecked Sendable {
         let key = url.absoluteString
         if let hit = memory.object(forKey: key as NSString) { return hit }
         lock.lock()
-        if let failedAt = failures[key], Date().timeIntervalSince(failedAt) < 600 {
+        if let failedAt = failures[key], Date().timeIntervalSince(failedAt) < 60 {
             lock.unlock()
             return nil
         }
@@ -270,9 +270,17 @@ final class IconCache: @unchecked Sendable {
             var data = try? Data(contentsOf: file)
             if data == nil {
                 if Task.isCancelled { return nil }
-                var request = URLRequest(url: url)
-                request.timeoutInterval = 12
-                data = try? await session.data(for: request).0
+                // 失败重试一次 + 校验状态码：404 错误页不能当图标缓存，
+                // 一次网络抖动也不能让封面钉死成字母牌
+                for attempt in 0..<2 where data == nil {
+                    if attempt > 0 { try? await Task.sleep(nanoseconds: 600_000_000) }
+                    var request = URLRequest(url: url)
+                    request.timeoutInterval = 12
+                    if let (d, resp) = try? await session.data(for: request),
+                       (resp as? HTTPURLResponse).map({ (200..<300).contains($0.statusCode) }) ?? true {
+                        data = d
+                    }
+                }
                 // http 图标先试 https（多数主机支持），不行再靠 ATS 例外走原 http
                 if data == nil, url.scheme == "http",
                    var comps = URLComponents(url: url, resolvingAgainstBaseURL: false) {
@@ -454,6 +462,8 @@ struct AppRow: View, Equatable {
             && lhs.app.version == rhs.app.version
             && lhs.app.sizeBytes == rhs.app.sizeBytes
             && lhs.app.originLabel == rhs.app.originLabel
+            && lhs.app.stars == rhs.app.stars
+            && lhs.app.updatedAt == rhs.app.updatedAt
             && lhs.trailingText == rhs.trailingText
             && lhs.trailingFilled == rhs.trailingFilled
     }
@@ -485,10 +495,21 @@ struct AppRow: View, Equatable {
                             .onTapGesture { expanded.toggle() }
                     }
                 }
-                Text(metaLine)
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-                    .lineLimit(1)
+                HStack(spacing: 8) {
+                    if let stars = Format.stars(app.stars) {
+                        Text(stars)
+                            .font(.caption)
+                            .fontWeight(.semibold)
+                            .foregroundColor(.brand)
+                            .fixedSize()
+                            .layoutPriority(1)
+                    }
+                    Text(metaLine)
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                        .lineLimit(1)
+                        .truncationMode(.tail)
+                }
             }
             Spacer(minLength: 8)
             if let trailingText {
@@ -516,7 +537,6 @@ struct AppRow: View, Equatable {
         if let version = app.version { parts.append(version) }
         if let size = Format.size(app.sizeBytes) { parts.append(size) }
         if let minOS = app.minOS { parts.append("iOS \(minOS)+") }
-        if let stars = Format.stars(app.stars) { parts.append(stars) }
         if let date = Format.date(app.updatedAt) { parts.append(date) }
         return parts.joined(separator: "  ")
     }

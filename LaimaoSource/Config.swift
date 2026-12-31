@@ -27,13 +27,13 @@ enum AppConfig {
         URL(string: "https://raw.githubusercontent.com/\(repoOwner)/\(sourceRepoName)/main/cover.jpg")!
     }
 
-    /// Polaris 目录（借用数据，界面标注「Polaris 目录」，致谢见设置页）
+    /// 借用目录数据（界面统一标注「赖猫收录」，致谢见设置页）
     static let polarisCatalogURL = URL(string: "https://raw.githubusercontent.com/capbeard/polaris/main/data/apps/ios.json")!
 
     static let appName = "赖猫软件源"
     static let slogan = "赖猫自用软件源"
-    static let version = "1.1.2"
-    static let build = "13"
+    static let version = "1.1.3"
+    static let build = "14"
     /// 本 App 自己的 bundleId，更新检测在源里按它找自己的条目
     static let bundleId = "com.laimao570.source"
 

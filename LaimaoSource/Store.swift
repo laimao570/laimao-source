@@ -106,11 +106,25 @@ final class AppStore: ObservableObject {
         sourceSortMode = defaults.string(forKey: Keys.sourceSortMode) ?? "manual"
         catalogEtags = defaults.dictionary(forKey: Keys.catalogEtags) as? [String: String] ?? [:]
         loadPersisted()
-        recomputeDerived()
-        if sources.isEmpty {
-            sources = [Self.presetSource()]
+        // 1.1.3：内置三源（赖猫/SUASM/N1）放设置里开关，默认全关；
+        // 首次升级先移除这三条，设置里打开才订阅显示
+        if !defaults.bool(forKey: "presetSourcesInSettingsV113") {
+            let presetURLs = Set(Self.presetSources().map(\.url))
+            sources.removeAll { presetURLs.contains($0.url) }
+            defaults.set(true, forKey: "presetSourcesInSettingsV113")
             persistSources()
         }
+        recomputeDerived()
+    }
+
+    static func presetSources() -> [SourceSubscription] {
+        [presetSource(),
+         SourceSubscription(name: "SUASM", url: "https://suasm.com/appstore", iconUrl: nil,
+                            enabled: true, isPreset: true, health: .unknown, latencyMs: nil,
+                            lastCheckedAt: nil, lastError: nil, etag: nil, apps: []),
+         SourceSubscription(name: "N1", url: "https://n1.17717.top/cracked_source.json", iconUrl: nil,
+                            enabled: true, isPreset: true, health: .unknown, latencyMs: nil,
+                            lastCheckedAt: nil, lastError: nil, etag: nil, apps: [])]
     }
 
     static func presetSource() -> SourceSubscription {
@@ -159,7 +173,7 @@ final class AppStore: ObservableObject {
         }
         let enabled = sources.filter { $0.enabled }.flatMap { $0.apps }
         let featured: [CatalogApp]
-        if let preset = sources.first(where: { $0.isPreset }), !preset.apps.isEmpty {
+        if let preset = sources.first(where: { $0.url == AppConfig.presetSourceURL.absoluteString }), !preset.apps.isEmpty {
             featured = preset.apps
         } else {
             featured = laimao
@@ -176,7 +190,7 @@ final class AppStore: ObservableObject {
             seenAll.formUnion(app.dedupKeys)
             allLocal.append(app)
         }
-        let importedSources = sources.filter { $0.enabled && !$0.isPreset }
+        let importedSources = sources.filter { $0.enabled && $0.url != AppConfig.presetSourceURL.absoluteString } // SUASM/N1 预置也进我的软件源段
         var importedSeen = featuredKeys
         importedSeen.formUnion(radar.flatMap { $0.dedupKeys })
         var imported: [CatalogApp] = []
@@ -238,21 +252,115 @@ final class AppStore: ObservableObject {
         Self.sortedApps(apps, by: mode)
     }
 
-    /// 排序逻辑抽成静态，大源聚合段可在后台线程排序不堵主线程
-    nonisolated static func sortedApps(_ apps: [CatalogApp], by mode: SortMode) -> [CatalogApp] {
+    /// 来源优先级：赖猫目录在前、Polaris 目录在后。
+    /// Polaris 条目自带 featured=true，旧版综合推荐先比 featured，
+    /// 导致 i短剧/OneApp/Getipa 三条 Polaris 压过赖猫目录高星条目排最上面。
+    nonisolated static func originRank(_ origin: CatalogOrigin) -> Int {
+        switch origin {
+        case .manual: return 0   // 手动录入（自己的）
+        case .laimao: return 1   // 赖猫目录
+        case .source: return 2   // 订阅的软件源
+        case .github: return 3
+        case .polaris: return 4  // Polaris 目录最后
+        }
+    }
+
+    /// 排序规则（洋洋哥哥 2026-12-31 严格执行）：
+    /// 综合推荐=随机洗牌（seed 每次刷新变）；最近更新=纯按更新时间；
+    /// 最多星标=按 GitHub/Gitee 实际星标真实排序，没星标的不进
+    /// （自己上传的软件源条目/手动录入不进星标排序）。
+    /// 赖猫精选段不走这里，顺序不动。
+    nonisolated static func sortedApps(_ apps: [CatalogApp], by mode: SortMode, seed: UInt64 = 0) -> [CatalogApp] {
         switch mode {
         case .recommended:
-            return apps.sorted { a, b in
-                if a.featured != b.featured { return a.featured }
-                let sa = a.stars ?? 0, sb = b.stars ?? 0
-                if sa != sb { return sa > sb }
-                return (a.updatedAt ?? .distantPast) > (b.updatedAt ?? .distantPast)
-            }
+            return seededShuffle(apps, seed: seed)
         case .recent:
-            return apps.sorted { ($0.updatedAt ?? .distantPast) > ($1.updatedAt ?? .distantPast) }
+            return apps.sorted { a, b in
+                let da = a.updatedAt ?? .distantPast, db = b.updatedAt ?? .distantPast
+                if da != db { return da > db }
+                return a.name.localizedCompare(b.name) == .orderedAscending
+            }
         case .stars:
-            return apps.sorted { ($0.stars ?? 0) > ($1.stars ?? 0) }
+            return apps
+                .filter { app in
+                    guard let stars = app.stars, stars > 0 else { return false }
+                    if app.origin == .manual { return false }
+                    if let repo = app.repo, repo.lowercased().hasPrefix("laimao570/") { return false }
+                    return true
+                }
+                .sorted { a, b in
+                    let sa = a.stars ?? 0, sb = b.stars ?? 0
+                    if sa != sb { return sa > sb }
+                    return (a.updatedAt ?? .distantPast) > (b.updatedAt ?? .distantPast)
+                }
         }
+    }
+
+    /// 带种子的洗牌：同一次刷新内顺序稳定（滑动不跳），
+    /// 下拉刷新换 seed 重新洗牌。
+    nonisolated static func seededShuffle(_ apps: [CatalogApp], seed: UInt64) -> [CatalogApp] {
+        var result = apps
+        var state = seed &+ 0x9E3779B97F4A7C15
+        func nextRandom() -> UInt64 {
+            state &+= 0x9E3779B97F4A7C15
+            var z = state
+            z = (z ^ (z >> 30)) &* 0xBF58476D1CE4E5B9
+            z = (z ^ (z >> 27)) &* 0x94D049BB133111EB
+            return z ^ (z >> 31)
+        }
+        guard result.count > 1 else { return result }
+        for i in stride(from: result.count - 1, through: 1, by: -1) {
+            let j = Int(nextRandom() % UInt64(i + 1))
+            result.swapAt(i, j)
+        }
+        return result
+    }
+
+    /// 最多星标：给有仓库但没星标的条目去 GitHub/Gitee 查实际星标数，
+    /// 查到回填各列表并缓存 6 小时。自己上传的源条目/手动录入不查。
+    func ensureRealStars() {
+        let now = Date().timeIntervalSince1970
+        var cache = defaults.dictionary(forKey: "starsCache") as? [String: [Double]] ?? [:]
+        var wanted: [String] = []
+        for app in radarApps + importedApps {
+            guard let repo = app.repo, !repo.isEmpty, app.origin != .manual,
+                  !repo.lowercased().hasPrefix("laimao570/") else { continue }
+            if let hit = cache[repo], hit.count == 2, now - hit[1] < 6 * 3600 {
+                if app.stars != Int(hit[0]) { applyStars(repo: repo, stars: Int(hit[0])) }
+                continue
+            }
+            if !wanted.contains(repo) { wanted.append(repo) }
+        }
+        guard !wanted.isEmpty else { return }
+        let repos = Array(wanted.prefix(200))
+        let token = githubToken.isEmpty ? nil : githubToken
+        Task {
+            await withTaskGroup(of: (String, Int?).self) { group in
+                var iterator = repos.makeIterator()
+                func addNext() {
+                    guard let repo = iterator.next() else { return }
+                    group.addTask { (repo, await Network.fetchRepoStars(repo: repo, token: token)) }
+                }
+                for _ in 0..<6 { addNext() }
+                for await (repo, stars) in group {
+                    if let stars {
+                        cache[repo] = [Double(stars), Date().timeIntervalSince1970]
+                        defaults.set(cache, forKey: "starsCache")
+                        applyStars(repo: repo, stars: stars)
+                    }
+                    addNext()
+                }
+            }
+        }
+    }
+
+    private func applyStars(repo: String, stars: Int) {
+        func patch(_ apps: inout [CatalogApp]) {
+            for i in apps.indices where apps[i].repo == repo { apps[i].stars = stars }
+        }
+        patch(&laimaoApps); patch(&polarisApps); patch(&manualApps)
+        for i in sources.indices { patch(&sources[i].apps) }
+        recomputeDerived()
     }
 
     /// 在本地数据里找同一应用的最新条目（详情/追更用）。
@@ -285,28 +393,45 @@ final class AppStore: ObservableObject {
         if refreshToken == token { refreshTask = nil }
     }
 
+    /// 下拉刷新：缓存先显示，后台增量刷新，不转圈等（1.1.3）
+    func startBackgroundRefresh() {
+        Task { await refreshAll() }
+    }
+
     private func performRefresh() async {
         isRefreshing = true
         defer { isRefreshing = false }
         var errors: [String] = []
 
-        await refreshCatalog(url: AppConfig.laimaoCatalogURL, origin: .laimao) { [weak self] apps in
-            self?.laimaoApps = apps
-        } onError: { errors.append("赖猫目录\($0)") }
-
-        await refreshCatalog(url: AppConfig.polarisCatalogURL, origin: .polaris) { [weak self] apps in
-            self?.polarisApps = apps
-        } onError: { errors.append("Polaris 目录\($0)") }
-
-        for source in sources where source.enabled {
-            await refreshSource(id: source.id)
+        // 目录与各源并行拉（旧版串行，N1 大源拖住全部，下拉转圈很久）
+        async let laimaoError: String? = refreshCatalogError(url: AppConfig.laimaoCatalogURL, origin: .laimao)
+        async let polarisError: String? = refreshCatalogError(url: AppConfig.polarisCatalogURL, origin: .polaris)
+        await withTaskGroup(of: Void.self) { group in
+            for source in sources where source.enabled {
+                // 没变化不重拉大源：10 分钟内成功拉过且有缓存就跳过（手动刷新源不受限）
+                if !source.apps.isEmpty, source.health == .ok || source.health == .slow,
+                   let checked = source.lastCheckedAt, Date().timeIntervalSince(checked) < 600 {
+                    continue
+                }
+                group.addTask { @MainActor in await self.refreshSource(id: source.id) }
+            }
         }
+        if let e = await laimaoError { errors.append(e) }
+        if let e = await polarisError { errors.append(e) }
 
         await checkFavorites()
         recomputeDerived()
         lastRefreshAt = Date()
         persistCatalogCache()
         statusMessage = errors.isEmpty ? nil : errors.joined(separator: "；")
+    }
+
+    private func refreshCatalogError(url: URL, origin: CatalogOrigin) async -> String? {
+        var error: String?
+        await refreshCatalog(url: url, origin: origin) { [weak self] apps in
+            if origin == .laimao { self?.laimaoApps = apps } else { self?.polarisApps = apps }
+        } onError: { error = "赖猫收录\($0)" }
+        return error
     }
 
     private func refreshCatalog(
@@ -354,7 +479,13 @@ final class AppStore: ObservableObject {
             return
         }
         do {
-            let result = try await Network.fetch(url: url, etag: source.etag)
+            // 1.1.3：大源超时放宽 60 秒；超时/断网自动重试一次；缓存先显示不清空
+            var result: FetchResult
+            do {
+                result = try await Network.fetch(url: url, etag: source.etag, timeout: 60)
+            } catch let e as URLError where e.code == .timedOut || e.code == .networkConnectionLost {
+                result = try await Network.fetch(url: url, etag: source.etag, timeout: 60)
+            }
             source.lastCheckedAt = Date()
             source.latencyMs = result.latencyMs
             if result.notModified {
@@ -511,9 +642,24 @@ final class AppStore: ObservableObject {
     }
 
     func removeSource(id: String) {
-        sources.removeAll { $0.id == id && !$0.isPreset }
+        sources.removeAll { $0.id == id } // 1.1.3：预置源也可删
         recomputeDerived()
         persistSources()
+    }
+
+    /// 内置源开关（设置页）：开=订阅显示并拉取，关=移除订阅
+    func isPresetSourceOn(url: String) -> Bool { sources.contains { $0.url == url } }
+    func setPresetSource(url: String, on: Bool) {
+        if on {
+            guard !isPresetSourceOn(url: url),
+                  let preset = Self.presetSources().first(where: { $0.url == url }) else { return }
+            sources.append(preset)
+            recomputeDerived(); persistSources()
+            Task { await refreshSource(id: preset.id) }
+        } else {
+            sources.removeAll { $0.url == url }
+            recomputeDerived(); persistSources()
+        }
     }
 
     /// 源排序：手动上移/下移，或按名称/条数/最近更新一键排，顺序落盘持久化

@@ -61,9 +61,9 @@ enum Network {
         return s.isEmpty ? nil : s
     }
 
-    static func fetch(url: URL, etag: String? = nil, token: String? = nil) async throws -> FetchResult {
+    static func fetch(url: URL, etag: String? = nil, token: String? = nil, timeout: TimeInterval = 20) async throws -> FetchResult {
         var request = URLRequest(url: url)
-        request.timeoutInterval = 20
+        request.timeoutInterval = timeout // 1.1.3：大源（如 N1 12.7MB）手机慢网 20 秒不够，源拉取放宽 60 秒
         request.setValue("LaimaoSource/\(AppConfig.version) (iOS)", forHTTPHeaderField: "User-Agent")
         if url.host == "api.github.com" {
             request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
@@ -509,6 +509,23 @@ enum Network {
         var notes: String?
         var etag: String?
         var notModified: Bool
+    }
+
+    /// 查仓库实际星标数：GitHub owner/name；Gitee 用 "gitee:owner/name"。
+    static func fetchRepoStars(repo: String, token: String?) async -> Int? {
+        let urlString: String
+        var useToken = token
+        if repo.hasPrefix("gitee:") {
+            urlString = "https://gitee.com/api/v5/repos/" + String(repo.dropFirst(6))
+            useToken = nil
+        } else {
+            urlString = "https://api.github.com/repos/" + repo
+        }
+        guard let url = URL(string: urlString),
+              let result = try? await fetch(url: url, token: useToken),
+              let json = try? JSONSerialization.jsonObject(with: result.data),
+              let d = dict(json) else { return nil }
+        return int(d, ["stargazers_count", "stars_count"])
     }
 
     /// 查仓库最新 Release 的 IPA asset（追更核对 / 详情补全用，带 ETag）。
