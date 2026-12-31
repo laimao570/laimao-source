@@ -41,6 +41,8 @@ CATEGORY_CAPS = {"签名与容器": 4, "影音": 7, "阅读": 6, "游戏": 6, "�
 # 严格分类收不满约30时放宽回填（签名类仍限量，目录里签名类已经最多）
 RELAXED_CAPS = {"签名与容器": 6, "影音": 12, "阅读": 10, "游戏": 10, "工具": 10, "社交": 8, "其他": 8}
 REJECTS = {}  # 拒绝原因统计，跑完打印，补报为什么没收满
+# 黑名单（小写 full_name）：已从目录剔除、禁止自动收录再加回的仓库
+BLOCKED_REPOS = {"ycj3/sideload-apps"}
 
 
 def reject(reason):
@@ -284,6 +286,9 @@ def collect_gitee(apps, known_repos, known_names, cutoff, added, added_by_catego
                 break
             repo = repo_info.get("full_name") or ""
             name = repo_info.get("name") or ""
+            if repo.lower() in BLOCKED_REPOS:
+                reject("黑名单")
+                continue
             if not repo or f"gitee:{repo.lower()}" in known_repos or name.lower() in known_names:
                 continue
             if repo_info.get("fork"):
@@ -387,6 +392,9 @@ def main() -> int:
                         return
                     repo = repo_info.get("full_name") or ""
                     name = repo_info.get("name") or ""
+                    if repo.lower() in BLOCKED_REPOS:
+                        reject("黑名单")
+                        continue
                     if not repo or repo.lower() in known_repos or name.lower() in known_names:
                         reject("已收录/重名")
                         continue
