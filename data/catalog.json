@@ -1387,6 +1387,38 @@
       "summary": "The on-device signing store. App Store-style automatic updates, background signi",
       "updatedAt": "2026-09-06",
       "version": "1.0.0"
+    },
+    {
+      "bundleId": null,
+      "category": "签名与容器",
+      "collectedAt": "2026-12-31",
+      "downloadUrl": "https://github.com/GimGyumin/Luma-Music/releases/download/v1.0.0-rc4/Luma-1.0-RC4.ipa",
+      "featured": false,
+      "iconUrl": "https://raw.githubusercontent.com/GimGyumin/Luma-Music/main/Luma/Assets.xcassets/AppIcon.appiconset/luma-icon-1024.png",
+      "minOS": null,
+      "name": "Luma-Music",
+      "repo": "GimGyumin/Luma-Music",
+      "sizeBytes": 16043440,
+      "stars": 20,
+      "summary": "Native open-source iOS & iPadOS music player for Navidrome, OpenSubsonic, and Je",
+      "updatedAt": "2026-12-18",
+      "version": "1.0.0-rc4"
+    },
+    {
+      "bundleId": null,
+      "category": "签名与容器",
+      "collectedAt": "2026-12-31",
+      "downloadUrl": "https://github.com/dan1165/HeyDecrypt/releases/download/v1.1.0/HeyDecrypt-1.1.0-unsigned.ipa",
+      "featured": false,
+      "iconUrl": "https://raw.githubusercontent.com/dan1165/HeyDecrypt/main/Resources/AppIcon.png",
+      "minOS": null,
+      "name": "HeyDecrypt",
+      "repo": "dan1165/HeyDecrypt",
+      "sizeBytes": 14112763,
+      "stars": 26,
+      "summary": "Standalone, on-device IPA decryption for iPhone. No Mac, no helper, no TrollStor",
+      "updatedAt": "2026-12-31",
+      "version": "1.1.0"
     }
   ],
   "name": "赖猫目录"
