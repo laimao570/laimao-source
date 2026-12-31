@@ -31,9 +31,9 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG_PATH = ROOT / "data" / "catalog.json"
 API = "https://api.github.com"
 
-MIN_STARS = 30
+MIN_STARS = 20
 ACTIVE_DAYS = 365
-MAX_CHECKED_PER_RUN = 300  # 单轮最多深查候选数，防 API 额度烧光
+MAX_CHECKED_PER_RUN = 700  # 单轮最多深查候选数，防 API 额度烧光
 MAX_ADD_PER_RUN = 30
 GITEE_RESERVE = 5  # 给 Gitee 留的名额，GitHub 先收满 25
 # 单轮各分类上限：签名类限量，影音/阅读/游戏/工具/社交均衡
@@ -200,8 +200,8 @@ def latest_ipa(repo: str):
     return None
 
 GITEE_API = "https://gitee.com/api/v5"
-GITEE_QUERIES = ["ios 播放器", "ios 阅读 漫画", "ios 模拟器 游戏", "ios 音乐 视频", "ios 聊天 社交", "ios 工具", "ios ipa", "iphone ios app", "ios 浏览器", "ios 小说", "ios 番剧", "ios 下载器"]
-GITEE_MIN_STARS = 5
+GITEE_QUERIES = ["ios 播放器", "ios 阅读 漫画", "ios 模拟器 游戏", "ios 音乐 视频", "ios 聊天 社交", "ios 工具", "ios ipa", "iphone ios app", "ios 浏览器", "ios 小说", "ios 番剧", "ios 下载器", "ios 短剧", "ios 听书", "ios 网盘", "ios 终端", "ios 密码", "ios 照片", "ios 笔记", "swiftui ios", "ios 客户端"]
+GITEE_MIN_STARS = 2
 
 
 def gitee_get(path: str):
@@ -218,7 +218,17 @@ def gitee_get(path: str):
 
 
 def gitee_latest_ipa(repo: str):
-    release = gitee_get(f"/repos/{repo}/releases/latest")
+    releases = gitee_get(f"/repos/{repo}/releases?per_page=10")
+    if not isinstance(releases, list) or not releases:
+        return None
+    for release in releases:
+        found = _gitee_release_ipa(repo, release)
+        if found:
+            return found
+    return None
+
+
+def _gitee_release_ipa(repo: str, release):
     if not isinstance(release, dict) or not release.get("id"):
         return None
     files = gitee_get(f"/repos/{repo}/releases/{release['id']}/attach_files")
@@ -246,9 +256,11 @@ def collect_gitee(apps, known_repos, known_names, cutoff, added, added_by_catego
         if len(added) >= MAX_ADD_PER_RUN:
             break
         q = urllib.parse.quote(query)
-        result = gitee_get(f"/search/repositories?q={q}&per_page=100&sort=stars_count&order=desc")
-        if not isinstance(result, list):
-            continue
+        result = []
+        for _page in (1, 2):
+            _r = gitee_get(f"/search/repositories?q={q}&per_page=100&page={_page}&sort=stars_count&order=desc")
+            if isinstance(_r, list):
+                result.extend(_r)
         for repo_info in result:
             if len(added) >= MAX_ADD_PER_RUN:
                 break
@@ -347,7 +359,7 @@ def main() -> int:
         caps = caps or CATEGORY_CAPS
         # 三轮扫描：热门第1页 -> 热门第2页 -> 按最近更新第1页。
         # 只扫热门第1页30条是上一轮只收9条的主因：头部全是已收录/无IPA的老仓库。
-        rounds = [(1, "stars"), (2, "stars"), (1, "updated")]
+        rounds = [(1, "stars"), (2, "stars"), (1, "updated"), (3, "stars"), (2, "updated"), (4, "stars")]
         for page, sort in rounds:
             for query in QUERIES:
                 if len(added) >= limit or len(checked_repos) >= MAX_CHECKED_PER_RUN:
