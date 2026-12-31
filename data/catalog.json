@@ -814,7 +814,7 @@
     },
     {
       "bundleId": null,
-      "category": "阅读",
+      "category": "影音",
       "collectedAt": "2026-12-31",
       "downloadUrl": "https://github.com/OpalPlayer/OpalPlayer/releases/download/v0.9.10/Opal-0.9.10-ios.ipa",
       "featured": false,
@@ -894,7 +894,7 @@
     },
     {
       "bundleId": null,
-      "category": "签名与容器",
+      "category": "影音",
       "collectedAt": "2026-12-31",
       "downloadUrl": "https://github.com/Visxoz/Lily-ios/releases/download/v1.1.1-nightly.20261231/Lily.ipa",
       "featured": false,
@@ -1070,7 +1070,7 @@
     },
     {
       "bundleId": null,
-      "category": "游戏",
+      "category": "工具",
       "collectedAt": "2026-12-31",
       "downloadUrl": "https://github.com/ResistanceTo/MiniWatts/releases/download/v1.9.0/MiniWatts-unsigned.ipa",
       "featured": false,
@@ -1198,7 +1198,7 @@
     },
     {
       "bundleId": null,
-      "category": "签名与容器",
+      "category": "影音",
       "collectedAt": "2026-12-31",
       "downloadUrl": "https://github.com/ismaeltechwastaken/KickUnblock/releases/download/kickunblocktv-b0/KickUnblockTV-b0.ipa",
       "featured": false,
