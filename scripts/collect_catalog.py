@@ -200,7 +200,9 @@ def latest_ipa(repo: str):
     return None
 
 GITEE_API = "https://gitee.com/api/v5"
-GITEE_QUERIES = ["ios 播放器", "ios 阅读 漫画", "ios 模拟器 游戏", "ios 音乐 视频", "ios 聊天 社交", "ios 工具", "ios ipa", "iphone ios app", "ios 浏览器", "ios 小说", "ios 番剧", "ios 下载器", "ios 短剧", "ios 听书", "ios 网盘", "ios 终端", "ios 密码", "ios 照片", "ios 笔记", "swiftui ios", "ios 客户端"]
+# Gitee 搜索限流严（403）：只留核心词、每词只翻第 1 页，降低请求量
+GITEE_QUERIES = ["ios 播放器", "ios 阅读", "ios 音乐", "ios 工具", "ios ipa"]
+GITEE_BLOCKED = False  # 本轮遇 403 立刻停 Gitee，不再重试
 GITEE_MIN_STARS = 2
 
 
@@ -208,10 +210,23 @@ def gitee_get(path: str):
     sep = "&" if "?" in path else "?"
     token = os.environ.get("GITEE_TOKEN", "").strip()
     url = GITEE_API + path + (f"{sep}access_token={urllib.parse.quote(token)}" if token else "")
+    global GITEE_BLOCKED
+    if GITEE_BLOCKED:
+        return None
     request = urllib.request.Request(url, headers={"User-Agent": "laimao-source-catalog-collect"})
     try:
         with urllib.request.urlopen(request, timeout=30) as response:
             return json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        try:
+            body = exc.read().decode("utf-8", "replace")[:500]
+        except Exception:
+            body = ""
+        print(f"  ! Gitee GET {path} HTTP {exc.code}，返回：{body}", file=sys.stderr)
+        if exc.code == 403:
+            GITEE_BLOCKED = True
+            print("  ! Gitee 403，本轮停止 Gitee 收录，不重试", file=sys.stderr)
+        return None
     except (urllib.error.URLError, TimeoutError, ValueError) as exc:
         print(f"  ! Gitee GET {path} 失败（跳过）：{exc}", file=sys.stderr)
         return None
@@ -257,11 +272,14 @@ def collect_gitee(apps, known_repos, known_names, cutoff, added, added_by_catego
             break
         q = urllib.parse.quote(query)
         result = []
-        for _page in (1, 2):
-            _r = gitee_get(f"/search/repositories?q={q}&per_page=100&page={_page}&sort=stars_count&order=desc")
-            if isinstance(_r, list):
-                result.extend(_r)
+        _r = gitee_get(f"/search/repositories?q={q}&per_page=100&page=1&sort=stars_count&order=desc")
+        if GITEE_BLOCKED:
+            return
+        if isinstance(_r, list):
+            result.extend(_r)
         for repo_info in result:
+            if GITEE_BLOCKED:
+                return
             if len(added) >= MAX_ADD_PER_RUN:
                 break
             repo = repo_info.get("full_name") or ""
