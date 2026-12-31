@@ -83,20 +83,38 @@
     {
       "bundleIdentifier": "com.laimao570.source",
       "developerName": "赖猫",
-      "downloadURL": "https://github.com/laimao570/laimao-source/releases/download/v1.1.0/LaimaoSource-1.1.0-unsigned.ipa",
+      "downloadURL": "https://github.com/laimao570/laimao-source/releases/download/v1.1.2/LaimaoSource-1.1.2-unsigned.ipa",
       "iconURL": "https://raw.githubusercontent.com/laimao570/laimao-source/main/cover.jpg",
       "isLanZouCloud": "0",
       "localizedDescription": "赖猫软件源，赖猫自用软件源。开源应用与侧载雷达：聚合软件源与 GitHub 开源应用，双目录合并去重，收藏追更，一键转签到常用签名器，数据放 GitHub、零服务器。借鉴 capbeard/polaris（AGPL-3.0），原生 SwiftUI 自行重写，致谢保留。iOS 16 起，未签名 IPA 需自备证书签名。仅供个人学习交流。",
       "lock": "0",
       "name": "赖猫软件源",
-      "size": 2276663,
+      "size": 2290325,
       "subtitle": "赖猫自用软件源",
       "tintColor": "1B2F5D",
       "type": "1",
-      "version": "1.1.0",
-      "versionDate": "2026-12-31T01:54:00+08:00",
-      "versionDescription": "赖猫软件源，赖猫自用软件源。\n赖猫软件源 1.1.0\n优化：新机器原生液态玻璃，极清澈通透、彩色光晕透出；启动页深蓝统一不闪白（仍闪白请删旧版重装刷新启动图缓存）。\n借鉴 capbeard/polaris（AGPL-3.0）、Getipa（Apache-2.0）。未签名 IPA，iOS 16 起，需要自备证书签名。",
+      "version": "1.1.2",
+      "versionDate": "2026-12-31T04:36:00+08:00",
+      "versionDescription": "赖猫软件源，赖猫自用软件源。\n赖猫软件源 1.1.2\n修复：获取按钮白字可见（全仓深蓝底按钮统一白字）。\n优化：软件源卡片等高错位堆叠、只露名称，长按拖动调顺序；目录补真图标。\n借鉴 capbeard/polaris（AGPL-3.0）、Getipa（Apache-2.0）。未签名 IPA，iOS 16 起，需要自备证书签名。",
       "versions": [
+        {
+          "buildVersion": "13",
+          "date": "2026-12-31",
+          "downloadURL": "https://github.com/laimao570/laimao-source/releases/download/v1.1.2/LaimaoSource-1.1.2-unsigned.ipa",
+          "localizedDescription": "赖猫软件源 1.1.2（build 13）。修复获取按钮文字不见；软件源卡片等高错位堆叠只露名称、长按拖动排序；目录补真图标。未签名 IPA，需自行签名。",
+          "minOSVersion": "16.0",
+          "size": 2290325,
+          "version": "1.1.2"
+        },
+        {
+          "buildVersion": "12",
+          "date": "2026-12-31",
+          "downloadURL": "https://github.com/laimao570/laimao-source/releases/download/v1.1.1/LaimaoSource-1.1.1-unsigned.ipa",
+          "localizedDescription": "赖猫软件源 1.1.1（build 12）。修复软件源卡片按钮文字与开关裁切，启动图无缝不跳。未签名 IPA，需自行签名。",
+          "minOSVersion": "16.0",
+          "size": 2274321,
+          "version": "1.1.1"
+        },
         {
           "buildVersion": "11",
           "date": "2026-12-31",

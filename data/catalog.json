@@ -31,6 +31,21 @@
       "version": "1.1.9"
     },
     {
+      "bundleId": "com.laimao570.source",
+      "category": "工具",
+      "downloadUrl": "https://github.com/laimao570/laimao-source/releases/download/v1.1.2/LaimaoSource-1.1.2-unsigned.ipa",
+      "featured": true,
+      "iconUrl": "https://raw.githubusercontent.com/laimao570/laimao-source/main/cover.jpg",
+      "minOS": "16.0",
+      "name": "赖猫软件源",
+      "repo": "laimao570/laimao-source",
+      "sizeBytes": 2290325,
+      "stars": 0,
+      "summary": "赖猫自用软件源 · 开源应用与侧载雷达",
+      "updatedAt": "2026-12-30",
+      "version": "1.1.2"
+    },
+    {
       "bundleId": null,
       "category": "工具",
       "downloadUrl": "https://github.com/capbeard/polaris/releases/download/ipa-v0.7.2/polaris-v0.7.2-unsigned.ipa",

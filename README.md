@@ -18,7 +18,7 @@
 
 ## 数据流（双目录，GitHub 零服务器）
 
-- **赖猫目录**：本仓库 `data/catalog.json`，GitHub Actions 每 6 小时拉各项目 Releases/星标刷新后提交回仓库，App 读 raw 链接，界面标签标「赖猫目录」。
+- **赖猫目录**：本仓库 `data/catalog.json`（含赖猫软件源自己），GitHub Actions 每 2 小时自动收录带 IPA 的开源应用（`collect-catalog.yml`，cron `17 */2 * * *`）、每 6 小时拉各项目 Releases/星标刷新版本后提交回仓库，App 读 raw 链接，界面标签标「赖猫目录」。
 - **Polaris 目录**：借用 capbeard/polaris 的公开目录数据，界面标签标「Polaris 目录」。
 - **合并规则**：App 端按 bundleId / 仓库去重，同一应用两边都有时赖猫目录优先；来源标签始终可见。
 - **软件源**：App 在手机上直接拉订阅源 JSON（ETag 条件请求），解析后本地缓存。本仓库根目录 `source.json` 即预置的赖猫软件源，`cover.jpg` 为源头像/App 图标原图。
@@ -26,7 +26,7 @@
 
 ## 安装
 
-Release 提供**未签名 IPA**，需自备证书签名后安装（可用自己常用的签名器）。本项目不托管 IPA 本体、不提供签名服务/证书、不上架 App Store。第三方源内容由源站负责，界面如实标注来源；用户自加源责任自负。
+当前版本 **1.1.2**（build 13），在 [Releases](https://github.com/laimao570/laimao-source/releases) 下载 `LaimaoSource-1.1.2-unsigned.ipa`（旧版本保留）。Release 提供**未签名 IPA**，需自备证书签名后安装（可用自己常用的签名器）。本项目不托管 IPA 本体、不提供签名服务/证书、不上架 App Store。第三方源内容由源站负责，界面如实标注来源；用户自加源责任自负。
 
 ## 构建
 
@@ -41,7 +41,7 @@ xcodebuild -project LaimaoSource.xcodeproj -scheme LaimaoSource \
   CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
 ```
 
-GitHub Actions：`build-ipa.yml` 编译打包 `LaimaoSource-1.0.0-unsigned.ipa`；`sync-catalog.yml` 每 6 小时同步赖猫目录。
+GitHub Actions：`build-ipa.yml` 编译打包未签名 IPA，Release 产物按版本命名（当前 `LaimaoSource-1.1.2-unsigned.ipa`）；`collect-catalog.yml` 每 2 小时自动收录、`sync-catalog.yml` 每 6 小时同步赖猫目录版本与星标。
 
 ## 致谢与协议
 
