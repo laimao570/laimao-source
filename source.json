@@ -3,20 +3,38 @@
     {
       "bundleIdentifier": "com.maoyue.app",
       "developerName": "laimao570",
-      "downloadURL": "https://github.com/laimao570/meowlody/releases/download/v1.4.6/Meowlody-1.4.6-unsigned.ipa",
+      "downloadURL": "https://github.com/laimao570/meowlody/releases/download/v1.4.8/Meowlody-1.4.8-unsigned.ipa",
       "iconURL": "https://raw.githubusercontent.com/laimao570/meowlody/main/docs/assets/icon.png",
       "isLanZouCloud": "0",
       "localizedDescription": "Meowlody，喵的旋律。Meow 是小猫的叫声，Melody 是旋律——把两个词拼在一起，就是一只爱听歌的猫，把喜欢的歌都收进爪心里，陪你一首一首慢慢听。网易云、QQ、酷狗、汽水、波点、酷我、咪咕、Bilibili、Apple Music 九平台单版，冷启动直接进首页无开屏，官方动态封面、歌词跟随、八种进度样式含胶囊唱片、跨平台歌单与自建歌单。iOS 16 起，未签名 IPA 需自备证书签名。",
       "lock": "0",
       "name": "Meowlody",
-      "size": 15994059,
+      "size": 16215487,
       "subtitle": "喵的旋律 · 九平台音乐",
       "tintColor": "1A6EE0",
       "type": "1",
-      "version": "1.4.6",
-      "versionDate": "2026-12-31T03:46:00+08:00",
-      "versionDescription": "Meowlody，喵的旋律。\nMeowlody 1.4.6（build 407）\n修复：Apple Music 歌单封面、首页推荐刷新、订阅会员显示；胶囊进播放页过渡重影与小圆封面压线；冷启动闪白。\n优化：液态玻璃极清通透彩色光晕；播放页删五角星与上下曲暂停键、点封面暂停、进度居中、底三钮清透。\n新增：所有歌单大海报铺满、最高画质、动态封面与对应头像。\n未签名 IPA，iOS 16 起，需要自备证书签名。",
+      "version": "1.4.8",
+      "versionDate": "2026-12-31T13:43:00+08:00",
+      "versionDescription": "Meowlody，喵的旋律。\nMeowlody 1.4.8（build 409）\n修复：小组件封面与跟歌、歌单首次加载、搜索底栏、设置账号点按。\n优化：全局卡顿治理、胶囊过渡三设置、黑胶封面加大、页面上移插件并入。\n新增：胶囊过渡液态绽放/丝滑飞入/轻盈淡入。\n未签名 IPA，iOS 16 起，需要自备证书签名。",
       "versions": [
+        {
+          "buildVersion": "409",
+          "date": "2026-12-31",
+          "downloadURL": "https://github.com/laimao570/meowlody/releases/download/v1.4.8/Meowlody-1.4.8-unsigned.ipa",
+          "localizedDescription": "Meowlody 1.4.8（build 409）。修复小组件/歌单加载；优化卡顿与胶囊过渡；新增过渡三设置。未签名 IPA，需自行签名。",
+          "minOSVersion": "16.0",
+          "size": 16215487,
+          "version": "1.4.8"
+        },
+        {
+          "buildVersion": "408",
+          "date": "2026-12-31",
+          "downloadURL": "https://github.com/laimao570/meowlody/releases/download/v1.4.7/Meowlody-1.4.7-unsigned.ipa",
+          "localizedDescription": "Meowlody 1.4.7（build 408）。未签名 IPA，需自行签名。",
+          "minOSVersion": "16.0",
+          "size": 16180346,
+          "version": "1.4.7"
+        },
         {
           "buildVersion": "407",
           "date": "2026-12-31",
