@@ -3,17 +3,17 @@
     {
       "bundleId": "com.maoyue.app",
       "category": "影音",
-      "downloadUrl": "https://github.com/laimao570/meowlody/releases/download/v1.5.6/Meowlody-1.5.6-unsigned.ipa",
+      "downloadUrl": "https://github.com/laimao570/meowlody/releases/download/v1.5.7/Meowlody-1.5.7-unsigned.ipa",
       "featured": true,
       "iconUrl": "https://raw.githubusercontent.com/laimao570/meowlody/main/docs/assets/icon.png",
       "minOS": "16.0",
       "name": "Meowlody",
       "repo": "laimao570/meowlody",
-      "sizeBytes": 16527770,
+      "sizeBytes": 16551322,
       "stars": 4,
       "summary": "喵的旋律 · 多平台音乐",
       "updatedAt": "2027-01-02",
-      "version": "1.5.6"
+      "version": "1.5.7"
     },
     {
       "bundleId": "com.maoguo.app",
@@ -33,17 +33,17 @@
     {
       "bundleId": "com.laimao570.source",
       "category": "工具",
-      "downloadUrl": "https://github.com/laimao570/laimao-source/releases/download/v1.1.4/LaimaoSource-1.1.4-unsigned.ipa",
+      "downloadUrl": "https://github.com/laimao570/laimao-source/releases/download/v1.1.5/LaimaoSource-1.1.5-unsigned.ipa",
       "featured": true,
       "iconUrl": "https://raw.githubusercontent.com/laimao570/laimao-source/main/cover.jpg",
       "minOS": "16.0",
       "name": "赖猫软件源",
       "repo": "laimao570/laimao-source",
-      "sizeBytes": 2360986,
+      "sizeBytes": 2484339,
       "stars": 0,
       "summary": "赖猫自用软件源 · 开源应用与侧载雷达",
-      "updatedAt": "2026-12-31",
-      "version": "1.1.4"
+      "updatedAt": "2027-01-02",
+      "version": "1.1.5"
     },
     {
       "bundleId": null,
@@ -5435,6 +5435,36 @@
       "summary": "Clean-room Debs-like iOS app: browse APT jailbreak repos, download and unpack/re",
       "updatedAt": "2026-12-16",
       "version": "1.1.10"
+    },
+    {
+      "bundleId": "com.openplayx.client",
+      "category": "影音",
+      "downloadUrl": "https://github.com/openplayx/openplayx/releases/download/v1.2.8/openplayx-1.2.8-ios-sideload-0dd935db53.ipa",
+      "featured": false,
+      "iconUrl": "https://raw.githubusercontent.com/openplayx/openplayx/main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+      "minOS": "15.0",
+      "name": "OpenPlayX",
+      "repo": "openplayx/openplayx",
+      "sizeBytes": 60828545,
+      "stars": 15,
+      "summary": "跨设备媒体库，续看你的影音内容",
+      "updatedAt": "2027-01-02",
+      "version": "1.2.8"
+    },
+    {
+      "bundleId": "io.hengelinux.app",
+      "category": "工具",
+      "downloadUrl": "https://github.com/venim1103/henge-linux/releases/download/v0.4.4/HengeLinux-unsigned.ipa",
+      "featured": false,
+      "iconUrl": "https://raw.githubusercontent.com/laimao570/laimao-source/main/data/icons/hengelinux.png",
+      "minOS": "18.0",
+      "name": "HengeLinux",
+      "repo": "venim1103/henge-linux",
+      "sizeBytes": 11497718,
+      "stars": 7,
+      "summary": "非越狱 iOS 上跑 ARM64 Linux 虚拟机（iOS 18+）",
+      "updatedAt": "2026-12-30",
+      "version": "0.4.4"
     }
   ],
   "name": "赖猫目录"
