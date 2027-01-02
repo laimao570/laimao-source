@@ -17,9 +17,11 @@
 - Token 用环境变量 GITHUB_TOKEN（Actions 自动注入）；Gitee 可选 GITEE_TOKEN（仓库 Secrets，未配则匿名查，失败跳过不挡 GitHub）。只用标准库。
 """
 
+import base64
 import json
 import re
 import os
+import subprocess
 import sys
 import time
 import urllib.error
@@ -208,6 +210,67 @@ def extract_ipa_icon(name, download_url):
         return None
 
 
+def apply_icon_backfill():
+    """洋洋哥哥 2027-01-02 批准回填 37 个图标（WCLab 保留无图、Dopamine 保留旧图）。
+    连接器推不了二进制 PNG，图标以 base64 文本存 scripts/icon_backfill.json，
+    Actions 里解码写成真 PNG；已是真 PNG 且内容一致则不改（幂等）。"""
+    path = ROOT / "scripts" / "icon_backfill.json"
+    if not path.exists():
+        return 0
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        print(f"  ! icon_backfill.json 读取失败: {exc}", file=sys.stderr)
+        return 0
+    ICON_DIR.mkdir(parents=True, exist_ok=True)
+    changed = 0
+    for name, b64 in sorted(data.items()):
+        if "/" in name or not name.endswith(".png"):
+            continue
+        raw = base64.b64decode(b64)
+        f = ICON_DIR / name
+        if not f.exists() or f.read_bytes() != raw:
+            f.write_bytes(raw)
+            changed += 1
+    # 通用自愈：data/icons 里任何 base64 文本冒充 PNG 的文件就地解码
+    for f in sorted(ICON_DIR.glob("*.png")):
+        raw = f.read_bytes()
+        if raw[:8] != b"\x89PNG\r\n\x1a\n":
+            try:
+                decoded = base64.b64decode(raw.strip(), validate=True)
+            except Exception:
+                continue
+            if decoded[:8] == b"\x89PNG\r\n\x1a\n":
+                f.write_bytes(decoded)
+                changed += 1
+    if changed:
+        print(f"图标回填/自愈写入真 PNG {changed} 个")
+    return changed
+
+
+def commit_icons_in_actions():
+    """workflow 提交步只 add catalog.json，图标二进制由脚本在 Actions 内自己提交推送。"""
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+    git("config", "user.name", "github-actions[bot]")
+    git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
+    git("add", "data/icons", "data/catalog.json")
+    if git("diff", "--cached", "--quiet").returncode == 0:
+        return
+    if git("commit", "-m", "fix: backfill 37 app icons as real PNG").returncode != 0:
+        print("  ! 图标提交失败", file=sys.stderr)
+        return
+    for i in range(1, 4):
+        if git("pull", "--rebase", "origin", "main").returncode == 0 and git("push").returncode == 0:
+            print(f"图标推送成功（第 {i} 次）")
+            return
+        git("rebase", "--abort")
+        time.sleep(10)
+    print("  ! 图标推送失败：3 次重试仍撞车", file=sys.stderr)
+
+
 def label_tipa(entry):
     if str(entry.get("downloadUrl") or "").lower().endswith(".tipa"):
         if "TrollStore专用" not in entry.get("name", ""):
@@ -375,6 +438,7 @@ def main() -> int:
     added = []
     added_by_category = {}
     checked_repos = set()  # 回填轮不重复查已判定过的仓库，省 API
+    icons_changed = 0 if dry_run else apply_icon_backfill()
     # 回填现有目录无图标条目（深挖仓库图标，确实没有才字母牌）
     backfilled = []
     if not dry_run:
@@ -486,12 +550,13 @@ def main() -> int:
     if dry_run:
         print("dry-run：未写回")
         return 0
-    if added:
+    if added or backfilled or icons_changed:
         CATALOG_PATH.write_text(
             json.dumps(catalog, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
             encoding="utf-8",
         )
         print("catalog.json 已更新")
+    commit_icons_in_actions()
     return 0
 
 
