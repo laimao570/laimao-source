@@ -850,6 +850,6 @@ struct WebsiteImportView: View {
         importedMessage = "已导入 \(added) 个到本地，发现和搜索里可见；重复的已自动跳过。"
         selected = []
         // 重新标记重复，刚导入的沉底显示「已在本地」
-        Task { if let scanned = try? await store.scanWebsite(urlString: urlText) { result = scanned } }
+        Task { if let scanned = try? await store.scanWebsite(urlString: urlText) { self.result = scanned } }
     }
 }
