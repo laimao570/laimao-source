@@ -389,6 +389,15 @@ def main() -> int:
         if backfilled:
             print(f"回填图标 {len(backfilled)} 条：{', '.join(backfilled)}")
 
+    # 自愈：data/icons 里若是 base64 文本（连接器推不了二进制），重新提取真 PNG
+    if not dry_run and ICON_DIR.exists():
+        for app in apps:
+            url = app.get("iconUrl") or ""
+            if "/data/icons/" in url:
+                f = ICON_DIR / url.rsplit("/", 1)[-1]
+                if not f.exists() or f.read_bytes()[:8] != b"\x89PNG\r\n\x1a\n":
+                    if extract_ipa_icon(app.get("name") or "", app.get("downloadUrl")):
+                        print(f"图标自愈 {app.get('name')}")
     search_cache = {}
     cutoff_date = cutoff.date().isoformat()
 
