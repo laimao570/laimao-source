@@ -2,9 +2,10 @@
 """自动收录：定期用 GitHub + Gitee 搜索找带 IPA Release 的 iOS 开源应用，写入赖猫目录。
 
 - GitHub Actions 每 2 小时跑一次（.github/workflows/collect-catalog.yml），也可手动触发。
-- 筛选门槛：星标 >= 30、近 365 天有推送、非 fork、未归档、
-  近 10 个 Release 里有 .ipa 资产（100KB–500MB，只看最新一个会漏掉
-  最新版只发源码、上一版带 IPA 的仓库）。
+- 筛选门槛（洋洋哥哥 2027-01-02 新规矩）：只要是 iOS 且有 IPA 包就收录，
+  不再卡开源/星标/fork/活跃期；近 10 个 Release 里有 .ipa 资产
+  （100KB–500MB，只看最新一个会漏掉最新版只发源码、上一版带 IPA 的仓库）。
+  .tipa 是否算 IPA 未定，不收。
 - 2026-12-31 放宽（上一轮上限 30 只收 9 条）：搜索翻页（每页 100、翻到
   第 2 页 + 按更新排序再扫一轮）、查询带 pushed 日期过滤不让老仓库占位、
   扩查询词到浏览器/邮件/照片/笔记等品类、分类上限顶满后放宽回填
@@ -31,15 +32,15 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG_PATH = ROOT / "data" / "catalog.json"
 API = "https://api.github.com"
 
-MIN_STARS = 20
-ACTIVE_DAYS = 365
+MIN_STARS = 0
+ACTIVE_DAYS = 3650
 MAX_CHECKED_PER_RUN = 700  # 单轮最多深查候选数，防 API 额度烧光
 MAX_ADD_PER_RUN = 30
 GITEE_RESERVE = 5  # 给 Gitee 留的名额，GitHub 先收满 25
 # 单轮各分类上限：签名类限量，影音/阅读/游戏/工具/社交均衡
-CATEGORY_CAPS = {"签名与容器": 4, "影音": 7, "阅读": 6, "游戏": 6, "工具": 6, "社交": 5, "其他": 4}
+CATEGORY_CAPS = {"签名与容器": 30, "影音": 30, "阅读": 30, "游戏": 30, "工具": 30, "社交": 30, "其他": 30}  # 新规矩不卡分类
 # 严格分类收不满约30时放宽回填（签名类仍限量，目录里签名类已经最多）
-RELAXED_CAPS = {"签名与容器": 6, "影音": 12, "阅读": 10, "游戏": 10, "工具": 10, "社交": 8, "其他": 8}
+RELAXED_CAPS = dict(CATEGORY_CAPS)
 REJECTS = {}  # 拒绝原因统计，跑完打印，补报为什么没收满
 # 黑名单（小写 full_name）：已从目录剔除、禁止自动收录再加回的仓库
 BLOCKED_REPOS = {"ycj3/sideload-apps"}
@@ -205,7 +206,7 @@ GITEE_API = "https://gitee.com/api/v5"
 # Gitee 搜索限流严（403）：只留核心词、每词只翻第 1 页，降低请求量
 GITEE_QUERIES = ["ios 播放器", "ios 阅读", "ios 音乐", "ios 工具", "ios ipa"]
 GITEE_BLOCKED = False  # 本轮遇 403 立刻停 Gitee，不再重试
-GITEE_MIN_STARS = 2
+GITEE_MIN_STARS = 0
 
 
 def gitee_get(path: str):
@@ -291,19 +292,6 @@ def collect_gitee(apps, known_repos, known_names, cutoff, added, added_by_catego
                 continue
             if not repo or f"gitee:{repo.lower()}" in known_repos or name.lower() in known_names:
                 continue
-            if repo_info.get("fork"):
-                continue
-            if int(repo_info.get("stargazers_count") or 0) < GITEE_MIN_STARS:
-                continue
-            pushed = repo_info.get("pushed_at") or repo_info.get("updated_at") or ""
-            try:
-                pushed_at = datetime.fromisoformat(str(pushed).replace("Z", "+00:00"))
-            except ValueError:
-                continue
-            if pushed_at.tzinfo is None:
-                pushed_at = pushed_at.replace(tzinfo=timezone.utc)
-            if pushed_at < cutoff:
-                continue
             category = classify(repo_info)
             if added_by_category.get(category, 0) >= caps.get(category, 4):
                 reject(f"分类顶满:{category}")
@@ -367,7 +355,7 @@ def main() -> int:
         if key in search_cache:
             return search_cache[key]
         q = urllib.parse.quote(
-            f"{query} stars:>={MIN_STARS} fork:false archived:false pushed:>{cutoff_date}")
+            f"{query} stars:>={MIN_STARS}")
         result = github_get(
             f"/search/repositories?q={q}&sort={sort}&order=desc&per_page=100&page={page}")
         # 搜索接口限流：带令牌 30 次/分、匿名 10 次/分，主动间隔防 403 整轮丢弃
@@ -399,20 +387,6 @@ def main() -> int:
                         reject("已收录/重名")
                         continue
                     if repo.lower() in checked_repos:
-                        continue
-                    if repo_info.get("fork") or repo_info.get("archived"):
-                        reject("fork/归档")
-                        continue
-                    if int(repo_info.get("stargazers_count") or 0) < MIN_STARS:
-                        reject("星标不足")
-                        continue
-                    pushed = repo_info.get("pushed_at") or ""
-                    try:
-                        pushed_at = datetime.fromisoformat(pushed.replace("Z", "+00:00"))
-                    except ValueError:
-                        continue
-                    if pushed_at < cutoff:
-                        reject("一年未更新")
                         continue
                     category = classify(repo_info)
                     if added_by_category.get(category, 0) >= caps.get(category, 4):
