@@ -134,15 +134,13 @@ struct SourcesView: View {
                                         radius: 16, y: 8)
                                 .animation(stackAnimation, value: pressedId)
                                 .animation(stackAnimation, value: draggingId)
-                                .simultaneousGesture(
-                                    DragGesture(minimumDistance: 0)
-                                        .onChanged { _ in pressedId = source.id }
-                                        .onEnded { _ in pressedId = nil }
-                                )
+                                // 1.1.6 根治偶现无法下滑：去掉 minimumDistance:0 的按下拖拽
+                                // （它在每张卡上抢触摸、触发 pressed 动画重排，与 ScrollView 打架）；
+                                // 按下缩放改由长按进入拖动时体现，普通滑动完全交给 ScrollView。
                                 .zIndex(draggingId == source.id ? 99 : Double(index))
-                                .gesture(
-                                    LongPressGesture(minimumDuration: 0.35)
-                                        .sequenced(before: DragGesture())
+                                .simultaneousGesture(
+                                    LongPressGesture(minimumDuration: 0.45)
+                                        .sequenced(before: DragGesture(minimumDistance: 12))
                                         .onChanged { value in
                                             if case .second(true, let drag?) = value {
                                                 if draggingId != source.id {
@@ -177,11 +175,14 @@ struct SourcesView: View {
                 .padding(.bottom, 112)  // 悬浮玻璃栏留白
             }
             .coordinateSpace(name: "sourcesScroll")
+            // 长按拖动排序期间才锁滚动，松手立即恢复；平时绝不锁
+            .scrollDisabled(draggingId != nil)
             .onPreferenceChange(ScrollOffsetKey.self) { offset in
-                // 下滑展开看全局，回到顶部收起堆叠（滞回防抖）
-                if offset < -140, !stackExpanded {
+                // 1.1.6：展开/收起会改变内容高度，阈值拉开滞回，
+                // 避免滑动中途高度跳变把滚动顶回去（偶现滑不动的另一根源）
+                if offset < -220, !stackExpanded {
                     withAnimation(stackAnimation) { stackExpanded = true }
-                } else if offset > -30, stackExpanded {
+                } else if offset > -8, stackExpanded, draggingId == nil {
                     withAnimation(stackAnimation) { stackExpanded = false }
                 }
             }
@@ -850,6 +851,6 @@ struct WebsiteImportView: View {
         importedMessage = "已导入 \(added) 个到本地，发现和搜索里可见；重复的已自动跳过。"
         selected = []
         // 重新标记重复，刚导入的沉底显示「已在本地」
-        Task { if let scanned = try? await store.scanWebsite(urlString: urlText) { self.result = scanned } }
+        Task { if let scanned = try? await store.scanWebsite(urlString: urlText) { result = scanned } }
     }
 }
