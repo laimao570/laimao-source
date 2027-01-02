@@ -5,7 +5,9 @@ import UIKit
 struct SourcesView: View {
     @EnvironmentObject private var store: AppStore
     @State private var showAdd = false
+    @State private var unlockSource: SourceSubscription? = nil
     @State private var showManual = false
+    @State private var showWebsiteImport = false
     @State private var draggingId: String? = nil
     @State private var dragOffsetY: CGFloat = 0
     /// 1.1.4：堆叠展开看全局——下滑自动展开全部卡片，回顶部收起堆叠
@@ -47,6 +49,19 @@ struct SourcesView: View {
                         .foregroundColor(.white)
                         .frame(maxWidth: .infinity, minHeight: 52)
                         .glassSurface(cornerRadius: 16, tint: .brand, interactive: true)
+                    }
+
+                    Button { showWebsiteImport = true } label: {
+                        HStack {
+                            Image(systemName: "wand.and.stars")
+                            Text("输入网站自动导入").fontWeight(.semibold)
+                            Spacer()
+                            Text("如 cocoios.com").foregroundColor(.secondary)
+                        }
+                        .foregroundColor(.brand)
+                        .frame(maxWidth: .infinity, minHeight: 52)
+                        .padding(.horizontal, 14)
+                        .glassSurface(cornerRadius: 16, interactive: true)
                     }
 
                     Button { showManual = true } label: {
@@ -183,8 +198,16 @@ struct SourcesView: View {
                 AddSourceView()
                     .environmentObject(store)
             }
+            .sheet(isPresented: $showWebsiteImport) {
+                WebsiteImportView()
+                    .environmentObject(store)
+            }
             .sheet(isPresented: $showManual) {
                 ManualAppFormView()
+                    .environmentObject(store)
+            }
+            .sheet(item: $unlockSource) { source in
+                UnlockSourceView(sourceId: source.id)
                     .environmentObject(store)
             }
         }
@@ -200,6 +223,9 @@ struct SourcesView: View {
                             .font(.headline)
                             .lineLimit(1)
                         if source.isPreset { OriginTag(text: "预置") }
+                        if source.showUnlock {
+                            OriginTag(text: source.isUnlocked == true ? "已解锁" : "待解锁")
+                        }
                     }
                     Text(source.url)
                         .font(.caption)
@@ -249,6 +275,13 @@ struct SourcesView: View {
                     Task { await store.refreshSource(id: source.id) }
                 }
                 .font(.subheadline)
+                if source.showUnlock {
+                    Button(source.isUnlocked == true ? "解锁码" : "解锁") {
+                        unlockSource = source
+                    }
+                    .font(.subheadline)
+                    .fontWeight(.semibold)
+                }
                 Spacer()
                 Toggle("", isOn: Binding(
                     get: { source.enabled },
@@ -331,6 +364,7 @@ struct SourceDetailView: View {
     /// 分类过滤结果（后台算好缓存，滑动时不重复过滤两万条）
     @State private var filteredApps: [CatalogApp] = []
     @State private var categoryCounts: [CategoryFilter: Int] = [:]
+    @State private var showUnlock = false
 
     private var source: SourceSubscription? {
         store.sources.first(where: { $0.id == sourceId })
@@ -340,6 +374,22 @@ struct SourceDetailView: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 12) {
                 if let source {
+                    if source.showUnlock, source.isUnlocked != true {
+                        HStack(spacing: 10) {
+                            Image(systemName: "lock.fill").foregroundColor(.orange)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("这个源有 \(source.lockedAppCount) 个加锁应用")
+                                    .font(.subheadline).fontWeight(.semibold)
+                                Text("填解锁码兑换后才能下载，码只存本机。")
+                                    .font(.caption).foregroundColor(.secondary)
+                            }
+                            Spacer()
+                            Button("填解锁码") { showUnlock = true }
+                                .font(.subheadline).fontWeight(.semibold)
+                        }
+                        .padding(12)
+                        .glassSurface(cornerRadius: 16)
+                    }
                     if source.apps.isEmpty {
                         EmptyHint(
                             icon: "tray",
@@ -356,7 +406,7 @@ struct SourceDetailView: View {
                         }
                         ForEach(Array((filteredApps.isEmpty && category == .all ? source.apps : filteredApps).prefix(visibleCount))) { app in
                             NavigationLink(value: app) {
-                                AppRow(app: app, trailingText: "获取").equatable()
+                                AppRow(app: app, trailingText: app.locked && source.isUnlocked != true ? "🔒 获取" : "获取").equatable()
                             }
                             .buttonStyle(.plain)
                         }
@@ -379,6 +429,9 @@ struct SourceDetailView: View {
         .navigationTitle(source?.name ?? "软件源")
         .navigationBarTitleDisplayMode(.inline)
         .refreshable { await store.refreshSource(id: sourceId) }
+        .sheet(isPresented: $showUnlock) {
+            UnlockSourceView(sourceId: sourceId).environmentObject(store)
+        }
         .onAppear { store.floatingBarHiddenCount += 1 }
         .onDisappear { store.floatingBarHiddenCount = max(0, store.floatingBarHiddenCount - 1) }
         .task(id: category.rawValue + "|" + String(source?.apps.count ?? 0)) {
@@ -412,6 +465,8 @@ struct AddSourceView: View {
     @EnvironmentObject private var store: AppStore
     @Environment(\.dismiss) private var dismiss
     @State private var urlText = ""
+    @State private var unlockCode = ""
+    @State private var showCode = false
     @State private var errorText: String?
     @State private var isAdding = false
 
@@ -430,6 +485,34 @@ struct AddSourceView: View {
                     }
                 } footer: {
                     Text("支持 AltSource / TeleStore / Polaris JSON 三种格式。添加时会先拉取解析，成功才订阅；填错链接会明确报错，不影响已有源。")
+                }
+                Section {
+                    HStack {
+                        if showCode {
+                            TextField("解锁码（可选）", text: $unlockCode)
+                                .autocorrectionDisabled()
+                                .textInputAutocapitalization(.never)
+                        } else {
+                            SecureField("解锁码（可选）", text: $unlockCode)
+                                .autocorrectionDisabled()
+                                .textInputAutocapitalization(.never)
+                        }
+                        Button {
+                            showCode.toggle()
+                        } label: {
+                            Image(systemName: showCode ? "eye.slash" : "eye")
+                        }
+                        .accessibilityLabel(showCode ? "隐藏解锁码" : "显示解锁码")
+                    }
+                    Button("粘贴剪贴板解锁码") {
+                        if let text = UIPasteboard.general.string {
+                            unlockCode = text.trimmingCharacters(in: .whitespacesAndNewlines)
+                        }
+                    }
+                } header: {
+                    Text("解锁码")
+                } footer: {
+                    Text("源需要解锁时填这里，添加时自动兑换。解锁码只存本机钥匙串，不上传、不进导出备份；没有就留空，之后也能在源卡片补填。")
                 }
                 if let errorText {
                     Section {
@@ -461,7 +544,7 @@ struct AddSourceView: View {
         isAdding = true
         errorText = nil
         Task {
-            let error = await store.addSource(urlString: urlText)
+            let error = await store.addSource(urlString: urlText, unlockCode: unlockCode)
             isAdding = false
             if let error {
                 errorText = error
@@ -514,5 +597,259 @@ struct ManualAppFormView: View {
                 }
             }
         }
+    }
+}
+
+
+/// 补填/更换解锁码：兑换成功标记已解锁并重拉；可清码；UDID 可手填兜底
+struct UnlockSourceView: View {
+    @EnvironmentObject private var store: AppStore
+    @Environment(\.dismiss) private var dismiss
+    var sourceId: String
+    @State private var code = ""
+    @State private var showCode = false
+    @State private var udidText = DeviceUDID.manual
+    @State private var message: String?
+    @State private var isWorking = false
+
+    private var source: SourceSubscription? {
+        store.sources.first(where: { $0.id == sourceId })
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    if let source {
+                        LabeledContent("软件源", value: source.name)
+                        LabeledContent("状态", value: source.isUnlocked == true ? "已解锁" : "待解锁")
+                        if source.lockedAppCount > 0 {
+                            LabeledContent("加锁应用", value: "\(source.lockedAppCount) 个")
+                        }
+                        if let payURL = source.payURL, let url = URL(string: payURL) {
+                            Link("去源站购买/获取解锁码", destination: url)
+                        }
+                    }
+                }
+                Section {
+                    HStack {
+                        if showCode {
+                            TextField("输入解锁码", text: $code)
+                                .autocorrectionDisabled()
+                                .textInputAutocapitalization(.never)
+                        } else {
+                            SecureField("输入解锁码", text: $code)
+                                .autocorrectionDisabled()
+                                .textInputAutocapitalization(.never)
+                        }
+                        Button {
+                            showCode.toggle()
+                        } label: {
+                            Image(systemName: showCode ? "eye.slash" : "eye")
+                        }
+                        .accessibilityLabel(showCode ? "隐藏解锁码" : "显示解锁码")
+                    }
+                    Button("粘贴剪贴板解锁码") {
+                        if let text = UIPasteboard.general.string {
+                            code = text.trimmingCharacters(in: .whitespacesAndNewlines)
+                        }
+                    }
+                } header: {
+                    Text("解锁码")
+                } footer: {
+                    Text(store.hasUnlockCode(id: sourceId)
+                         ? "本机已存有解锁码（不显示明文），输入新码可更换；解锁码只存钥匙串，不上传、不进导出备份。"
+                         : "解锁码只存本机钥匙串，不上传、不进导出备份。兑换按本机 UDID 绑定，换设备需重新兑换。")
+                }
+                Section {
+                    TextField("设备 UDID（可选）", text: $udidText)
+                        .autocorrectionDisabled()
+                        .textInputAutocapitalization(.never)
+                        .font(.footnote)
+                } header: {
+                    Text("设备 UDID")
+                } footer: {
+                    Text(DeviceUDID.isRealUDID && udidText.isEmpty
+                         ? "已自动获取本机 UDID，兑换时自动带上；一般不用填。"
+                         : "兑换失败且提示 UDID 问题时，把你的 UDID 粘贴到这里再兑换。")
+                }
+                if let message {
+                    Section {
+                        Text(message)
+                            .font(.subheadline)
+                            .foregroundColor(message.contains("成功") ? .green : .red)
+                    }
+                }
+                if store.hasUnlockCode(id: sourceId) {
+                    Section {
+                        Button("清除本机解锁码", role: .destructive) {
+                            Task {
+                                _ = await store.setUnlockCode(id: sourceId, code: "")
+                                message = "已清除本机解锁码"
+                            }
+                        }
+                    }
+                }
+            }
+            .navigationTitle("源解锁")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("取消") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    if isWorking {
+                        ProgressView()
+                    } else {
+                        Button("兑换解锁") { redeem() }
+                            .disabled(code.trimmingCharacters(in: .whitespaces).isEmpty)
+                    }
+                }
+            }
+        }
+    }
+
+    private func redeem() {
+        isWorking = true
+        message = nil
+        DeviceUDID.manual = udidText
+        Task {
+            let error = await store.setUnlockCode(id: sourceId, code: code)
+            isWorking = false
+            if let error {
+                message = error
+            } else {
+                message = "解锁成功"
+                try? await Task.sleep(nanoseconds: 600_000_000)
+                dismiss()
+            }
+        }
+    }
+}
+
+/// 网站自动导入：输网址 → 自动识别 → 预览勾选 → 导入本地
+struct WebsiteImportView: View {
+    @EnvironmentObject private var store: AppStore
+    @Environment(\.dismiss) private var dismiss
+    @State private var urlText = ""
+    @State private var isScanning = false
+    @State private var errorText: String?
+    @State private var result: WebsiteScanResult?
+    @State private var selected: Set<String> = []
+    @State private var importedMessage: String?
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    TextField("cocoios.com 或 https://…", text: $urlText)
+                        .keyboardType(.URL)
+                        .autocorrectionDisabled()
+                        .textInputAutocapitalization(.never)
+                    Button("粘贴剪贴板网址") {
+                        if let text = UIPasteboard.general.string {
+                            urlText = text.trimmingCharacters(in: .whitespacesAndNewlines)
+                        }
+                    }
+                    Button {
+                        scan()
+                    } label: {
+                        HStack {
+                            if isScanning { ProgressView() }
+                            Text(isScanning ? "识别中…" : "识别并预览")
+                                .fontWeight(.semibold)
+                        }
+                    }
+                    .disabled(isScanning || urlText.trimmingCharacters(in: .whitespaces).isEmpty)
+                } header: {
+                    Text("应用网站")
+                } footer: {
+                    Text("自动识别软件源 JSON、网站应用清单（如 Coco 的 apps.json）和页面里的 IPA 链接；解析名称、版本、图标和下载链接，勾选后导入本地。网盘分享页没有直链，会标注出来且默认不勾选。")
+                }
+                if let errorText {
+                    Section { Text(errorText).foregroundColor(.red).font(.subheadline) }
+                }
+                if let importedMessage {
+                    Section { Text(importedMessage).foregroundColor(.green).font(.subheadline) }
+                }
+                if let result {
+                    Section {
+                        HStack {
+                            Button("全选直链") {
+                                selected = Set(result.candidates.filter { $0.defaultSelected }.map { $0.id })
+                            }
+                            Spacer()
+                            Button("清空") { selected = [] }
+                        }
+                        .font(.subheadline)
+                    } header: {
+                        Text("\(result.siteName) · \(result.formatLabel)：共 \(result.candidates.count) 个，直链 \(result.directCount)，网盘页 \(result.netdiskCount)，已重复 \(result.duplicateCount)")
+                    }
+                    ForEach(result.candidates) { candidate in
+                        Button {
+                            if selected.contains(candidate.id) { selected.remove(candidate.id) }
+                            else { selected.insert(candidate.id) }
+                        } label: {
+                            HStack(spacing: 12) {
+                                Image(systemName: selected.contains(candidate.id)
+                                      ? "checkmark.circle.fill" : "circle")
+                                    .foregroundColor(selected.contains(candidate.id) ? .brand : .secondary)
+                                AppIconView(urlString: candidate.app.iconUrl,
+                                            name: candidate.app.name, size: 42)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(candidate.app.name).font(.headline).lineLimit(1)
+                                    Text([candidate.app.version.map { "v\($0)" },
+                                          candidate.app.summary].compactMap { $0 }.joined(separator: " · "))
+                                        .font(.caption).foregroundColor(.secondary).lineLimit(1)
+                                }
+                                Spacer()
+                                OriginTag(text: candidate.isDuplicate ? "已在本地" : candidate.kind.rawValue)
+                            }
+                        }
+                        .buttonStyle(.plain)
+                        .opacity(candidate.isDuplicate ? 0.45 : 1)
+                    }
+                }
+            }
+            .navigationTitle("网站自动导入")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("关闭") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("导入 \(selected.count) 个") { importSelected() }
+                        .disabled(selected.isEmpty)
+                }
+            }
+        }
+    }
+
+    private func scan() {
+        isScanning = true
+        errorText = nil
+        importedMessage = nil
+        Task {
+            do {
+                let scanned = try await store.scanWebsite(urlString: urlText)
+                result = scanned
+                selected = Set(scanned.candidates.filter { $0.defaultSelected }.map { $0.id })
+            } catch {
+                errorText = Network.chineseMessage(for: error)
+                result = nil
+                selected = []
+            }
+            isScanning = false
+        }
+    }
+
+    private func importSelected() {
+        guard let result else { return }
+        let apps = result.candidates.filter { selected.contains($0.id) }.map { $0.app }
+        let added = store.importWebsiteApps(apps)
+        importedMessage = "已导入 \(added) 个到本地，发现和搜索里可见；重复的已自动跳过。"
+        selected = []
+        // 重新标记重复，刚导入的沉底显示「已在本地」
+        Task { if let scanned = try? await store.scanWebsite(urlString: urlText) { result = scanned } }
     }
 }

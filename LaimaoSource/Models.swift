@@ -55,6 +55,9 @@ struct CatalogApp: Codable, Hashable, Identifiable {
     var featured: Bool
     var versionNotes: String?
     var versions: [AppVersionEntry]
+    /// 源内加锁条目（isNeedlock/lock）：未解锁时下载可能被源站拦
+    var isLocked: Bool?
+    var locked: Bool { isLocked == true }
 
     init(
         name: String,
@@ -75,7 +78,8 @@ struct CatalogApp: Codable, Hashable, Identifiable {
         sourceUrl: String? = nil,
         featured: Bool = false,
         versionNotes: String? = nil,
-        versions: [AppVersionEntry] = []
+        versions: [AppVersionEntry] = [],
+        isLocked: Bool? = nil
     ) {
         self.name = name
         self.bundleId = bundleId
@@ -96,6 +100,7 @@ struct CatalogApp: Codable, Hashable, Identifiable {
         self.featured = featured
         self.versionNotes = versionNotes
         self.versions = versions
+        self.isLocked = isLocked
         if let bundleId, !bundleId.isEmpty {
             self.id = "bundle:" + bundleId.lowercased()
         } else if let repo, !repo.isEmpty {
@@ -253,6 +258,15 @@ struct SourceSubscription: Codable, Hashable, Identifiable {
     var lastError: String?
     var etag: String?
     var apps: [CatalogApp]
+    /// 解锁信息（源 JSON news/top-level 解析；解锁码本身只存钥匙串，不进此结构/导出）
+    var unlockURL: String?
+    var payURL: String?
+    var unlockKey: String?
+    var needsUnlock: Bool?
+    var isUnlocked: Bool?
+    var unlockedAt: Date?
+    var lockedAppCount: Int { apps.filter { $0.locked }.count }
+    var showUnlock: Bool { needsUnlock == true || lockedAppCount > 0 }
 }
 
 /// 收藏即追更：记下收藏/已更时的版本，打开 App 自动核对。

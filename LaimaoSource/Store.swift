@@ -489,12 +489,21 @@ final class AppStore: ObservableObject {
             return
         }
         do {
+            // 1.1.5：有解锁码的源带码拉取（header + query 双通道兼容不同源站）
+            let unlockCode = UnlockKeychain.code(forSourceUrl: source.url)
+            let fetchURL = (unlockCode != nil || source.showUnlock)
+                ? Network.urlWithUnlock(url, code: unlockCode, udid: DeviceUDID.current())
+                : url
+            var headers: [String: String] = [:]
+            if let unlockCode { headers["X-Unlock-Code"] = unlockCode }
+            let udid = DeviceUDID.current()
+            if !udid.isEmpty { headers["X-UDID"] = udid }
             // 1.1.3：大源超时放宽 60 秒；超时/断网自动重试一次；缓存先显示不清空
             var result: FetchResult
             do {
-                result = try await Network.fetch(url: url, etag: source.etag, timeout: 60)
+                result = try await Network.fetch(url: fetchURL, etag: source.etag, timeout: 60, headers: headers)
             } catch let e as URLError where e.code == .timedOut || e.code == .networkConnectionLost {
-                result = try await Network.fetch(url: url, etag: source.etag, timeout: 60)
+                result = try await Network.fetch(url: fetchURL, etag: source.etag, timeout: 60, headers: headers)
             }
             source.lastCheckedAt = Date()
             source.latencyMs = result.latencyMs
@@ -509,6 +518,10 @@ final class AppStore: ObservableObject {
                 }.value
                 if let name = parsed.name, !name.isEmpty { source.name = name }
                 if let icon = parsed.iconUrl { source.iconUrl = icon }
+                source.unlockURL = parsed.unlockURL ?? source.unlockURL
+                source.payURL = parsed.payURL ?? source.payURL
+                source.unlockKey = parsed.unlockKey ?? source.unlockKey
+                source.needsUnlock = parsed.needsUnlock
                 let sourceName = source.name
                 source.apps = parsed.apps.map { app in
                     var copy = app
@@ -531,6 +544,73 @@ final class AppStore: ObservableObject {
         }
         recomputeDerived()
         persistSources()
+        // 有解锁码但还没兑换成功：自动兑换一次（成功后重拉拿解锁版列表）
+        if source.showUnlock, source.isUnlocked != true,
+           UnlockKeychain.code(forSourceUrl: source.url) != nil, source.unlockURL != nil {
+            _ = await redeemSource(id: id, refetch: true)
+        }
+    }
+
+    /// 兑换解锁：把本机存的解锁码 + UDID 发给源站授权接口，成功标记已解锁。
+    /// 返回 nil 成功，否则中文错误。refetch=true 时成功后重拉源列表。
+    @discardableResult
+    func redeemSource(id: String, refetch: Bool) async -> String? {
+        guard let index = sources.firstIndex(where: { $0.id == id }) else { return "源不存在" }
+        var source = sources[index]
+        guard let code = UnlockKeychain.code(forSourceUrl: source.url), !code.isEmpty else {
+            return "还没填解锁码"
+        }
+        guard let unlockURL = source.unlockURL, !unlockURL.isEmpty else {
+            // 源站没给授权接口：码已随拉取带上（query/header），按已填码处理
+            source.isUnlocked = true
+            source.unlockedAt = Date()
+            sources[index] = source
+            persistSources()
+            if refetch { await refreshSource(id: id) }
+            return nil
+        }
+        do {
+            let result = try await Network.redeemUnlock(
+                unlockURL: unlockURL, code: code,
+                udid: DeviceUDID.current(), key: source.unlockKey)
+            guard result.ok else {
+                source.isUnlocked = false
+                source.lastError = result.message
+                    + (DeviceUDID.isRealUDID ? "" : "（本机没拿到真 UDID，可在解锁页手填 UDID 再试）")
+                if let current = sources.firstIndex(where: { $0.id == id }) { sources[current] = source }
+                persistSources()
+                return source.lastError
+            }
+            source.isUnlocked = true
+            source.unlockedAt = Date()
+            source.lastError = nil
+            if let current = sources.firstIndex(where: { $0.id == id }) { sources[current] = source }
+            persistSources()
+            if refetch { await refreshSource(id: id) }
+            return nil
+        } catch {
+            return "兑换失败：\(Network.chineseMessage(for: error))"
+        }
+    }
+
+    /// 补填/更换/清除解锁码（只存钥匙串），填了立刻兑换+重拉
+    func setUnlockCode(id: String, code: String) async -> String? {
+        guard sources.contains(where: { $0.id == id }) else { return "源不存在" }
+        let cleaned = code.trimmingCharacters(in: .whitespacesAndNewlines)
+        UnlockKeychain.setCode(cleaned.isEmpty ? nil : cleaned, forSourceUrl: id)
+        if cleaned.isEmpty {
+            if let index = sources.firstIndex(where: { $0.id == id }) {
+                sources[index].isUnlocked = false
+                sources[index].unlockedAt = nil
+                persistSources()
+            }
+            return nil
+        }
+        return await redeemSource(id: id, refetch: true)
+    }
+
+    func hasUnlockCode(id: String) -> Bool {
+        UnlockKeychain.code(forSourceUrl: id) != nil
     }
 
     // MARK: - App 内检测更新（查源里自己的条目）
@@ -638,7 +718,7 @@ final class AppStore: ObservableObject {
     // MARK: - 软件源管理
 
     /// 添加源：先拉取解析成功才入库；返回 nil 表示成功，否则是错误文案。
-    func addSource(urlString: String) async -> String? {
+    func addSource(urlString: String, unlockCode: String = "") async -> String? {
         let trimmed = urlString.trimmingCharacters(in: .whitespacesAndNewlines)
         guard let url = URL(string: trimmed), let scheme = url.scheme,
               scheme == "http" || scheme == "https" else {
@@ -647,8 +727,15 @@ final class AppStore: ObservableObject {
         if sources.contains(where: { $0.url == trimmed }) {
             return "这个源已经订阅过了"
         }
+        let cleanedCode = unlockCode.trimmingCharacters(in: .whitespacesAndNewlines)
         do {
-            let result = try await Network.fetch(url: url)
+            let fetchURL = cleanedCode.isEmpty ? url
+                : Network.urlWithUnlock(url, code: cleanedCode, udid: DeviceUDID.current())
+            var headers: [String: String] = [:]
+            if !cleanedCode.isEmpty { headers["X-Unlock-Code"] = cleanedCode }
+            let udid = DeviceUDID.current()
+            if !udid.isEmpty { headers["X-UDID"] = udid }
+            let result = try await Network.fetch(url: fetchURL, headers: headers)
             let data = result.data
             let parsed = try await Task.detached(priority: .userInitiated) {
                 try Network.parseSource(data: data, sourceUrl: trimmed)
@@ -659,7 +746,7 @@ final class AppStore: ObservableObject {
                 if copy.sourceName == nil { copy.sourceName = name }
                 return copy
             }
-            sources.append(SourceSubscription(
+            var subscription = SourceSubscription(
                 name: name,
                 url: trimmed,
                 iconUrl: parsed.iconUrl,
@@ -671,16 +758,33 @@ final class AppStore: ObservableObject {
                 lastError: nil,
                 etag: result.etag,
                 apps: apps
-            ))
+            )
+            subscription.unlockURL = parsed.unlockURL
+            subscription.payURL = parsed.payURL
+            subscription.unlockKey = parsed.unlockKey
+            subscription.needsUnlock = parsed.needsUnlock
+            sources.append(subscription)
+            if !cleanedCode.isEmpty {
+                UnlockKeychain.setCode(cleanedCode, forSourceUrl: trimmed)
+            }
             recomputeDerived()
             persistSources()
+            // 加锁源填了码立刻兑换；兑换失败源也保留，卡片上可补填/重试
+            if parsed.needsUnlock, !cleanedCode.isEmpty {
+                if let error = await redeemSource(id: trimmed, refetch: true) {
+                    return "源已添加，但解锁没成功：\(error)。可在源卡片点「解锁」补填重试"
+                }
+            }
             return nil
         } catch {
-            return "添加失败：\(Network.chineseMessage(for: error))"
+            let hint = cleanedCode.isEmpty
+                ? "。如果这个源需要解锁码，在下面填上解锁码再添加" : ""
+            return "添加失败：\(Network.chineseMessage(for: error))\(hint)"
         }
     }
 
     func removeSource(id: String) {
+        UnlockKeychain.setCode(nil, forSourceUrl: id)
         sources.removeAll { $0.id == id } // 1.1.3：预置源也可删
         recomputeDerived()
         persistSources()
@@ -883,6 +987,38 @@ final class AppStore: ObservableObject {
         manualApps.removeAll { $0.id == app.id }
         manualApps.insert(app, at: 0)
         persistManualApps(); recomputeDerived()
+    }
+
+    // MARK: - 网站自动导入（1.1.5）
+
+    /// 本地已有去重键：双目录 + 已订阅源 + 手动/网站导入池
+    var existingDedupKeys: Set<String> {
+        var keys = Set<String>()
+        for app in mergedCatalogCache + manualApps + sources.flatMap({ $0.apps }) {
+            keys.formUnion(app.dedupKeys)
+            if let url = app.downloadUrl { keys.insert("url:" + url) }
+        }
+        return keys
+    }
+
+    func scanWebsite(urlString: String) async throws -> WebsiteScanResult {
+        try await WebsiteImporter.scan(urlString: urlString, existingKeys: existingDedupKeys)
+    }
+
+    /// 勾选导入到本地池（标「网站导入·域名」），返回实际新增数（去重后）
+    @discardableResult
+    func importWebsiteApps(_ apps: [CatalogApp]) -> Int {
+        var seen = existingDedupKeys
+        var added = 0
+        for app in apps {
+            let keys = app.dedupKeys + ["url:" + (app.downloadUrl ?? "")]
+            if keys.contains(where: { seen.contains($0) }) { continue }
+            seen.formUnion(keys)
+            manualApps.insert(app, at: 0)
+            added += 1
+        }
+        if added > 0 { persistManualApps(); recomputeDerived() }
+        return added
     }
 
     func removeManualApp(id: String) {

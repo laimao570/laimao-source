@@ -1,4 +1,5 @@
 import Foundation
+import CryptoKit
 
 enum NetError: LocalizedError {
     case badURL(String)
@@ -61,7 +62,7 @@ enum Network {
         return s.isEmpty ? nil : s
     }
 
-    static func fetch(url: URL, etag: String? = nil, token: String? = nil, timeout: TimeInterval = 20) async throws -> FetchResult {
+    static func fetch(url: URL, etag: String? = nil, token: String? = nil, timeout: TimeInterval = 20, headers: [String: String] = [:]) async throws -> FetchResult {
         var request = URLRequest(url: url)
         request.timeoutInterval = timeout // 1.1.3：大源（如 N1 12.7MB）手机慢网 20 秒不够，源拉取放宽 60 秒
         request.setValue("LaimaoSource/\(AppConfig.version) (iOS)", forHTTPHeaderField: "User-Agent")
@@ -76,6 +77,9 @@ enum Network {
         }
         if let token = sanitizeToken(token), url.host == "api.github.com" {
             request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+        }
+        for (field, value) in headers where !value.isEmpty {
+            request.setValue(value, forHTTPHeaderField: field)
         }
         let start = Date()
         let (data, response) = try await URLSession.shared.data(for: request)
@@ -344,6 +348,78 @@ enum Network {
         var name: String?
         var iconUrl: String?
         var apps: [CatalogApp]
+        var unlockURL: String?
+        var payURL: String?
+        var unlockKey: String?
+        var needsUnlock: Bool = false
+    }
+
+    /// 容错布尔：1/0、"1"/"0"、true/false 都认（加锁字段各源写法不一）
+    static func boolField(_ d: [String: Any], _ keys: [String]) -> Bool? {
+        for key in keys {
+            if let b = d[key] as? Bool { return b }
+            if let n = d[key] as? NSNumber { return n.intValue != 0 }
+            if let s = d[key] as? String {
+                if ["1", "true", "yes"].contains(s.lowercased()) { return true }
+                if ["0", "false", "no", ""].contains(s.lowercased()) { return false }
+            }
+        }
+        return nil
+    }
+
+    /// 给源链接拼解锁参数（保留已有 query，同名参数覆盖不重复）
+    static func urlWithUnlock(_ url: URL, code: String?, udid: String?) -> URL {
+        guard var c = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return url }
+        var items = (c.queryItems ?? []).filter { !["code", "unlock", "unlockCode", "udid"].contains($0.name) }
+        if let code, !code.isEmpty { items.append(URLQueryItem(name: "code", value: code)) }
+        if let udid, !udid.isEmpty { items.append(URLQueryItem(name: "udid", value: udid)) }
+        c.queryItems = items.isEmpty ? nil : items
+        return c.url ?? url
+    }
+
+    /// 向源站授权接口兑换解锁码（全能签/LC 同族协议）：
+    /// POST 表单 udid + code 到源 JSON 里 news.url/unlockURL；
+    /// 成功返回 {"data": md5(key+udid), "msg": "解锁成功"}，本地验 data 才算真解锁。
+    /// 无 key 的源退化为看 msg/状态码。POST 被拒(405)时改 GET query 再试一次。
+    static func redeemUnlock(unlockURL: String, code: String, udid: String, key: String?) async throws -> (ok: Bool, message: String) {
+        guard let base = URL(string: unlockURL) else { throw NetError.badURL(unlockURL) }
+        func attempt(method: String) async throws -> (Int, Data) {
+            var url = base
+            var request: URLRequest
+            if method == "GET" {
+                url = urlWithUnlock(base, code: code, udid: udid)
+                request = URLRequest(url: url)
+            } else {
+                request = URLRequest(url: url)
+                request.httpMethod = "POST"
+                request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
+                let body = "udid=\(udid.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? udid)"
+                    + "&code=\(code.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? code)"
+                request.httpBody = Data(body.utf8)
+            }
+            request.timeoutInterval = 20
+            request.setValue("LaimaoSource/\(AppConfig.version) (iOS)", forHTTPHeaderField: "User-Agent")
+            let (data, response) = try await URLSession.shared.data(for: request)
+            return ((response as? HTTPURLResponse)?.statusCode ?? 0, data)
+        }
+        var (status, data) = try await attempt(method: "POST")
+        if status == 405 || status == 404 { (status, data) = try await attempt(method: "GET") }
+        let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
+        let msg = json.flatMap { str($0, ["msg", "message", "error"]) } ?? ""
+        let dataField = json.flatMap { str($0, ["data", "token", "sign"]) } ?? ""
+        if let key, !key.isEmpty {
+            let expect = Insecure.MD5.hash(data: Data((key + udid).utf8))
+                .map { String(format: "%02x", $0) }.joined()
+            if dataField.lowercased() == expect {
+                return (true, msg.isEmpty ? "解锁成功" : msg)
+            }
+            return (false, msg.isEmpty ? "解锁失败，检查解锁码是否正确" : msg)
+        }
+        let codeField = json.flatMap { int($0, ["code", "status"]) }
+        let ok = (200..<300).contains(status)
+            && (msg.contains("成功") || codeField == 0 || codeField == 200 || !dataField.isEmpty)
+            && !msg.contains("不存在") && !msg.contains("失败") && !msg.contains("错误")
+        return (ok, msg.isEmpty ? (ok ? "解锁成功" : "解锁失败（HTTP \(status)）") : msg)
     }
 
     /// 三种格式统一容错：
@@ -354,12 +430,29 @@ enum Network {
         let json = try JSONSerialization.jsonObject(with: data)
         var sourceName: String?
         var sourceIcon: String?
+        var unlockURL: String?
+        var payURL: String?
+        var unlockKey: String?
+        var needsUnlock = false
         let items: [Any]
         if let arr = array(json) {
             items = arr
         } else if let d = dict(json) {
             sourceName = str(d, ["name", "title", "sourceName"])
             sourceIcon = str(d, ["sourceicon", "sourceIcon", "source_icon"]) ?? iconField(d)
+            // 解锁配置：news 对象（全能签/LC 同族）/ news 数组首条 / 顶层字段，三种都认
+            let newsDict = dict(d["news"]) ?? array(d["news"])?.first.flatMap { dict($0) }
+            for holder in [newsDict, d].compactMap({ $0 }) {
+                if unlockURL == nil { unlockURL = str(holder, ["unlockURL", "unlockUrl", "unlock_url", "authURL", "authUrl"]) }
+                if payURL == nil { payURL = str(holder, ["payURL", "payUrl", "pay_url", "pay"]) }
+                if unlockKey == nil { unlockKey = str(holder, ["key", "unlockKey"]) }
+                if boolField(holder, ["isUnlock", "needUnlock", "needsUnlock", "isNeedUnlock"]) == true { needsUnlock = true }
+            }
+            // news.url 只在带 isUnlock/key 时才是授权接口，避免误认公告链接
+            if unlockURL == nil, let newsDict, needsUnlock || unlockKey != nil {
+                unlockURL = str(newsDict, ["url"])
+            }
+            if sourceName == nil, let newsDict { sourceName = str(newsDict, ["title", "name"]) }
             items = array(d["apps"]) ?? array(d["items"]) ?? array(d["data"]) ?? array(d["list"]) ?? []
         } else {
             throw NetError.parse("源内容不是 JSON 对象或数组")
@@ -401,7 +494,8 @@ enum Network {
                 sourceName: sourceName,
                 sourceUrl: sourceUrl,
                 versionNotes: intro.notes,
-                versions: versions
+                versions: versions,
+                isLocked: boolField(d, ["isNeedlock", "isNeedLock", "needLock", "lock", "isLocked", "locked"])
             )
             apps.append(app)
         }
@@ -432,7 +526,11 @@ enum Network {
             apps[index].iconUrl = resolveRelative(apps[index].iconUrl, base: sourceUrl)
             apps[index].downloadUrl = resolveRelative(apps[index].downloadUrl, base: sourceUrl)
         }
-        return ParsedSource(name: sourceName, iconUrl: resolveRelative(sourceIcon, base: sourceUrl), apps: apps)
+        if apps.contains(where: { $0.locked }) { needsUnlock = true }
+        return ParsedSource(name: sourceName, iconUrl: resolveRelative(sourceIcon, base: sourceUrl), apps: apps,
+                            unlockURL: resolveRelative(unlockURL, base: sourceUrl),
+                            payURL: resolveRelative(payURL, base: sourceUrl),
+                            unlockKey: unlockKey, needsUnlock: needsUnlock)
     }
 
     /// 相对链接按源地址补全（大源里图标/下载常是相对路径）

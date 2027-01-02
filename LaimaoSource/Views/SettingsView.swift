@@ -39,7 +39,7 @@ struct SettingsView: View {
             ) { result in
                 switch result {
                 case .success:
-                    message = "备份已导出（不含 GitHub Token）"
+                    message = "备份已导出（不含 GitHub Token 和解锁码）"
                 case .failure(let error):
                     message = "导出失败，检查存储空间后重试"
                 }
@@ -183,7 +183,7 @@ struct SettingsView: View {
         } header: {
             Text("数据")
         } footer: {
-            Text("备份含订阅源、收藏与设置，不含 GitHub Token。导入会覆盖当前订阅与收藏。")
+            Text("备份含订阅源、收藏与设置，不含 GitHub Token 和软件源解锁码（解锁码只存本机钥匙串，换机需重新填）。导入会覆盖当前订阅与收藏。")
         }
     }
 

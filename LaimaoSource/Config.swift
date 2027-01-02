@@ -32,17 +32,16 @@ enum AppConfig {
 
     static let appName = "赖猫软件源"
     static let slogan = "赖猫自用软件源"
-    static let version = "1.1.4"
-    static let build = "15"
+    static let version = "1.1.5"
+    static let build = "16"
     /// 本 App 自己的 bundleId，更新检测在源里按它找自己的条目
     static let bundleId = "com.laimao570.source"
     /// 本版更新公告（软件内弹窗+设置里可看，发版时随版本号一起改）
     static let releaseNotes = """
     新增
-    · 软件内更新公告：新版弹窗看更新内容，可关闭不再提醒，设置里随时可看
-    优化
-    · 软件源卡下滑展开看全局，全部卡片完整显示，滑回顶部收起堆叠
-    · 卡片过渡弹簧动画，按下缩放回弹，长按拖动排序保留
+    · 软件源解锁码：添加源时可填解锁码，已添加的源也能补填兑换
+    · 加锁源显示待解锁/已解锁状态，解锁码只存本机钥匙串
+    · 网站自动导入：输入应用网站网址，自动识别清单并勾选导入本地
     """
 
     /// 当前安装版本（以包内 Info.plist 为准，读不到时用上面的常量）
