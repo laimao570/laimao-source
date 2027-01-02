@@ -6137,6 +6137,38 @@
       "summary": "开发者智能助手，联网检索与本机工具箱，自带密钥",
       "updatedAt": "2027-01-02",
       "version": "1.0.0"
+    },
+    {
+      "bundleId": null,
+      "category": "工具",
+      "collectedAt": "2027-01-02",
+      "downloadUrl": "https://github.com/s1150574460-hue/VaultPass/releases/download/v2.6.1/VaultPass-v2.6.1-ios-unsigned.ipa",
+      "featured": false,
+      "iconUrl": "https://raw.githubusercontent.com/s1150574460-hue/VaultPass/main/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_1024.png",
+      "minOS": null,
+      "name": "VaultPass",
+      "repo": "s1150574460-hue/VaultPass",
+      "sizeBytes": 13320447,
+      "stars": 0,
+      "summary": "Offline-first, zero-knowledge cross-platform password manager built with Flutter",
+      "updatedAt": "2027-01-02",
+      "version": "2.6.1"
+    },
+    {
+      "bundleId": null,
+      "category": "社交",
+      "collectedAt": "2027-01-02",
+      "downloadUrl": "https://github.com/rhshakib94/RH-Download-Manager-iOS/releases/download/build-19-1/RH-Download-Manager-unsigned.ipa",
+      "featured": false,
+      "iconUrl": "https://raw.githubusercontent.com/rhshakib94/RH-Download-Manager-iOS/main/RHDM/Assets.xcassets/AppIcon.appiconset/dark.png",
+      "minOS": null,
+      "name": "RH-Download-Manager-iOS",
+      "repo": "rhshakib94/RH-Download-Manager-iOS",
+      "sizeBytes": 638093,
+      "stars": 0,
+      "summary": "RH Download Manager (RHDM) is a powerful iOS download manager featuring a built-",
+      "updatedAt": "2027-01-01",
+      "version": "build-19-1"
     }
   ],
   "name": "赖猫目录"
