@@ -3,17 +3,17 @@
     {
       "bundleId": "com.maoyue.app",
       "category": "影音",
-      "downloadUrl": "https://github.com/laimao570/meowlody/releases/download/v1.5.8/Meowlody-1.5.8-unsigned.ipa",
+      "downloadUrl": "https://github.com/laimao570/meowlody/releases/download/v1.5.9/Meowlody-1.5.9-unsigned.ipa",
       "featured": true,
       "iconUrl": "https://raw.githubusercontent.com/laimao570/meowlody/main/docs/assets/icon.png",
       "minOS": "16.0",
       "name": "Meowlody",
       "repo": "laimao570/meowlody",
-      "sizeBytes": 16555175,
+      "sizeBytes": 16574304,
       "stars": 4,
       "summary": "喵的旋律 · 多平台音乐",
       "updatedAt": "2027-01-02",
-      "version": "1.5.8"
+      "version": "1.5.9"
     },
     {
       "bundleId": "com.maoguo.app",
