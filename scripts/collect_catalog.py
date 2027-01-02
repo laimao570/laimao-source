@@ -25,6 +25,8 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import zipfile
+import io
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -174,6 +176,38 @@ def find_icon(repo: str, branch: str):
     return f"https://raw.githubusercontent.com/{repo}/{branch}/" + urllib.parse.quote(hits[0][1])
 
 
+ICON_DIR = ROOT / "data" / "icons"
+def extract_ipa_icon(name, download_url):
+    """仓库无图标时从 IPA 包内提取真 AppIcon 托管到 data/icons/（Actions 提交）。
+    封面铁规（2027-01-02）：收录必须带真图标，不用字母牌冒充。"""
+    if not download_url:
+        return None
+    try:
+        req = urllib.request.Request(download_url, headers={"User-Agent": "laimao-source-collect"})
+        data = urllib.request.urlopen(req, timeout=120).read()
+        z = zipfile.ZipFile(io.BytesIO(data))
+        cands = []
+        for info in z.infolist():
+            low = info.filename.lower(); base = low.rsplit("/", 1)[-1]
+            if ".app/" not in low or not base.endswith(".png"):
+                continue
+            score = (50 if "appicon" in base else 0) + (40 if base.startswith("icon") else 0) \
+                + (30 if "1024" in base else 0) + (20 if "@3x" in base else 0) + (10 if "@2x" in base else 0)
+            if any(x in base for x in ("launch", "splash", "placeholder")):
+                score -= 50
+            cands.append((score, info.file_size, info.filename))
+        if not cands:
+            return None
+        cands.sort(reverse=True)
+        slug = re.sub(r"[^A-Za-z0-9]+", "-", name).strip("-").lower() or "app"
+        ICON_DIR.mkdir(parents=True, exist_ok=True)
+        (ICON_DIR / f"{slug}.png").write_bytes(z.read(cands[0][2]))
+        return f"https://raw.githubusercontent.com/laimao570/laimao-source/main/data/icons/{slug}.png"
+    except Exception as exc:
+        print(f"  ! IPA 图标提取失败 {name}: {exc}", file=sys.stderr)
+        return None
+
+
 def label_tipa(entry):
     if str(entry.get("downloadUrl") or "").lower().endswith(".tipa"):
         if "TrollStore专用" not in entry.get("name", ""):
@@ -313,7 +347,7 @@ def collect_gitee(apps, known_repos, known_names, cutoff, added, added_by_catego
                 "collectedAt": date.today().isoformat(),
                 "downloadUrl": ipa["downloadUrl"],
                 "featured": False,
-                "iconUrl": None,
+                "iconUrl": extract_ipa_icon(name, ipa["downloadUrl"]),
                 "minOS": None,
                 "name": name,
                 "repo": f"gitee:{repo}",
@@ -344,12 +378,12 @@ def main() -> int:
     # 回填现有目录无图标条目（深挖仓库图标，确实没有才字母牌）
     backfilled = []
     if not dry_run:
-        for app in [a for a in apps if not a.get("iconUrl")][:10]:
+        for app in [a for a in apps if not a.get("iconUrl")]:  # 全量回填，不再每轮只补10条
             repo = app.get("repo") or ""
             if app.get("iconUrl") or "/" not in repo or repo.startswith("gitee:"):
                 continue
             info = github_get(f"/repos/{repo}")
-            icon = find_icon(repo, (info or {}).get("default_branch") or "main")
+            icon = find_icon(repo, (info or {}).get("default_branch") or "main") or extract_ipa_icon(app.get("name") or repo, app.get("downloadUrl"))
             if icon:
                 app["iconUrl"] = icon; backfilled.append(app.get("name"))
         if backfilled:
@@ -404,7 +438,7 @@ def main() -> int:
                     ipa = latest_ipa(repo)
                     if not ipa:
                         continue
-                    icon = find_icon(repo, repo_info.get("default_branch") or "main")
+                    icon = find_icon(repo, repo_info.get("default_branch") or "main") or extract_ipa_icon(name, ipa["downloadUrl"])
                     entry = {
                         "bundleId": None,
                         "category": category,
