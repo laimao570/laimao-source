@@ -5,7 +5,7 @@
 - 筛选门槛（洋洋哥哥 2027-01-02 新规矩）：只要是 iOS 且有 IPA 包就收录，
   不再卡开源/星标/fork/活跃期；近 10 个 Release 里有 .ipa 资产
   （100KB–500MB，只看最新一个会漏掉最新版只发源码、上一版带 IPA 的仓库）。
-  .tipa 是否算 IPA 未定，不收。
+  .tipa（TrollStore专用）也收，名称/简介标注 TrollStore专用、普通签名装不了。
 - 2026-12-31 放宽（上一轮上限 30 只收 9 条）：搜索翻页（每页 100、翻到
   第 2 页 + 按更新排序再扫一轮）、查询带 pushed 日期过滤不让老仓库占位、
   扩查询词到浏览器/邮件/照片/笔记等品类、分类上限顶满后放宽回填
@@ -174,6 +174,14 @@ def find_icon(repo: str, branch: str):
     return f"https://raw.githubusercontent.com/{repo}/{branch}/" + urllib.parse.quote(hits[0][1])
 
 
+def label_tipa(entry):
+    if str(entry.get("downloadUrl") or "").lower().endswith(".tipa"):
+        if "TrollStore专用" not in entry.get("name", ""):
+            entry["name"] = f"{entry['name']}（TrollStore专用）"
+        entry["summary"] = ("【TrollStore专用】" + (entry.get("summary") or "") + "，需 TrollStore 安装，普通签名装不了")[:120]
+    return entry
+
+
 def latest_ipa(repo: str):
     """扫近 10 个 Release 找第一个带 IPA 的（只看 latest 会漏：最新版
     只发源码/说明、上一版才带 IPA 的仓库很多）。"""
@@ -186,7 +194,7 @@ def latest_ipa(repo: str):
             continue
         ipas = [
             a for a in release.get("assets", [])
-            if str(a.get("name", "")).lower().endswith(".ipa")
+            if str(a.get("name", "")).lower().endswith((".ipa", ".tipa"))
             and MIN_IPA_BYTES <= int(a.get("size") or 0) <= MAX_IPA_BYTES
         ]
         if not ipas:
@@ -256,7 +264,7 @@ def _gitee_release_ipa(repo: str, release):
         name = str(asset.get("name") or "")
         size = int(asset.get("size") or 0)
         url = asset.get("browser_download_url") or asset.get("download_url")
-        if name.lower().endswith(".ipa") and url and (not size or MIN_IPA_BYTES <= size <= MAX_IPA_BYTES):
+        if name.lower().endswith((".ipa", ".tipa")) and url and (not size or MIN_IPA_BYTES <= size <= MAX_IPA_BYTES):
             tag = str(release.get("tag_name") or "").strip()
             return {
                 "version": tag[1:] if tag[:1] in ("v", "V") else tag,
@@ -315,7 +323,7 @@ def collect_gitee(apps, known_repos, known_names, cutoff, added, added_by_catego
                 "updatedAt": ipa["updatedAt"],
                 "version": ipa["version"],
             }
-            apps.append(entry)
+            apps.append(label_tipa(entry))
             added.append(name)
             added_by_category[category] = added_by_category.get(category, 0) + 1
             known_repos.add(f"gitee:{repo.lower()}")
@@ -413,7 +421,7 @@ def main() -> int:
                         "updatedAt": ipa["updatedAt"],
                         "version": ipa["version"],
                     }
-                    apps.append(entry)
+                    apps.append(label_tipa(entry))
                     added.append(name)
                     added_by_category[category] = added_by_category.get(category, 0) + 1
                     known_repos.add(repo.lower())

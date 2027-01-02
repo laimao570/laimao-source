@@ -42,9 +42,14 @@ def github_get(path: str):
         return None
 
 
-def pick_ipa_asset(assets, app_name: str):
-    """挑 IPA asset：优先名字含应用名的，其次第一个 .ipa。"""
-    ipas = [a for a in assets if str(a.get("name", "")).lower().endswith(".ipa")]
+def pick_ipa_asset(assets, app_name: str, prefer_tipa: bool = False):
+    """挑 IPA/TIPA asset：TrollStore专用条目只挑 .tipa，其余优先 .ipa。"""
+    exts = (".tipa",) if prefer_tipa else (".ipa", ".tipa")
+    ipas = [a for a in assets if str(a.get("name", "")).lower().endswith(exts)]
+    if not prefer_tipa:
+        plain = [a for a in ipas if str(a.get("name", "")).lower().endswith(".ipa")]
+        if plain:
+            ipas = plain
     if not ipas:
         return None
     lowered = (app_name or "").lower()
@@ -78,7 +83,7 @@ def sync_gitee_entry(entry: dict, repo: str) -> bool:
         files = gitee_get(f"/repos/{repo}/releases/{release['id']}/attach_files")
         if isinstance(files, list):
             for asset in files:
-                if str(asset.get("name") or "").lower().endswith(".ipa"):
+                if str(asset.get("name") or "").lower().endswith((".tipa",) if str(entry.get("downloadUrl") or "").lower().endswith(".tipa") else (".ipa", ".tipa")):
                     tag = str(release.get("tag_name") or "").strip()
                     updates = {}
                     if tag: updates["version"] = tag[1:] if tag[:1] in ("v","V") else tag
@@ -114,7 +119,7 @@ def sync_entry(entry: dict) -> bool:
     if release:
         tag = str(release.get("tag_name") or "").strip()
         version = tag[1:] if tag[:1] in ("v", "V") else tag
-        asset = pick_ipa_asset(release.get("assets") or [], entry.get("name", ""))
+        asset = pick_ipa_asset(release.get("assets") or [], entry.get("name", ""), str(entry.get("downloadUrl") or "").lower().endswith(".tipa"))
         published = str(release.get("published_at") or "")[:10]  # YYYY-MM-DD
         updates = {}
         if version:
