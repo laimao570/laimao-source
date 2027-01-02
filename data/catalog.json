@@ -3,17 +3,17 @@
     {
       "bundleId": "com.maoyue.app",
       "category": "影音",
-      "downloadUrl": "https://github.com/laimao570/meowlody/releases/download/v1.5.7/Meowlody-1.5.7-unsigned.ipa",
+      "downloadUrl": "https://github.com/laimao570/meowlody/releases/download/v1.5.8/Meowlody-1.5.8-unsigned.ipa",
       "featured": true,
       "iconUrl": "https://raw.githubusercontent.com/laimao570/meowlody/main/docs/assets/icon.png",
       "minOS": "16.0",
       "name": "Meowlody",
       "repo": "laimao570/meowlody",
-      "sizeBytes": 16551322,
+      "sizeBytes": 16555175,
       "stars": 4,
       "summary": "喵的旋律 · 多平台音乐",
       "updatedAt": "2027-01-02",
-      "version": "1.5.7"
+      "version": "1.5.8"
     },
     {
       "bundleId": "com.maoguo.app",
@@ -33,17 +33,17 @@
     {
       "bundleId": "com.laimao570.source",
       "category": "工具",
-      "downloadUrl": "https://github.com/laimao570/laimao-source/releases/download/v1.1.5/LaimaoSource-1.1.5-unsigned.ipa",
+      "downloadUrl": "https://github.com/laimao570/laimao-source/releases/download/v1.1.6/LaimaoSource-1.1.6-unsigned.ipa",
       "featured": true,
       "iconUrl": "https://raw.githubusercontent.com/laimao570/laimao-source/main/cover.jpg",
       "minOS": "16.0",
       "name": "赖猫软件源",
       "repo": "laimao570/laimao-source",
-      "sizeBytes": 2484339,
+      "sizeBytes": 2482580,
       "stars": 0,
       "summary": "赖猫自用软件源 · 开源应用与侧载雷达",
       "updatedAt": "2027-01-02",
-      "version": "1.1.5"
+      "version": "1.1.6"
     },
     {
       "bundleId": null,
@@ -55,7 +55,7 @@
       "name": "Polaris",
       "repo": "capbeard/polaris",
       "sizeBytes": 2113996,
-      "stars": 68,
+      "stars": 101,
       "summary": "开源应用与侧载雷达",
       "updatedAt": "2027-01-02",
       "version": "ipa-v0.8.1"
@@ -71,7 +71,7 @@
       "name": "AltStore",
       "repo": "altstoreio/AltStore",
       "sizeBytes": 40616419,
-      "stars": 15482,
+      "stars": 15487,
       "summary": "侧载安装器",
       "updatedAt": "2026-09-30",
       "version": "2.3"
@@ -87,7 +87,7 @@
       "name": "SideStore",
       "repo": "SideStore/SideStore",
       "sizeBytes": 27770821,
-      "stars": 8510,
+      "stars": 8525,
       "summary": "免电脑侧载安装器",
       "updatedAt": "2026-09-15",
       "version": "0.7.0-alpha"
@@ -103,7 +103,7 @@
       "name": "Feather",
       "repo": "claration/Feather",
       "sizeBytes": 14207944,
-      "stars": 5569,
+      "stars": 5568,
       "summary": "证书签名安装器",
       "updatedAt": "2026-12-09",
       "version": "2.10.1"
@@ -119,7 +119,7 @@
       "name": "LiveContainer",
       "repo": "LiveContainer/LiveContainer",
       "sizeBytes": 35403538,
-      "stars": 16332,
+      "stars": 16344,
       "summary": "免签名运行 IPA 容器",
       "updatedAt": "2026-07-17",
       "version": "3.8.0"
@@ -135,7 +135,7 @@
       "name": "UTM",
       "repo": "utmapp/UTM",
       "sizeBytes": 150730267,
-      "stars": 37726,
+      "stars": 37731,
       "summary": "虚拟机",
       "updatedAt": "2026-11-18",
       "version": "5.0.9-2"
@@ -151,7 +151,7 @@
       "name": "iSH",
       "repo": "ish-app/ish",
       "sizeBytes": 4232682,
-      "stars": 20967,
+      "stars": 20970,
       "summary": "Linux Shell 终端",
       "updatedAt": "2023-05-20",
       "version": "builds/494"
@@ -160,17 +160,17 @@
       "bundleId": null,
       "category": "影音",
       "collectedAt": "2026-12-30",
-      "downloadUrl": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.2.2-pre3/PiliPlus_ios_2.2.2%2B5765.ipa",
+      "downloadUrl": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/download/2.2.2/PiliPlus_ios_2.2.2%2B5791.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/bggRGjQaUbCoE/PiliPlus/main/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_1024.png",
       "minOS": null,
       "name": "PiliPlus",
       "repo": "bggRGjQaUbCoE/PiliPlus",
-      "sizeBytes": 25433314,
-      "stars": 23088,
+      "sizeBytes": 25446239,
+      "stars": 23102,
       "summary": "哔哩哔哩第三方客户端",
-      "updatedAt": "2026-12-30",
-      "version": "2.2.2-pre3"
+      "updatedAt": "2027-01-02",
+      "version": "2.2.2"
     },
     {
       "bundleId": null,
@@ -183,7 +183,7 @@
       "name": "Kazumi",
       "repo": "Predidit/Kazumi",
       "sizeBytes": 31508308,
-      "stars": 47488,
+      "stars": 47528,
       "summary": "番剧聚合播放",
       "updatedAt": "2026-12-28",
       "version": "2.5.2"
@@ -231,7 +231,7 @@
       "name": "Aidoku",
       "repo": "Aidoku/Aidoku",
       "sizeBytes": 15039389,
-      "stars": 4995,
+      "stars": 4997,
       "summary": "漫画阅读器",
       "updatedAt": "2026-11-30",
       "version": "0.9.1"
@@ -247,7 +247,7 @@
       "name": "Hiddify",
       "repo": "hiddify/hiddify-app",
       "sizeBytes": 130091043,
-      "stars": 35675,
+      "stars": 35693,
       "summary": "代理客户端",
       "updatedAt": "2027-01-02",
       "version": "6.5.0"
@@ -263,7 +263,7 @@
       "name": "StikDebug",
       "repo": "StephenDev0/StikDebug",
       "sizeBytes": 17399661,
-      "stars": 3721,
+      "stars": 3727,
       "summary": "JIT 调试工具",
       "updatedAt": "2026-12-16",
       "version": "3.4.0"
@@ -295,7 +295,7 @@
       "name": "BHTwitter",
       "repo": "BandarHL/BHTwitter",
       "sizeBytes": 167001383,
-      "stars": 2605,
+      "stars": 2606,
       "summary": "X/Twitter 增强版",
       "updatedAt": "2025-05-13",
       "version": "4.4"
@@ -311,7 +311,7 @@
       "name": "PPSSPP",
       "repo": "hrydgard/ppsspp",
       "sizeBytes": 20556282,
-      "stars": 15458,
+      "stars": 15462,
       "summary": "PSP 模拟器",
       "updatedAt": "2026-12-22",
       "version": "2.0.2"
@@ -327,7 +327,7 @@
       "name": "Delta",
       "repo": "rileytestut/Delta",
       "sizeBytes": 87734964,
-      "stars": 6360,
+      "stars": 6362,
       "summary": "多平台游戏模拟器",
       "updatedAt": "2024-07-11",
       "version": "1.6"
@@ -375,7 +375,7 @@
       "name": "Misaka",
       "repo": "straight-tamago/misaka",
       "sizeBytes": 30742697,
-      "stars": 2797,
+      "stars": 2796,
       "summary": "系统定制工具",
       "updatedAt": "2024-01-20",
       "version": "8.2.4"
@@ -391,7 +391,7 @@
       "name": "DLiPA",
       "repo": "AhmedBafkir/DLiPA",
       "sizeBytes": 534245,
-      "stars": 1089,
+      "stars": 1092,
       "summary": "An iOS app inspired by the ipatool project. It allows users to download, install",
       "updatedAt": "2026-08-03",
       "version": "1.4"
@@ -407,7 +407,7 @@
       "name": "AltLoad",
       "repo": "mirazbakis/AltLoad",
       "sizeBytes": 26269612,
-      "stars": 342,
+      "stars": 345,
       "summary": "AltLoad is an app that installs AltStore and SideStore completely on-device.",
       "updatedAt": "2027-01-01",
       "version": "3.4.0"
@@ -439,7 +439,7 @@
       "name": "ryP0",
       "repo": "Sami-Wali/ryP0",
       "sizeBytes": 16648722,
-      "stars": 222,
+      "stars": 223,
       "summary": "ryP0 is an AppStore for Sideloaders, featuring Open-Source iOS apps with automat",
       "updatedAt": "2026-12-29",
       "version": "2.4"
@@ -519,7 +519,7 @@
       "name": "ipadn",
       "repo": "mengangs/ipadn",
       "sizeBytes": 49971723,
-      "stars": 4833,
+      "stars": 4857,
       "summary": "iOS App Store IPA downloader & installer (GPL-2.0). Public repo archived at v2.3",
       "updatedAt": "2026-11-23",
       "version": "2.3.5"
@@ -535,7 +535,7 @@
       "name": "LiLite",
       "repo": "liuliuya2333/LiLite",
       "sizeBytes": 40195621,
-      "stars": 684,
+      "stars": 686,
       "summary": "轻哩 LiLite 是面向 iPhone 和 iPad 的哔哩哔哩（B站）第三方客户端。SwiftUI 原生界面，支持 iOS 17+、Liquid Glass",
       "updatedAt": "2026-12-16",
       "version": "1.0.80"
@@ -663,7 +663,7 @@
       "name": "aura",
       "repo": "adrbn/aura",
       "sizeBytes": 67535658,
-      "stars": 86,
+      "stars": 87,
       "summary": "iPhone, iPad, Apple Watch, Mac and Apple TV player for Navidrome and Subsonic. F",
       "updatedAt": "2026-12-29",
       "version": "2.0.0-build.679"
@@ -711,7 +711,7 @@
       "name": "legado-ios",
       "repo": "Aminark/legado-ios",
       "sizeBytes": 33691930,
-      "stars": 585,
+      "stars": 587,
       "summary": "小浣熊阅读｜免费开源的 iOS / iPadOS 小说与电子书阅读器（Legado / 开源阅读 iOS 版），兼容阅读书源，支持快速搜书、本地 TXT / E",
       "updatedAt": "2026-12-28",
       "version": "0.1.30"
@@ -759,7 +759,7 @@
       "name": "Plozz",
       "repo": "brandomoore/Plozz",
       "sizeBytes": 85835349,
-      "stars": 287,
+      "stars": 290,
       "summary": "Free, open-source media player for Apple TV, iPhone, iPad and Mac. Built nativel",
       "updatedAt": "2026-12-22",
       "version": "release/079.5"
@@ -807,7 +807,7 @@
       "name": "GlowMusic",
       "repo": "yulongc659-del/GlowMusic",
       "sizeBytes": 6450218,
-      "stars": 22,
+      "stars": 23,
       "summary": "120Hz native Metal iOS lyric renderer & Apple Music-style synced lyrics player (",
       "updatedAt": "2027-01-01",
       "version": "4.1.2"
@@ -823,7 +823,7 @@
       "name": "OpalPlayer",
       "repo": "OpalPlayer/OpalPlayer",
       "sizeBytes": 24743525,
-      "stars": 245,
+      "stars": 248,
       "summary": "Open-source media player and streaming hub: a Stremio & Kodi alternative and a P",
       "updatedAt": "2026-12-06",
       "version": "0.9.10"
@@ -855,7 +855,7 @@
       "name": "jm-manga",
       "repo": "bangbang0103/jm-manga",
       "sizeBytes": 13435523,
-      "stars": 27,
+      "stars": 28,
       "summary": "A simple mobile manga reader app for iOS and Android.",
       "updatedAt": "2026-11-28",
       "version": "0.2.7"
@@ -983,7 +983,7 @@
       "name": "Harbour",
       "repo": "rrroyal/Harbour",
       "sizeBytes": 8552473,
-      "stars": 775,
+      "stars": 774,
       "summary": "Docker/Portainer management app for iOS, iPadOS and macOS.",
       "updatedAt": "2026-05-02",
       "version": "4.2.9"
@@ -1015,7 +1015,7 @@
       "name": "account-atlas",
       "repo": "Ckxkx/account-atlas",
       "sizeBytes": 8885860,
-      "stars": 325,
+      "stars": 326,
       "summary": "记清每个邮箱、手机号注册/绑定了哪些网站和 App · 网页 + iOS + 安卓三端，原生 SwiftUI / Jetpack Compose，加密同步互通",
       "updatedAt": "2026-12-18",
       "version": "3.0.1"
@@ -1031,7 +1031,7 @@
       "name": "VortX",
       "repo": "VortXTV/VortX",
       "sizeBytes": 79813865,
-      "stars": 306,
+      "stars": 307,
       "summary": "VortX is a media app for Apple TV, iPhone, iPad and Mac, with an Android preview",
       "updatedAt": "2026-12-18",
       "version": "0.5.8-beta.3"
@@ -1040,17 +1040,17 @@
       "bundleId": null,
       "category": "影音",
       "collectedAt": "2026-12-31",
-      "downloadUrl": "https://github.com/MCDFsteve/Enji/releases/download/v0.8.1/Enji-0.8.1-ios.ipa",
+      "downloadUrl": "https://github.com/MCDFsteve/Enji/releases/download/v0.8.3/Enji-0.8.3-ios.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/MCDFsteve/Enji/main/assets/icon/enji.png",
       "minOS": null,
       "name": "Enji",
       "repo": "MCDFsteve/Enji",
-      "sizeBytes": 17343589,
+      "sizeBytes": 18139468,
       "stars": 217,
       "summary": "网易云音乐第三方客户端，Mac、Windows、Linux、iPhone、iPad、安卓、电视和手表都能用。小巧顺手，本地的歌也会自动配上歌词和封面。· A l",
-      "updatedAt": "2026-12-29",
-      "version": "0.8.1"
+      "updatedAt": "2027-01-02",
+      "version": "0.8.3"
     },
     {
       "bundleId": null,
@@ -1079,7 +1079,7 @@
       "name": "MiniWatts",
       "repo": "ResistanceTo/MiniWatts",
       "sizeBytes": 5053770,
-      "stars": 751,
+      "stars": 754,
       "summary": "An iPhone battery, charging and thermal instrument built on private iOS APIs — r",
       "updatedAt": "2026-12-30",
       "version": "1.9.0"
@@ -1239,7 +1239,7 @@
       "name": "AirBridge",
       "repo": "mixsad/AirBridge",
       "sizeBytes": 3813358,
-      "stars": 248,
+      "stars": 251,
       "summary": "备用机的一站式解决方案：把安卓备用机的短信、验证码、App 通知和未接来电实时转发到 iPhone、另一台安卓、电脑端（macOS / Windows）；同时提",
       "updatedAt": "2027-01-01",
       "version": "0.15.30"
@@ -1271,7 +1271,7 @@
       "name": "EchoRead",
       "repo": "mrj888/EchoRead",
       "sizeBytes": 22007850,
-      "stars": 76,
+      "stars": 78,
       "summary": "阅声 EchoRead — Local-first offline e-book reader & audiobook app / 纯本地优先离线自然人声阅读听",
       "updatedAt": "2026-12-31",
       "version": "2.5.0"
@@ -1287,7 +1287,7 @@
       "name": "bluebox",
       "repo": "aloosely/bluebox",
       "sizeBytes": 44488590,
-      "stars": 66,
+      "stars": 68,
       "summary": "Bluebox: a free, open-source movie and TV app for iPhone, iPad, Mac and Apple TV",
       "updatedAt": "2026-12-25",
       "version": "ipa-1.4.2"
@@ -1408,17 +1408,17 @@
       "bundleId": null,
       "category": "签名与容器",
       "collectedAt": "2026-12-31",
-      "downloadUrl": "https://github.com/dan1165/HeyDecrypt/releases/download/v1.2.0/HeyDecrypt-1.2.0-unsigned.ipa",
+      "downloadUrl": "https://github.com/dan1165/HeyDecrypt/releases/download/v1.3.1/HeyDecrypt-1.3.1-unsigned.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/dan1165/HeyDecrypt/main/Resources/AppIcon.png",
       "minOS": null,
       "name": "HeyDecrypt",
       "repo": "dan1165/HeyDecrypt",
-      "sizeBytes": 14174664,
-      "stars": 38,
+      "sizeBytes": 14389117,
+      "stars": 41,
       "summary": "Standalone, on-device IPA decryption for iPhone. No Mac, no helper, no TrollStor",
-      "updatedAt": "2027-01-01",
-      "version": "1.2.0"
+      "updatedAt": "2027-01-02",
+      "version": "1.3.1"
     },
     {
       "bundleId": null,
@@ -1430,8 +1430,8 @@
       "minOS": null,
       "name": "SideInstaller",
       "repo": "FrizzleM/SideInstaller",
-      "sizeBytes": null,
-      "stars": 3458,
+      "sizeBytes": 14078940,
+      "stars": 3466,
       "summary": "不用电脑在本机安装 SideStore 和 LiveContainer",
       "updatedAt": "2027-01-01",
       "version": "2.7.5"
@@ -1440,33 +1440,33 @@
       "bundleId": null,
       "category": "工具",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v2.1.2/CodeNomad-ios-2.1.2-unsigned.ipa",
+      "downloadUrl": "https://github.com/NeuralNomadsAI/CodeNomad/releases/download/v2.2.0/CodeNomad-ios-2.2.0-unsigned.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/NeuralNomadsAI/CodeNomad/dev/images/CodeNomad-Icon.png",
       "minOS": "16.0",
       "name": "CodeNomad",
       "repo": "NeuralNomadsAI/CodeNomad",
-      "sizeBytes": null,
-      "stars": 2753,
+      "sizeBytes": 42550762,
+      "stars": 2752,
       "summary": "手机远程连电脑 OpenCode 工作区写代码跑 AI 任务",
-      "updatedAt": "2026-12-26",
-      "version": "2.1.2"
+      "updatedAt": "2027-01-01",
+      "version": "2.2.0"
     },
     {
       "bundleId": null,
       "category": "影音",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/biolend83/tubehaus/releases/download/app-v3.1.0/TubeHaus-3.1.0-ipad.ipa",
+      "downloadUrl": "https://github.com/biolend83/tubehaus/releases/download/app-v3.1.2/TubeHaus-3.1.2-ipad.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/biolend83/tubehaus/main/web/y/icon-192.png",
       "minOS": "16.0",
       "name": "TubeHaus",
       "repo": "biolend83/tubehaus",
-      "sizeBytes": null,
-      "stars": 3820,
+      "sizeBytes": 27276716,
+      "stars": 3827,
       "summary": "隐私向 YouTube 客户端，无广告无追踪可自建服务器",
-      "updatedAt": null,
-      "version": "3.1.0"
+      "updatedAt": "2027-01-02",
+      "version": "app-v3.1.2"
     },
     {
       "bundleId": null,
@@ -1481,7 +1481,7 @@
       "sizeBytes": null,
       "stars": 89,
       "summary": "在 iPhone 上编译 Swift 源码成 IPA 并本机签名安装",
-      "updatedAt": null,
+      "updatedAt": "2026-12-26",
       "version": "2.3.0"
     },
     {
@@ -1494,10 +1494,10 @@
       "minOS": "15.0",
       "name": "Shazarr",
       "repo": "cstaelen/shazarr",
-      "sizeBytes": null,
+      "sizeBytes": 1529091,
       "stars": 99,
       "summary": "非官方 Shazam 听歌识曲，可联动 Lidarr 等入库",
-      "updatedAt": null,
+      "updatedAt": "2026-12-01",
       "version": "0.3.10"
     },
     {
@@ -1510,7 +1510,7 @@
       "minOS": "16.0",
       "name": "IPA-Watch",
       "repo": "ahalotaibi/IPA-Watch",
-      "sizeBytes": null,
+      "sizeBytes": 116155425,
       "stars": 44,
       "summary": "追踪侧载 App 的 GitHub Release 更新并本机签名",
       "updatedAt": "2026-12-26",
@@ -1526,10 +1526,10 @@
       "minOS": "18.0",
       "name": "SideKick",
       "repo": "huzaifah1530-bot/SideKick",
-      "sizeBytes": null,
+      "sizeBytes": 40523578,
       "stars": 11,
       "summary": "SideStore 衍生侧载管理器，多 Apple ID 签名与 IPA 库",
-      "updatedAt": null,
+      "updatedAt": "2026-12-21",
       "version": "0.11.0"
     },
     {
@@ -1542,10 +1542,10 @@
       "minOS": "15.0",
       "name": "Pocket8",
       "repo": "jevonlipsey/pico-ios",
-      "sizeBytes": null,
+      "sizeBytes": 5043400,
       "stars": 182,
       "summary": "PICO-8 幻想主机原生 iOS 伴侣，玩 .p8 卡带",
-      "updatedAt": null,
+      "updatedAt": "2026-12-26",
       "version": "2.1.0"
     },
     {
@@ -1559,7 +1559,7 @@
       "name": "code2video",
       "repo": "xexel-dev/code2video",
       "sizeBytes": null,
-      "stars": 3,
+      "stars": 4,
       "summary": "在 iPhone 上把 Remotion/HTML 代码渲染成 MP4",
       "updatedAt": null,
       "version": "0.1.8-beta"
@@ -1574,10 +1574,10 @@
       "minOS": "16.0",
       "name": "Getipa",
       "repo": "sngxpro3/Getipa",
-      "sizeBytes": null,
+      "sizeBytes": 3355627,
       "stars": 82,
       "summary": "IPA 商店客户端，一键转 LCSign 签名安装",
-      "updatedAt": null,
+      "updatedAt": "2026-12-24",
       "version": "1.5.9"
     },
     {
@@ -1590,10 +1590,10 @@
       "minOS": "27.0",
       "name": "freeside",
       "repo": "enzoreael/freeside",
-      "sizeBytes": null,
-      "stars": 282,
+      "sizeBytes": 8600553,
+      "stars": 764,
       "summary": "本机 IPA 签名安装工具，仅 iOS 27.0.1-27.2.1",
-      "updatedAt": null,
+      "updatedAt": "2027-01-01",
       "version": "1.0.2"
     },
     {
@@ -1606,10 +1606,10 @@
       "minOS": "17.0",
       "name": "Pineash",
       "repo": "iCosiSenpai/Pineash",
-      "sizeBytes": null,
+      "sizeBytes": 16344934,
       "stars": 0,
       "summary": "多国 App Store 搜装 + 自己证书侧载，Asspp 继任者",
-      "updatedAt": null,
+      "updatedAt": "2027-01-01",
       "version": "1.0.0"
     },
     {
@@ -1623,7 +1623,7 @@
       "name": "Breeze",
       "repo": "breeze-project-org/Breeze",
       "sizeBytes": 29619872,
-      "stars": 3428,
+      "stars": 3543,
       "summary": "Flutter 跨平台漫画阅读器，插件提供漫画源",
       "updatedAt": "2026-12-23",
       "version": "3.1.5"
@@ -1632,17 +1632,17 @@
       "bundleId": null,
       "category": "阅读",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/CyrilPeng/Venera-Next/releases/download/v1.21.0/VeneraNext-ios-1.21.0%2B260.ipa",
+      "downloadUrl": "https://github.com/CyrilPeng/Venera-Next/releases/download/v1.22.0/VeneraNext-ios-1.22.0%2B261.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/CyrilPeng/Venera-Next/main/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_1024.png",
       "minOS": null,
       "name": "VeneraNext",
       "repo": "CyrilPeng/Venera-Next",
-      "sizeBytes": null,
-      "stars": 3182,
+      "sizeBytes": 22421966,
+      "stars": 3198,
       "summary": "跨平台漫画阅读器，支持本地漫画与 WebDAV",
-      "updatedAt": null,
-      "version": "1.21.0"
+      "updatedAt": "2026-12-31",
+      "version": "1.22.0"
     },
     {
       "bundleId": null,
@@ -1671,7 +1671,7 @@
       "name": "秒析",
       "repo": "laoxu399/miaoxi",
       "sizeBytes": 1179109,
-      "stars": null,
+      "stars": 1,
       "summary": "网盘解析 + 视频解析下载，adhoc 签名",
       "updatedAt": "2027-01-02",
       "version": "1.0.0"
@@ -1687,7 +1687,7 @@
       "name": "PixAP",
       "repo": "Duke486/PixAP",
       "sizeBytes": 31854532,
-      "stars": 88,
+      "stars": 93,
       "summary": "原生 Swift Pixiv 第三方客户端，需 iOS 26+",
       "updatedAt": "2026-12-30",
       "version": "3.0.4"
@@ -1703,7 +1703,7 @@
       "name": "Coop",
       "repo": "zhdsmy/Coop-release",
       "sizeBytes": 48743919,
-      "stars": 23,
+      "stars": 24,
       "summary": "非官方 NodeSeek iPhone 客户端，需 iOS 27 自签",
       "updatedAt": "2026-12-26",
       "version": "1.3.0"
@@ -1785,24 +1785,24 @@
       "sizeBytes": 15225927,
       "stars": 6,
       "summary": "Free, open-source music player for Android and Windows, with an iOS beta. Local ",
-      "updatedAt": "2026-10-29",
-      "version": "ios-v0.10.0-beta.2"
+      "updatedAt": "2026-10-21",
+      "version": "android-v1.4.0"
     },
     {
       "bundleId": null,
       "category": "签名与容器",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/Foglio24/onda/releases/download/v1.56.0/Seaglass.ipa",
+      "downloadUrl": "https://github.com/Foglio24/onda/releases/download/v1.53.15/Seaglass.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/Foglio24/onda/main/Seaglass/Assets.xcassets/AppIcon.appiconset/AppIcon-mac-1024.png",
       "minOS": null,
       "name": "onda",
       "repo": "Foglio24/onda",
-      "sizeBytes": 50814553,
+      "sizeBytes": 50838783,
       "stars": 4,
       "summary": "Seaglass (formerly Onda): music player for iPhone, iPad, Mac and Android with Yo",
-      "updatedAt": "2027-01-01",
-      "version": "1.56.0"
+      "updatedAt": "2027-01-02",
+      "version": "1.53.15"
     },
     {
       "bundleId": null,
@@ -1920,17 +1920,17 @@
       "bundleId": null,
       "category": "阅读",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/DaffaAgradhyasto/CineAniPlex/releases/download/v1.7.0/CineAniPlex-tvOS-unsigned.ipa",
+      "downloadUrl": "https://github.com/DaffaAgradhyasto/CineAniPlex/releases/download/v1.7.1/CineAniPlex-tvOS-unsigned.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/DaffaAgradhyasto/CineAniPlex/main/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_1024.png",
       "minOS": null,
       "name": "CineAniPlex",
       "repo": "DaffaAgradhyasto/CineAniPlex",
-      "sizeBytes": 85345012,
+      "sizeBytes": 85399561,
       "stars": 1,
       "summary": "CineAniPlex — Free, open-source multi-platform media player for movies, shows, a",
-      "updatedAt": "2027-01-01",
-      "version": "1.7.0"
+      "updatedAt": "2027-01-02",
+      "version": "1.7.1"
     },
     {
       "bundleId": null,
@@ -1952,17 +1952,17 @@
       "bundleId": null,
       "category": "阅读",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/mankai-app/mankai/releases/download/v0.13.0/mankai.ipa",
+      "downloadUrl": "https://github.com/mankai-app/mankai/releases/download/v0.13.1/mankai.ipa",
       "featured": false,
       "iconUrl": "https://mankai.app/icon.png",
       "minOS": null,
       "name": "mankai",
       "repo": "mankai-app/mankai",
-      "sizeBytes": 63489543,
+      "sizeBytes": 63604126,
       "stars": 9,
       "summary": "An extensible manga reader and library manager for iOS, iPadOS, and macOS.",
-      "updatedAt": "2027-01-01",
-      "version": "0.13.0"
+      "updatedAt": "2027-01-02",
+      "version": "0.13.1"
     },
     {
       "bundleId": null,
@@ -1975,10 +1975,10 @@
       "name": "Nang0ng-manga",
       "repo": "Nang0ng/Nang0ng-manga",
       "sizeBytes": 1487993,
-      "stars": 3,
+      "stars": 4,
       "summary": "南宫漫画：安卓 8.0+ / iOS 16.4+ 的漫画、动漫、小说阅读器，内置 49 个来源（漫画：拷贝漫画、禁漫天堂(JM)、漫画柜、看漫画、再漫画、动漫屋",
       "updatedAt": "2026-12-30",
-      "version": "ios-v1.2.0"
+      "version": "1.2.0"
     },
     {
       "bundleId": null,
@@ -1993,8 +1993,8 @@
       "sizeBytes": 29492468,
       "stars": 2,
       "summary": "A cross-platform comic reader for iOS, Android, desktop, and the web.",
-      "updatedAt": "2027-01-02",
-      "version": "ios-pr-176"
+      "updatedAt": "2026-12-08",
+      "version": "desktop-release"
     },
     {
       "bundleId": null,
@@ -2032,17 +2032,17 @@
       "bundleId": null,
       "category": "阅读",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/kar-liang/MangaDock/releases/download/v3.81/MangaDock.ipa",
+      "downloadUrl": "https://github.com/kar-liang/MangaDock/releases/download/v3.82/MangaDock.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/kar-liang/MangaDock/main/MangaDock/AppIcon.icon/Assets/character.png",
       "minOS": null,
       "name": "MangaDock",
       "repo": "kar-liang/MangaDock",
-      "sizeBytes": 34671075,
+      "sizeBytes": 34692823,
       "stars": 0,
       "summary": "WebDAV comic reader for iOS (SwiftUI)",
       "updatedAt": "2027-01-02",
-      "version": "3.81"
+      "version": "3.82"
     },
     {
       "bundleId": null,
@@ -2073,24 +2073,24 @@
       "sizeBytes": 13407248,
       "stars": 0,
       "summary": "Native manga, manhwa and webtoon reader for Windows, with upscaling and tracker ",
-      "updatedAt": "2027-01-02",
-      "version": "ios-v1.9"
+      "updatedAt": "2026-12-31",
+      "version": "windows-v2.0"
     },
     {
       "bundleId": null,
       "category": "阅读",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/athemeroy/thusfar/releases/download/v2.0.14-judge-bef47ef/Thusfar-2.0.14-ios-unsigned.ipa",
+      "downloadUrl": "https://github.com/athemeroy/thusfar/releases/download/v2.0.13/Thusfar-2.0.13-ios-unsigned.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/athemeroy/thusfar/main/app/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_1024.png",
       "minOS": null,
       "name": "thusfar",
       "repo": "athemeroy/thusfar",
-      "sizeBytes": 43212151,
+      "sizeBytes": 43177559,
       "stars": 1,
       "summary": "A local-first, spoiler-free Flutter reader for Android, iOS, macOS, Windows, Lin",
       "updatedAt": "2026-10-05",
-      "version": "2.0.14-judge-bef47ef"
+      "version": "2.0.13"
     },
     {
       "bundleId": null,
@@ -2185,8 +2185,8 @@
       "sizeBytes": 5303239,
       "stars": 0,
       "summary": "Inkarium by OCTO — book reader & notes. Local-first: a visual Markdown editor an",
-      "updatedAt": "2026-12-10",
-      "version": "0.21.1"
+      "updatedAt": "2026-12-24",
+      "version": "0.23.0"
     },
     {
       "bundleId": "net.kdt.pojavlauncher",
@@ -2199,7 +2199,7 @@
       "name": "PojavLauncher",
       "repo": "PojavLauncherTeam/PojavLauncher_iOS",
       "sizeBytes": 108175347,
-      "stars": 0,
+      "stars": 3311,
       "summary": "Minecraft Java版启动器 iOS版",
       "updatedAt": "2023-05-06",
       "version": "2.2"
@@ -2215,10 +2215,10 @@
       "name": "Paperback",
       "repo": "Paperback-iOS/app",
       "sizeBytes": 21596658,
-      "stars": 0,
+      "stars": 795,
       "summary": "无广告漫画阅读器，支持第三方扩展源",
       "updatedAt": "2026-12-29",
-      "version": "0.9"
+      "version": "0.9-r223"
     },
     {
       "bundleId": "org.spotube.spotube.Spotube",
@@ -2231,7 +2231,7 @@
       "name": "Spotube",
       "repo": "team-spotube/spotube",
       "sizeBytes": 49096748,
-      "stars": 0,
+      "stars": 51705,
       "summary": "开源跨平台音乐客户端",
       "updatedAt": "2026-12-25",
       "version": "6.3.0"
@@ -2263,10 +2263,10 @@
       "name": "Tyba",
       "repo": "marcosfariasdevops/tyba",
       "sizeBytes": 58724827,
-      "stars": 0,
+      "stars": 2,
       "summary": "订阅聚合信息流+扩展播放",
       "updatedAt": "2026-12-30",
-      "version": "0.22.2"
+      "version": "0.23.0"
     },
     {
       "bundleId": "com.xenios.jp",
@@ -2279,10 +2279,10 @@
       "name": "XeniOS",
       "repo": "xenios-jp/XeniOS",
       "sizeBytes": 54221174,
-      "stars": 0,
+      "stars": 417,
       "summary": "Xbox 360模拟器，需iOS 26+与JIT，不含游戏",
       "updatedAt": "2026-12-30",
-      "version": "2.4.12"
+      "version": "release-v2.4.12-build-12763"
     },
     {
       "bundleId": "com.sociart.penumbra",
@@ -2295,7 +2295,7 @@
       "name": "Penumbra",
       "repo": "TararaDotJoshua/penumbra",
       "sizeBytes": 5086809,
-      "stars": 0,
+      "stars": 94,
       "summary": "iOS 27半越狱/插件工具，早期beta",
       "updatedAt": "2026-12-30",
       "version": "2.0.11"
@@ -2311,10 +2311,10 @@
       "name": "Cyanide Terminus",
       "repo": "kolbicz/Cyanide-terminus",
       "sizeBytes": 8547986,
-      "stars": 0,
+      "stars": 752,
       "summary": "Cyanide 2.0插件运行工具，仅iOS 27.0–27.2.1",
       "updatedAt": "2027-01-01",
-      "version": "2.0.14-beta12"
+      "version": "beta-12"
     },
     {
       "bundleId": "com.iamgasgass.iloaderx",
@@ -2327,7 +2327,7 @@
       "name": "iLoader X",
       "repo": "iamgasgass/iLoaderX",
       "sizeBytes": 27621478,
-      "stars": 0,
+      "stars": 424,
       "summary": "免电脑安装SideStore/LiveContainer",
       "updatedAt": "2026-12-29",
       "version": "1.8.2"
@@ -2336,33 +2336,33 @@
       "bundleId": "io.github.johnny901901901.applesauce",
       "category": "游戏",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/johnny901901901/Applesauce/releases/download/ios-v0.4.1/Applesauce-iOS-unsigned.ipa",
+      "downloadUrl": "https://github.com/johnny901901901/Applesauce/releases/download/ios-v0.4.1/Applesauce-iOS-trollstore-permanent-jit.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/johnny901901901/Applesauce/ios-host/platform/ios/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
       "minOS": null,
       "name": "Applesauce",
       "repo": "johnny901901901/Applesauce",
-      "sizeBytes": 46123889,
-      "stars": 0,
+      "sizeBytes": 46129604,
+      "stars": 141,
       "summary": "32位旧iPhone游戏模拟器，需JIT，不含游戏",
       "updatedAt": "2026-09-13",
-      "version": "0.4.1"
+      "version": "ios-v0.4.1"
     },
     {
       "bundleId": "com.shipofharkinian.ios",
       "category": "游戏",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/linkzenic/Shipwright-Ports/releases/download/v9.3.3-ports.7/Ship-of-Harkinian-9.3.3-ports.6-iOS-unsigned.ipa",
+      "downloadUrl": "https://github.com/linkzenic/Shipwright-Ports/releases/download/v9.3.3-ports.9/Ship-of-Harkinian-9.3.3-ports.8-iOS-unsigned.ipa",
       "featured": false,
       "iconUrl": "https://linkzenic.github.io/Shipwright-Ports/icon.png",
       "minOS": null,
       "name": "Ship of Harkinian",
       "repo": "linkzenic/Shipwright-Ports",
-      "sizeBytes": 40362220,
-      "stars": 0,
+      "sizeBytes": 40386057,
+      "stars": 165,
       "summary": "时之笛源码移植，需自备合法ROM",
       "updatedAt": "2027-01-02",
-      "version": "9.3.3"
+      "version": "9.3.3-ports.9"
     },
     {
       "bundleId": "thebaselab.VS-Code",
@@ -2375,7 +2375,7 @@
       "name": "Code App",
       "repo": "thebaselab/codeapp",
       "sizeBytes": 386723038,
-      "stars": 0,
+      "stars": 4022,
       "summary": "iPad桌面级代码编辑器",
       "updatedAt": "2026-11-23",
       "version": "1.12.4"
@@ -2391,7 +2391,7 @@
       "name": "Fladder",
       "repo": "DonutWare/Fladder",
       "sizeBytes": 36768050,
-      "stars": 0,
+      "stars": 2810,
       "summary": "Jellyfin第三方客户端",
       "updatedAt": "2026-11-20",
       "version": "0.12.1"
@@ -2407,7 +2407,7 @@
       "name": "AnymeX",
       "repo": "RyanYuuki/AnymeX",
       "sizeBytes": 91474697,
-      "stars": 0,
+      "stars": 1381,
       "summary": "动漫/漫画/轻小说追番客户端",
       "updatedAt": "2026-12-27",
       "version": "3.2.4"
@@ -2423,7 +2423,7 @@
       "name": "Gopeed",
       "repo": "GopeedLab/gopeed",
       "sizeBytes": 41640050,
-      "stars": 0,
+      "stars": 30838,
       "summary": "高速下载器，支持HTTP/磁力/ED2K",
       "updatedAt": "2027-01-01",
       "version": "2.1.0"
@@ -2439,7 +2439,7 @@
       "name": "Venera",
       "repo": "venera-app/venera",
       "sizeBytes": 15489327,
-      "stars": 0,
+      "stars": 11765,
       "summary": "跨平台漫画阅读器原版",
       "updatedAt": "2026-03-08",
       "version": "1.6.3"
@@ -2448,14 +2448,14 @@
       "bundleId": "moye.MeloX",
       "category": "影音",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/youshen2/MeloX/releases/download/v1.6.1/MeloX-iOS-unsigned.ipa",
+      "downloadUrl": "https://github.com/youshen2/MeloX/releases/download/v1.6.1/MeloX-iOS-no-watch-unsigned.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/youshen2/MeloX/main/MeloX/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
       "minOS": null,
       "name": "MeloX",
       "repo": "youshen2/MeloX",
-      "sizeBytes": 34588870,
-      "stars": 0,
+      "sizeBytes": 29975508,
+      "stars": 816,
       "summary": "原生SwiftUI第三方网易云音乐客户端，iOS 26+",
       "updatedAt": "2026-12-12",
       "version": "1.6.1"
@@ -2471,7 +2471,7 @@
       "name": "AnimeFlow",
       "repo": "openAnimeFlow/AnimeFlow",
       "sizeBytes": 40144782,
-      "stars": 0,
+      "stars": 950,
       "summary": "跨平台动漫播放器，弹幕与Bangumi同步",
       "updatedAt": "2026-12-27",
       "version": "2.8.2"
@@ -2487,7 +2487,7 @@
       "name": "Metrolist",
       "repo": "MetrolistGroup/Metrolist",
       "sizeBytes": 44597400,
-      "stars": 0,
+      "stars": 17062,
       "summary": "YouTube Music第三方客户端",
       "updatedAt": "2026-12-26",
       "version": "14.2.1"
@@ -2503,7 +2503,7 @@
       "name": "Animeko",
       "repo": "open-ani/animeko",
       "sizeBytes": 49912613,
-      "stars": 0,
+      "stars": 23017,
       "summary": "一站式弹幕追番平台",
       "updatedAt": "2027-01-02",
       "version": "6.5.2"
@@ -2519,10 +2519,10 @@
       "name": "OldOS",
       "repo": "zzanehip/The-OldOS-Project",
       "sizeBytes": 85139997,
-      "stars": 0,
+      "stars": 3568,
       "summary": "SwiftUI复刻iOS 4界面与应用",
       "updatedAt": "2026-08-22",
-      "version": "2.0"
+      "version": "2.0_8"
     },
     {
       "bundleId": "org.emexlabs.nyxian",
@@ -2535,7 +2535,7 @@
       "name": "Nyxian",
       "repo": "emexlab/Nyxian",
       "sizeBytes": 111250101,
-      "stars": 0,
+      "stars": 1410,
       "summary": "免越狱在iPhone上原生开发iOS应用的IDE",
       "updatedAt": "2026-09-10",
       "version": "0.11.4"
@@ -2551,7 +2551,7 @@
       "name": "LinuxRunner",
       "repo": "mxhm11cr/LinuxRunner",
       "sizeBytes": 31815793,
-      "stars": 0,
+      "stars": 1728,
       "summary": "免越狱运行ARM64 Linux应用与桌面",
       "updatedAt": "2026-11-29",
       "version": "1.1.3"
@@ -2567,7 +2567,7 @@
       "name": "VCMI",
       "repo": "vcmi/vcmi",
       "sizeBytes": 33639114,
-      "stars": 0,
+      "stars": 6152,
       "summary": "开源英雄无敌3引擎，需自备游戏数据",
       "updatedAt": "2026-12-31",
       "version": "1.8.1"
@@ -2583,10 +2583,10 @@
       "name": "osu!lazer",
       "repo": "ppy/osu",
       "sizeBytes": 269884865,
-      "stars": 0,
+      "stars": 19793,
       "summary": "osu!官方新一代节奏游戏客户端",
       "updatedAt": "2026-12-31",
-      "version": "2026.1231.0"
+      "version": "2026.1231.0-lazer"
     },
     {
       "bundleId": "eu.pokemmo.client",
@@ -2608,17 +2608,17 @@
       "bundleId": "com.xycz.simple-live",
       "category": "影音",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/June6699/dart_simple_live/releases/download/v1.13.5/SimpleLive-iOS-v1.13.5-unsigned.ipa",
+      "downloadUrl": "https://github.com/June6699/dart_simple_live/releases/download/1.13.6/SimpleLive-iOS-v1.13.6-unsigned.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/June6699/dart_simple_live/master/simple_live_app/ios/Runner/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
       "minOS": null,
       "name": "Simple Live",
       "repo": "June6699/dart_simple_live",
-      "sizeBytes": 35420463,
-      "stars": 0,
+      "sizeBytes": 35454666,
+      "stars": 1700,
       "summary": "SimpleLive续作，聚合直播客户端",
-      "updatedAt": "2026-12-21",
-      "version": "1.13.5"
+      "updatedAt": "2027-01-02",
+      "version": "1.13.6"
     },
     {
       "bundleId": "dev.murk.sayosign",
@@ -2631,7 +2631,7 @@
       "name": "SayoSign",
       "repo": "Asuka4scape-team/SayoSign",
       "sizeBytes": 6041991,
-      "stars": 0,
+      "stars": 99,
       "summary": "设备端IPA签名工具",
       "updatedAt": "2026-11-29",
       "version": "1.3.1"
@@ -2647,7 +2647,7 @@
       "name": "FluxDown",
       "repo": "zerx-lab/FluxDown",
       "sizeBytes": 35825390,
-      "stars": 0,
+      "stars": 7401,
       "summary": "多协议下载管理器侧载完整版",
       "updatedAt": "2026-12-11",
       "version": "0.6.14"
@@ -2663,7 +2663,7 @@
       "name": "FmRadio",
       "repo": "braless/FmRadio",
       "sizeBytes": 3113532,
-      "stars": 0,
+      "stars": 13,
       "summary": "可配置电台源的网络收音机",
       "updatedAt": "2026-11-22",
       "version": "1.0.1"
@@ -2679,7 +2679,7 @@
       "name": "Orfeo",
       "repo": "KNIGHTABDO/orfeo",
       "sizeBytes": 124760212,
-      "stars": 0,
+      "stars": 1,
       "summary": "原名Duet，音乐与个人影视二合一",
       "updatedAt": "2026-12-29",
       "version": "3.0.2"
@@ -2688,14 +2688,14 @@
       "bundleId": "org.hitode.launcher",
       "category": "游戏",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/hitode-project/hitode/releases/download/v0.3.7/Hitode-0.3.7-ios.ipa",
+      "downloadUrl": "https://github.com/hitode-project/hitode/releases/download/v0.3.7/Hitode-0.3.7-ios-trollstore.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/hitode-project/hitode/master/apps/adv-launcher/src-tauri/icons/icon.png",
       "minOS": null,
       "name": "Hitode",
       "repo": "hitode-project/hitode",
-      "sizeBytes": 67159007,
-      "stars": 0,
+      "sizeBytes": 67159075,
+      "stars": 205,
       "summary": "在iOS运行Windows视觉小说，需JIT",
       "updatedAt": "2027-01-02",
       "version": "0.3.7"
@@ -2711,7 +2711,7 @@
       "name": "Hinoki",
       "repo": "oledz-i/Hinoki",
       "sizeBytes": 39575262,
-      "stars": 0,
+      "stars": 58,
       "summary": "PS Vita/3DS/Switch模拟器合集，需自备固件游戏",
       "updatedAt": "2026-12-24",
       "version": "3.0.0"
@@ -2727,7 +2727,7 @@
       "name": "OpenParsec",
       "repo": "NearFrame/OpenParsec",
       "sizeBytes": 2015703,
-      "stars": 0,
+      "stars": 984,
       "summary": "开源Parsec远程桌面与游戏串流客户端",
       "updatedAt": "2026-12-26",
       "version": "2.1.0"
@@ -2743,7 +2743,7 @@
       "name": "Facet",
       "repo": "huami1314/Facet",
       "sizeBytes": 4251661,
-      "stars": 0,
+      "stars": 2311,
       "summary": "Wallet卡面、图标、状态栏定制工具",
       "updatedAt": "2026-12-31",
       "version": "0.4.12"
@@ -2752,17 +2752,17 @@
       "bundleId": "com.hitori.samae",
       "category": "工具",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/Mikasa-san/Samae/releases/download/3.9.11/Samae_3.9.11.ipa",
+      "downloadUrl": "https://github.com/Mikasa-san/Samae/releases/download/3.9.13/Samae_3.9.13.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/Mikasa-san/Samae/main/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
       "minOS": null,
       "name": "Samae",
       "repo": "Mikasa-san/Samae",
-      "sizeBytes": 22918640,
-      "stars": 0,
+      "sizeBytes": 22923736,
+      "stars": 698,
       "summary": "免越狱iOS定制工具箱",
       "updatedAt": "2027-01-02",
-      "version": "3.9.11"
+      "version": "3.9.13"
     },
     {
       "bundleId": "com.leonardobaptiste.laracustom",
@@ -2775,7 +2775,7 @@
       "name": "Eagle",
       "repo": "leonardob8777-bit/Eagle",
       "sizeBytes": 22730376,
-      "stars": 0,
+      "stars": 99,
       "summary": "iPhone个性化定制工具",
       "updatedAt": "2026-12-31",
       "version": "2.0"
@@ -2791,10 +2791,10 @@
       "name": "ARMSX2",
       "repo": "ARMSX2/ARMSX2",
       "sizeBytes": 57033854,
-      "stars": 0,
+      "stars": 3050,
       "summary": "PS2模拟器iOS版，需自备BIOS/游戏及JIT",
-      "updatedAt": "2027-01-01",
-      "version": "2.7.0"
+      "updatedAt": "2026-12-27",
+      "version": "3.1"
     },
     {
       "bundleId": "org.xenith.app",
@@ -2807,26 +2807,26 @@
       "name": "Xenith",
       "repo": "ibuhs/Xenith",
       "sizeBytes": 403514333,
-      "stars": 0,
+      "stars": 87,
       "summary": "多主机模拟器合集，不含游戏/BIOS/密钥，iOS 26+",
       "updatedAt": "2026-12-29",
-      "version": "0.3.9"
+      "version": "emulators-v0.3.9"
     },
     {
       "bundleId": "com.twindesk.ios",
       "category": "工具",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/InukaAsith/TwinDesk/releases/download/v3.6.5/TwinDesk.ipa",
+      "downloadUrl": "https://github.com/InukaAsith/TwinDesk/releases/download/v4.0.1/TwinDesk.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/InukaAsith/TwinDesk/main/ios/TwinDesk/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
       "minOS": null,
       "name": "TwinDesk",
       "repo": "InukaAsith/TwinDesk",
-      "sizeBytes": 7656922,
-      "stars": 0,
+      "sizeBytes": 10359764,
+      "stars": 8815,
       "summary": "iPhone/iPad与电脑工作台互联",
-      "updatedAt": "2026-12-29",
-      "version": "3.6.5"
+      "updatedAt": "2027-01-02",
+      "version": "4.0.1"
     },
     {
       "bundleId": "com.example.Mirarr",
@@ -2839,7 +2839,7 @@
       "name": "Mirarr",
       "repo": "mirarr-app/mirarr",
       "sizeBytes": 11873498,
-      "stars": 0,
+      "stars": 894,
       "summary": "开源影视浏览/追踪应用",
       "updatedAt": "2026-12-25",
       "version": "3.3.7"
@@ -2855,7 +2855,7 @@
       "name": "MusicDL",
       "repo": "guohuiyuan/go-music-dl",
       "sizeBytes": 15697498,
-      "stars": 0,
+      "stars": 7978,
       "summary": "多平台音乐搜索试听下载工具",
       "updatedAt": "2026-12-26",
       "version": "1.1.13"
@@ -2871,7 +2871,7 @@
       "name": "GestaltEdit",
       "repo": "frs0n/GestaltEdit",
       "sizeBytes": 6031105,
-      "stars": 0,
+      "stars": 1628,
       "summary": "iOS 27 MobileGestalt编辑工具",
       "updatedAt": "2026-12-24",
       "version": "3.0.4"
@@ -2887,7 +2887,7 @@
       "name": "iFly",
       "repo": "JoeMatt/iFly-releases",
       "sizeBytes": 111831068,
-      "stars": 0,
+      "stars": 1,
       "summary": "Dreamcast模拟器官方预发布构建",
       "updatedAt": "2027-01-01",
       "version": "1.0.0"
@@ -2903,58 +2903,58 @@
       "name": "GeoPort",
       "repo": "GeoPortApp/geoport-ios",
       "sizeBytes": 19743210,
-      "stars": 0,
+      "stars": 15,
       "summary": "虚拟定位工具",
-      "updatedAt": "2027-01-02",
-      "version": "6.0.1"
+      "updatedAt": "2027-01-01",
+      "version": "6.0.1-b019-ios"
     },
     {
       "bundleId": "com.example.HermesEnabler",
       "category": "工具",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/pookjw/HermesEnabler/releases/download/1.7.1/HermesEnabler.ipa",
+      "downloadUrl": "https://github.com/pookjw/HermesEnabler/releases/download/1.6.6/HermesEnabler.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/pookjw/HermesEnabler/main/HermesEnabler2/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
       "minOS": "17.0",
       "name": "HermesEnabler",
       "repo": "pookjw/HermesEnabler",
-      "sizeBytes": 1054859,
-      "stars": 0,
+      "sizeBytes": 964996,
+      "stars": 3068,
       "summary": "Hermes启用工具",
-      "updatedAt": "2027-01-02",
-      "version": "1.7.1"
+      "updatedAt": "2026-11-30",
+      "version": "1.6.6"
     },
     {
       "bundleId": "com.antunes.app",
       "category": "影音",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/Anyu1014/Antunes/releases/download/5.8/Antunes-5.8.ipa",
+      "downloadUrl": "https://github.com/Anyu1014/Antunes/releases/download/5.9/Antunes-5.9.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/Anyu1014/Antunes/heads/5.8/ios/KumoneIOS/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
       "minOS": "16.0",
       "name": "Antunes",
       "repo": "Anyu1014/Antunes",
-      "sizeBytes": 14838689,
-      "stars": 0,
+      "sizeBytes": 15339526,
+      "stars": 221,
       "summary": "音乐应用",
       "updatedAt": "2027-01-02",
-      "version": "5.8"
+      "version": "5.9"
     },
     {
       "bundleId": "com.roooot.lara",
       "category": "签名与容器",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/Ping-2o/lara-f2/releases/download/v2.1.0/lara-f2.ipa",
+      "downloadUrl": "https://github.com/Ping-2o/lara-f2/releases/download/v2.1.2/lara-f2.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/Ping-2o/lara-f2/main/TweakLoader/App/Assets.xcassets/AppIcon.appiconset/out.png",
       "minOS": "16.0",
       "name": "lara-f2",
       "repo": "Ping-2o/lara-f2",
-      "sizeBytes": 16170466,
-      "stars": 0,
+      "sizeBytes": 16266414,
+      "stars": 977,
       "summary": "玩机自签工具",
       "updatedAt": "2027-01-02",
-      "version": "2.1.0"
+      "version": "2.1.2"
     },
     {
       "bundleId": "com.roamcontrol",
@@ -2967,9 +2967,9 @@
       "name": "Roam Control",
       "repo": "seanhowarthdev/Roam-Control",
       "sizeBytes": 4627321,
-      "stars": 0,
+      "stars": 2386,
       "summary": "远程控制工具",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-10-20",
       "version": "0.9.9"
     },
     {
@@ -2983,9 +2983,9 @@
       "name": "S5LBox",
       "repo": "j0shua-SYSON/S5LBox",
       "sizeBytes": 20065497,
-      "stars": 0,
+      "stars": 71,
       "summary": "游戏工具箱",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-25",
       "version": "1.2.0"
     },
     {
@@ -2999,10 +2999,10 @@
       "name": "DOOM",
       "repo": "sithewok13-dev/UZDoom",
       "sizeBytes": 39432823,
-      "stars": 0,
+      "stars": 1,
       "summary": "DOOM移植版需自备WAD",
-      "updatedAt": "2027-01-02",
-      "version": "0.1.48"
+      "updatedAt": "2026-11-18",
+      "version": "ios-v0.1"
     },
     {
       "bundleId": "com.markussela.iw4l",
@@ -3015,9 +3015,9 @@
       "name": "IW4 Pocket",
       "repo": "MarkusSela/IW4-Pocket",
       "sizeBytes": 39026789,
-      "stars": 0,
+      "stars": 101,
       "summary": "MW2移植需自备游戏文件",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-10-22",
       "version": "0.3.9"
     },
     {
@@ -3031,10 +3031,10 @@
       "name": "iCarCast",
       "repo": "rPlayAI/carcast-public",
       "sizeBytes": 12470983,
-      "stars": 0,
+      "stars": 24,
       "summary": "iPad车载屏接收端",
-      "updatedAt": "2027-01-02",
-      "version": "1.0"
+      "updatedAt": "2026-12-22",
+      "version": "android-0.3.28"
     },
     {
       "bundleId": "com.huami.gestultx",
@@ -3047,9 +3047,9 @@
       "name": "GestaltX",
       "repo": "huami1314/GestaltX",
       "sizeBytes": 7142403,
-      "stars": 0,
+      "stars": 11870,
       "summary": "强开Apple AI工具",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-22",
       "version": "1.2.4"
     },
     {
@@ -3063,9 +3063,9 @@
       "name": "WQFiles",
       "repo": "kolbicz/WQFiles",
       "sizeBytes": 4448155,
-      "stars": 0,
+      "stars": 2602,
       "summary": "高系统文件管理器",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-28",
       "version": "0.9.95"
     },
     {
@@ -3079,7 +3079,7 @@
       "name": "Swipt",
       "repo": "swipt-automation/swipt",
       "sizeBytes": 71176231,
-      "stars": 0,
+      "stars": 683,
       "summary": "自动跳过开屏工具",
       "updatedAt": "2027-01-02",
       "version": "0.1.0"
@@ -3095,9 +3095,9 @@
       "name": "Locus",
       "repo": "ChrisMack32/Locus",
       "sizeBytes": 7152965,
-      "stars": 0,
+      "stars": 879,
       "summary": "虚拟定位工具",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-11-22",
       "version": "1.0.3"
     },
     {
@@ -3111,10 +3111,10 @@
       "name": "FilzaWorse",
       "repo": "Torrekie/FilzaWorse",
       "sizeBytes": 21179657,
-      "stars": 0,
+      "stars": 22,
       "summary": "文件管理器",
-      "updatedAt": "2027-01-02",
-      "version": "5.0.1"
+      "updatedAt": "2026-11-09",
+      "version": "FilzaWorse"
     },
     {
       "bundleId": "com.34306.filza5",
@@ -3127,9 +3127,9 @@
       "name": "FilzaJailedDS",
       "repo": "34306/FilzaJailed27",
       "sizeBytes": 21291580,
-      "stars": 0,
+      "stars": 917,
       "summary": "文件管理器",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-30",
       "version": "3.9.1"
     },
     {
@@ -3143,9 +3143,9 @@
       "name": "Camlo",
       "repo": "Kianuni/Camlo",
       "sizeBytes": 9566762,
-      "stars": 0,
+      "stars": 528,
       "summary": "锁屏动态壁纸",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-12",
       "version": "1.3.5"
     },
     {
@@ -3159,10 +3159,10 @@
       "name": "Henge",
       "repo": "Leviidev/Henge",
       "sizeBytes": 9036911,
-      "stars": 0,
+      "stars": 3182,
       "summary": "iPhone运行macOS",
-      "updatedAt": "2027-01-02",
-      "version": "0.3.0"
+      "updatedAt": "2026-11-10",
+      "version": "0.3"
     },
     {
       "bundleId": "com.jbdotparty.Erosion",
@@ -3175,7 +3175,7 @@
       "name": "Erosion",
       "repo": "jailbreakdotparty/Erosion",
       "sizeBytes": 5789400,
-      "stars": 0,
+      "stars": 1133,
       "summary": "免越狱系统修改工具",
       "updatedAt": "2027-01-02",
       "version": "1.1"
@@ -3191,9 +3191,9 @@
       "name": "Husk",
       "repo": "Leviidev/Husk",
       "sizeBytes": 316418382,
-      "stars": 0,
+      "stars": 3967,
       "summary": "iPhone运行安卓",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-27",
       "version": "3.5.1"
     },
     {
@@ -3207,9 +3207,9 @@
       "name": "AirCard-iOS",
       "repo": "Mak5er/AirCard-iOS",
       "sizeBytes": 4638147,
-      "stars": 0,
+      "stars": 2216,
       "summary": "改Wallet卡面",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-10-04",
       "version": "1.3.2"
     },
     {
@@ -3223,9 +3223,9 @@
       "name": "GoldenNugget",
       "repo": "GoldensHQ/GoldenNugget-mobile",
       "sizeBytes": 10788516,
-      "stars": 0,
+      "stars": 232,
       "summary": "壁纸美化工具",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2027-01-01",
       "version": "10.3"
     },
     {
@@ -3239,9 +3239,9 @@
       "name": "Placard",
       "repo": "frs0n/placard",
       "sizeBytes": 6699817,
-      "stars": 0,
+      "stars": 1074,
       "summary": "壁纸管理",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-11-14",
       "version": "2.0.3"
     },
     {
@@ -3255,10 +3255,10 @@
       "name": "Gester",
       "repo": "sasobhabha/Gester",
       "sizeBytes": 1355601,
-      "stars": 0,
+      "stars": 268,
       "summary": "沙箱逃逸工具",
-      "updatedAt": "2027-01-02",
-      "version": "3.0.1"
+      "updatedAt": "2026-12-27",
+      "version": "5-icon-dock"
     },
     {
       "bundleId": "com.sociart.launchshield",
@@ -3271,9 +3271,9 @@
       "name": "LaunchShield",
       "repo": "soci-art/LaunchShield",
       "sizeBytes": 3340995,
-      "stars": 0,
+      "stars": 87,
       "summary": "去开屏广告",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-24",
       "version": "0.4.5"
     },
     {
@@ -3287,9 +3287,9 @@
       "name": "CarCanvas",
       "repo": "LinkPass888/CarCanvas",
       "sizeBytes": 890438,
-      "stars": 0,
+      "stars": 143,
       "summary": "换CarPlay壁纸",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-20",
       "version": "3.0.4"
     },
     {
@@ -3303,9 +3303,9 @@
       "name": "Drift",
       "repo": "soci-art/Drift",
       "sizeBytes": 12894599,
-      "stars": 0,
+      "stars": 23,
       "summary": "交互壁纸",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-17",
       "version": "3.5.7"
     },
     {
@@ -3321,7 +3321,7 @@
       "sizeBytes": 618909,
       "stars": 0,
       "summary": "魔方求解器",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-08-31",
       "version": "1.0.14"
     },
     {
@@ -3335,26 +3335,26 @@
       "name": "WrapPin",
       "repo": "suversal/WrapPin",
       "sizeBytes": 7318542,
-      "stars": 0,
+      "stars": 1569,
       "summary": "虚拟定位工具",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-28",
       "version": "1.0.30"
     },
     {
       "bundleId": null,
       "category": "工具",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/JosssphZhou/poki/releases/download/ios-prealpha-latest/Poki-external-0.5.8-3224.ipa",
+      "downloadUrl": "https://github.com/JosssphZhou/poki/releases/download/app-0.5.7/Poki-external-0.5.7-3214.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/JosssphZhou/poki/main/docs/images/runner/AppIcon-1024.png",
       "minOS": null,
       "name": "Poki",
       "repo": "JosssphZhou/poki",
-      "sizeBytes": 156174627,
-      "stars": 0,
+      "sizeBytes": 156170360,
+      "stars": 2988,
       "summary": "实用工具",
-      "updatedAt": "2027-01-02",
-      "version": "0.5.8"
+      "updatedAt": "2026-12-27",
+      "version": "app-0.5.7"
     },
     {
       "bundleId": null,
@@ -3367,9 +3367,9 @@
       "name": "PVZ-Portable",
       "repo": "wszqkzqk/PvZ-Portable",
       "sizeBytes": 4333791,
-      "stars": 0,
+      "stars": 1083,
       "summary": "植物大战僵尸移植",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-24",
       "version": "0.3.3"
     },
     {
@@ -3383,9 +3383,9 @@
       "name": "crate",
       "repo": "oneamendez/crate-ios",
       "sizeBytes": 16387842,
-      "stars": 0,
+      "stars": 594,
       "summary": "实用工具",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-01",
       "version": "0.2.1"
     },
     {
@@ -3399,9 +3399,9 @@
       "name": "iReloc",
       "repo": "copymuse/iReloc",
       "sizeBytes": 6845016,
-      "stars": 0,
+      "stars": 1714,
       "summary": "虚拟定位工具",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-10",
       "version": "1.1.0"
     },
     {
@@ -3415,26 +3415,26 @@
       "name": "Tether",
       "repo": "amirwmr/tether",
       "sizeBytes": 2551129,
-      "stars": 0,
+      "stars": 255,
       "summary": "实用工具",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-27",
       "version": "1.3.9"
     },
     {
       "bundleId": null,
       "category": "工具",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/swipt-automation/Swipterm/releases/download/nightly/Swipterm.ipa",
+      "downloadUrl": "https://github.com/swipt-automation/Swipterm/releases/download/v0.2.5/Swipterm.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/laimao570/laimao-source/main/data/icons/swipterm.png",
       "minOS": null,
       "name": "Swipterm",
       "repo": "swipt-automation/Swipterm",
-      "sizeBytes": 59621175,
-      "stars": 0,
+      "sizeBytes": 46131914,
+      "stars": 503,
       "summary": "终端工具",
-      "updatedAt": "2027-01-02",
-      "version": "nightly"
+      "updatedAt": "2026-12-29",
+      "version": "0.2.5"
     },
     {
       "bundleId": null,
@@ -3447,9 +3447,9 @@
       "name": "Coda",
       "repo": "Wow-CaiCai/Coda",
       "sizeBytes": 11253583,
-      "stars": 0,
+      "stars": 2548,
       "summary": "音乐应用",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-14",
       "version": "0.1.7"
     },
     {
@@ -3463,9 +3463,9 @@
       "name": "WCDuoGlass",
       "repo": "PIE-xu/WCDuoGlass",
       "sizeBytes": 677731,
-      "stars": 0,
+      "stars": 816,
       "summary": "微信液态玻璃工具",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-07",
       "version": "1.0.2"
     },
     {
@@ -3495,26 +3495,26 @@
       "name": "WorkTweaks",
       "repo": "adnan120hz/WorkTweaks",
       "sizeBytes": 51412194,
-      "stars": 0,
+      "stars": 95,
       "summary": "系统美化工具",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-23",
       "version": "11.0"
     },
     {
       "bundleId": null,
       "category": "签名与容器",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/pwnapplehat/TetherlessiOS/releases/download/v1.2.10/Tetherless-1.2.10-Modern.ipa",
+      "downloadUrl": "https://github.com/pwnapplehat/TetherlessiOS/releases/download/v1.2.11/Tetherless-1.2.11-Legacy.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/pwnapplehat/TetherlessiOS/main/assets/icon-180.png",
       "minOS": null,
       "name": "Tetherless",
       "repo": "pwnapplehat/TetherlessiOS",
-      "sizeBytes": 7288546,
-      "stars": 0,
+      "sizeBytes": 7330463,
+      "stars": 202,
       "summary": "玩机自签工具",
       "updatedAt": "2027-01-02",
-      "version": "1.2.10"
+      "version": "1.2.11"
     },
     {
       "bundleId": null,
@@ -3527,10 +3527,10 @@
       "name": "IPA Decrypt",
       "repo": "Re13orn/IPA-Decrypt",
       "sizeBytes": 100704056,
-      "stars": 0,
+      "stars": 886,
       "summary": "IPA解密工具",
-      "updatedAt": "2027-01-02",
-      "version": "1.1.7"
+      "updatedAt": "2026-12-27",
+      "version": "1.2.9"
     },
     {
       "bundleId": null,
@@ -3543,10 +3543,10 @@
       "name": "MyDouyin",
       "repo": "margbug01/MyDouyin",
       "sizeBytes": 23492164,
-      "stars": 0,
+      "stars": 8079,
       "summary": "短视频客户端",
       "updatedAt": "2027-01-02",
-      "version": "0.4.27"
+      "version": "0.3.49"
     },
     {
       "bundleId": null,
@@ -3559,9 +3559,9 @@
       "name": "Flectar Mail",
       "repo": "flectar/mail",
       "sizeBytes": 111280352,
-      "stars": 0,
+      "stars": 6263,
       "summary": "邮件客户端",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-24",
       "version": "0.1.0-beta.2"
     },
     {
@@ -3575,9 +3575,9 @@
       "name": "DSH Go",
       "repo": "ccch1mneyyy/dsh-Go",
       "sizeBytes": 173999024,
-      "stars": 0,
+      "stars": 89637,
       "summary": "实用工具",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2027-01-01",
       "version": "2.4.0"
     },
     {
@@ -3591,9 +3591,9 @@
       "name": "AirBeep",
       "repo": "LinkPass888/AirBeep",
       "sizeBytes": 255858,
-      "stars": 0,
+      "stars": 1620,
       "summary": "玩机自签工具",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-15",
       "version": "3.0.8"
     },
     {
@@ -3607,10 +3607,10 @@
       "name": "YDrive Emulator",
       "repo": "yigit4451/YDrive-Emulator",
       "sizeBytes": 6363351,
-      "stars": 0,
+      "stars": 14,
       "summary": "模拟器",
-      "updatedAt": "2027-01-02",
-      "version": "1.0.5"
+      "updatedAt": "2026-12-26",
+      "version": "ios-v1.0.5"
     },
     {
       "bundleId": "nya.asami.ksign",
@@ -3623,9 +3623,9 @@
       "name": "Ksign",
       "repo": "Nyasami/Ksign",
       "sizeBytes": 16394645,
-      "stars": 0,
+      "stars": 800,
       "summary": "手机签名工具",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-05-24",
       "version": "1.6"
     },
     {
@@ -3639,9 +3639,9 @@
       "name": "Cinetry",
       "repo": "gstory0404/Cinetry",
       "sizeBytes": 32936359,
-      "stars": 0,
+      "stars": 3173,
       "summary": "影视应用",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-31",
       "version": "1.0.3"
     },
     {
@@ -3655,9 +3655,9 @@
       "name": "Purplish",
       "repo": "olliemunday/Purplish",
       "sizeBytes": 46877621,
-      "stars": 0,
+      "stars": 65,
       "summary": "游戏应用",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-30",
       "version": "0.8.2"
     },
     {
@@ -3671,7 +3671,7 @@
       "name": "iCube",
       "repo": "Provenance-Emu/iCube",
       "sizeBytes": 146254551,
-      "stars": 0,
+      "stars": 66,
       "summary": "模拟器",
       "updatedAt": "2027-01-02",
       "version": "alpha-1939"
@@ -3680,49 +3680,49 @@
       "bundleId": null,
       "category": "影音",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/funnycups/Luker/releases/download/v2.11.0-rc.3/Luker-2.11.0-rc.3-ios-unsigned.ipa",
+      "downloadUrl": "https://github.com/funnycups/Luker/releases/download/v2.10.0/Luker-2.10.0-ios-unsigned.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/funnycups/Luker/release/ios-app/Luker/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
       "minOS": null,
       "name": "Luker",
       "repo": "funnycups/Luker",
-      "sizeBytes": 117161765,
-      "stars": 0,
+      "sizeBytes": 162556072,
+      "stars": 656,
       "summary": "影视应用",
-      "updatedAt": "2027-01-02",
-      "version": "2.11.0-rc.3"
+      "updatedAt": "2026-12-01",
+      "version": "2.10.0"
     },
     {
       "bundleId": null,
       "category": "游戏",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/yabdelsa2862-lab/EmuPC/releases/download/v2.1.5/EmuPC-2.1.5.ipa",
+      "downloadUrl": "https://github.com/yabdelsa2862-lab/EmuPC/releases/download/v2.1.4/EmuPC-2.1.4.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/yabdelsa2862-lab/EmuPC/main/mac/EmuPC/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
       "minOS": null,
       "name": "EmuPC",
       "repo": "yabdelsa2862-lab/EmuPC",
-      "sizeBytes": 189395620,
-      "stars": 0,
+      "sizeBytes": 189383118,
+      "stars": 71,
       "summary": "PC模拟器",
-      "updatedAt": "2027-01-02",
-      "version": "2.1.5"
+      "updatedAt": "2026-12-29",
+      "version": "2.1.4"
     },
     {
       "bundleId": "vn.iosvn.m7c10",
       "category": "工具",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/iOSVNNews/m7c10/releases/latest/download/M7C10.ipa",
+      "downloadUrl": "https://github.com/iOSVNNews/M7C10/releases/download/v1.0.67/M7C10.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/iOSVNNews/m7c10/main/icons/AppIcon1024.png",
       "minOS": "26.0",
       "name": "M7C10",
       "repo": "iOSVNNews/m7c10",
       "sizeBytes": 16142475,
-      "stars": 0,
+      "stars": 45,
       "summary": "免越狱美化",
-      "updatedAt": "2027-01-02",
-      "version": "1.2.0"
+      "updatedAt": "2026-12-19",
+      "version": "1.0.67"
     },
     {
       "bundleId": "com.streamlah.app",
@@ -3735,9 +3735,9 @@
       "name": "Streamlah",
       "repo": "Latrixz/streamlah",
       "sizeBytes": 120867469,
-      "stars": 0,
+      "stars": 90,
       "summary": "影视聚合",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-30",
       "version": "1.5.2"
     },
     {
@@ -3751,57 +3751,57 @@
       "name": "Cyanide",
       "repo": "kolbicz/Cyanide",
       "sizeBytes": 7389946,
-      "stars": 0,
+      "stars": 288,
       "summary": "玩机自签工具",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-14",
       "version": "1.42.0"
     },
     {
       "bundleId": "com.sociart.fpsync",
       "category": "签名与容器",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.0.2/3uFPSync-iOS-1.0.2-unsigned.ipa",
+      "downloadUrl": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.1.0/3uFPSync-iOS-1.1.0-unsigned.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/soci-art/3uFPSync-iOS/main/FPSync/Assets.xcassets/AppIcon.appiconset/icon-dark.png",
       "minOS": null,
       "name": "3uFPSync-iOS",
       "repo": "soci-art/3uFPSync-iOS",
-      "sizeBytes": 5746684,
-      "stars": 0,
+      "sizeBytes": 9889565,
+      "stars": 1143,
       "summary": "玩机自签工具",
-      "updatedAt": "2027-01-02",
-      "version": "1.0.2"
+      "updatedAt": "2026-12-29",
+      "version": "1.1.0"
     },
     {
       "bundleId": null,
       "category": "签名与容器",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://sidekite.zhosix.com/api/download/v1/sidekite",
+      "downloadUrl": "https://github.com/zhosix/sidekite/releases/download/v2.3.2/SideKite_2.3.2.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/laimao570/laimao-source/main/data/icons/sidekite.png",
       "minOS": "17.0",
       "name": "sidekite",
       "repo": "zhosix/sidekite",
       "sizeBytes": 64589454,
-      "stars": 0,
+      "stars": 815,
       "summary": "巨魔安装助手",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-26",
       "version": "2.3.2"
     },
     {
       "bundleId": "com.zarz.mornye",
       "category": "影音",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/mornyeapp/Mornye/releases/download/v5.6.7/Mornye-v5.6.7-ios-unsigned.ipa",
+      "downloadUrl": "https://github.com/mornyeapp/Mornye/releases/download/v5.6.7/Mornye-v5.6.7-ios-no-extensions.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/mornyeapp/Mornye/main/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_1024.png",
       "minOS": null,
       "name": "Mornye",
       "repo": "mornyeapp/Mornye",
-      "sizeBytes": 46670471,
-      "stars": 0,
+      "sizeBytes": 46390978,
+      "stars": 9218,
       "summary": "影音社交应用",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2027-01-01",
       "version": "5.6.7"
     },
     {
@@ -3815,41 +3815,41 @@
       "name": "iDuanJu",
       "repo": "my-name-is-alan/iDuanJu",
       "sizeBytes": 55899346,
-      "stars": 0,
+      "stars": 1330,
       "summary": "短剧应用",
-      "updatedAt": "2027-01-02",
-      "version": "1.0.39"
+      "updatedAt": "2026-12-29",
+      "version": "1.0.39-release"
     },
     {
       "bundleId": "me.rrmm.yinduo",
       "category": "影音",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://dl.oneduo.app/yinduo/v2.5/YinDuo-2.5-unsigned.ipa",
+      "downloadUrl": "https://github.com/81199000/YinDuo/releases/download/v2.5/YinDuo-2.5-unsigned.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/81199000/YinDuo/main/App/Assets.xcassets/AppIcon.appiconset/icon.png",
       "minOS": null,
       "name": "音多",
       "repo": "81199000/YinDuo",
       "sizeBytes": 69647924,
-      "stars": 0,
+      "stars": 100,
       "summary": "音乐应用",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2027-01-01",
       "version": "2.5"
     },
     {
       "bundleId": "me.rrmm.hongguo",
       "category": "影音",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://dl.oneduo.app/guoduo/v2.4/GuoDuo-2.4-unsigned.ipa",
+      "downloadUrl": "https://github.com/81199000/GuoDuo/releases/download/v2.4/GuoDuo-2.4-unsigned.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/81199000/GuoDuo/main/HongGuo/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
       "minOS": null,
       "name": "果多",
       "repo": "81199000/GuoDuo",
       "sizeBytes": 17924762,
-      "stars": 0,
+      "stars": 301,
       "summary": "短剧应用",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-31",
       "version": "2.4"
     },
     {
@@ -3863,26 +3863,26 @@
       "name": "AnimeRepublic",
       "repo": "004124/AnimeRepublic",
       "sizeBytes": 21289361,
-      "stars": 0,
+      "stars": 5,
       "summary": "动漫共和国第三方客户端",
-      "updatedAt": "2027-01-02",
-      "version": "1.8.79"
+      "updatedAt": "2027-01-01",
+      "version": "1.8.79-ios16"
     },
     {
       "bundleId": null,
       "category": "签名与容器",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.4.11-60000048/LilaShift_Full_6.4.11_60000048_resign.ipa",
+      "downloadUrl": "https://github.com/fafa888uk/LilaShift-3.0/releases/download/v6.4.11-60000048/LilaShift_Aurora_6.4.11_60000048_resign.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/fafa888uk/LilaShift-3.0/main/GestaltX/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
       "minOS": "26.0",
       "name": "LilaShift",
       "repo": "fafa888uk/LilaShift-3.0",
-      "sizeBytes": 43333429,
-      "stars": 0,
+      "sizeBytes": 33666027,
+      "stars": 147,
       "summary": "玩机自签工具",
-      "updatedAt": "2027-01-02",
-      "version": "6.4.11"
+      "updatedAt": "2027-01-01",
+      "version": "6.4.11-60000048"
     },
     {
       "bundleId": "com.ephone.app",
@@ -3895,10 +3895,10 @@
       "name": "ePhone",
       "repo": "ePhone-ios/ePhone",
       "sizeBytes": 92584632,
-      "stars": 0,
+      "stars": 52,
       "summary": "虚拟手机",
       "updatedAt": "2027-01-02",
-      "version": "2.2.18"
+      "version": "2.2.18-build.85"
     },
     {
       "bundleId": "com.yingshib.xg",
@@ -3911,10 +3911,10 @@
       "name": "小果影视",
       "repo": "Xanerix/guoapp",
       "sizeBytes": 56375478,
-      "stars": 0,
+      "stars": 5287,
       "summary": "影视应用",
       "updatedAt": "2027-01-02",
-      "version": "2.0.7"
+      "version": "app-v2.0.7-119"
     },
     {
       "bundleId": null,
@@ -3927,10 +3927,10 @@
       "name": "Encore-Lite（TrollStore专用）",
       "repo": "tjcfyf/Encore-Lite-IPA-iOS15",
       "sizeBytes": 14376399,
-      "stars": 0,
+      "stars": 11,
       "summary": "【TrollStore专用】iOS 15 IPA 转换工具，需 TrollStore 安装，普通签名装不了",
       "updatedAt": "2027-01-01",
-      "version": "0.5.7"
+      "version": "0.5.7-ios15"
     },
     {
       "bundleId": "com.fiore.trolldecrypt",
@@ -3943,7 +3943,7 @@
       "name": "TrollDecrypt（TrollStore专用）",
       "repo": "donato-fiore/TrollDecrypt",
       "sizeBytes": 3457252,
-      "stars": 0,
+      "stars": 923,
       "summary": "【TrollStore专用】IPA 解密工具，需 TrollStore 安装，普通签名装不了",
       "updatedAt": "2026-05-11",
       "version": "1.2.4"
@@ -3959,10 +3959,10 @@
       "name": "TrollRecorder（TrollStore专用）",
       "repo": "owngoal-dev/TrollRecorder",
       "sizeBytes": 16443461,
-      "stars": 0,
+      "stars": 2159,
       "summary": "【TrollStore专用】通话录音，需 TrollStore 安装，普通签名装不了",
       "updatedAt": "2026-12-19",
-      "version": "4.8.2"
+      "version": "4.8.2-3712"
     },
     {
       "bundleId": null,
@@ -3975,7 +3975,7 @@
       "name": "AppForge（TrollStore专用）",
       "repo": "MynameisDell/AppForge",
       "sizeBytes": 11869116,
-      "stars": 0,
+      "stars": 56,
       "summary": "【TrollStore专用】App Store 工作流工具，需 TrollStore 安装，普通签名装不了",
       "updatedAt": "2026-09-25",
       "version": "1.0.7"
@@ -3991,7 +3991,7 @@
       "name": "Crest（TrollStore专用）",
       "repo": "Jond-ie/crest",
       "sizeBytes": 6934278,
-      "stars": 0,
+      "stars": 48,
       "summary": "【TrollStore专用】离线高清音乐播放器，需 TrollStore 安装，普通签名装不了",
       "updatedAt": "2026-12-24",
       "version": "1.2.1"
@@ -4000,14 +4000,14 @@
       "bundleId": null,
       "category": "游戏",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/surfine/Anachronano/releases/download/v1.0.1/NanoOnSE.tipa",
+      "downloadUrl": "https://github.com/surfine/Anachronano/releases/download/v1.0.1/Anachronano-iOS27.tipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/laimao570/laimao-source/main/data/icons/anachronano-trollstore.png",
       "minOS": "15.0",
       "name": "Anachronano（TrollStore专用）",
       "repo": "surfine/Anachronano",
-      "sizeBytes": 8980922,
-      "stars": 0,
+      "sizeBytes": 56223706,
+      "stars": 29,
       "summary": "【TrollStore专用】iPod nano 固件模拟，需 TrollStore 安装，普通签名装不了",
       "updatedAt": "2026-12-30",
       "version": "1.0.1"
@@ -4023,7 +4023,7 @@
       "name": "MT-Agent（TrollStore专用）",
       "repo": "susu123oss/MT-Agent",
       "sizeBytes": 14198948,
-      "stars": 0,
+      "stars": 31,
       "summary": "【TrollStore专用】移动 AI 工程工作站，需 TrollStore 安装，普通签名装不了",
       "updatedAt": "2026-12-27",
       "version": "1.2.0"
@@ -4039,7 +4039,7 @@
       "name": "Ito（TrollStore专用）",
       "repo": "AtiinLabs/Ito",
       "sizeBytes": 15402461,
-      "stars": 0,
+      "stars": 12,
       "summary": "【TrollStore专用】TrollStore 工具应用，需 TrollStore 安装，普通签名装不了",
       "updatedAt": "2026-12-02",
       "version": "1.7.0"
@@ -4055,7 +4055,7 @@
       "name": "GPT-13（TrollStore专用）",
       "repo": "JKleissJL/GPT-13",
       "sizeBytes": 104903232,
-      "stars": 0,
+      "stars": 1,
       "summary": "【TrollStore专用】ChatGPT 客户端（Gecko），需 TrollStore 安装，普通签名装不了",
       "updatedAt": "2026-08-22",
       "version": "0.1.26"
@@ -4071,7 +4071,7 @@
       "name": "WQFiles（TrollStore专用）",
       "repo": "kolbicz/WQFiles",
       "sizeBytes": 4448445,
-      "stars": 0,
+      "stars": 2602,
       "summary": "【TrollStore专用】文件管理工具，需 TrollStore 安装，普通签名装不了",
       "updatedAt": "2026-12-28",
       "version": "0.9.95"
@@ -4087,7 +4087,7 @@
       "name": "Reynard Browser（TrollStore专用）",
       "repo": "minh-ton/reynard-browser",
       "sizeBytes": 111520956,
-      "stars": 0,
+      "stars": 2220,
       "summary": "【TrollStore专用】Gecko 内核浏览器，需 TrollStore 安装，普通签名装不了",
       "updatedAt": "2026-12-23",
       "version": "0.26.1"
@@ -4103,10 +4103,10 @@
       "name": "Valkyrie（TrollStore专用）",
       "repo": "VizhTheGod/Valkyrie",
       "sizeBytes": 9661408,
-      "stars": 0,
+      "stars": 3,
       "summary": "【TrollStore专用】TrollStore 应用管理器，需 TrollStore 安装，普通签名装不了",
       "updatedAt": "2026-12-03",
-      "version": "1.0"
+      "version": "Release"
     },
     {
       "bundleId": "com.beans.app",
@@ -4119,7 +4119,7 @@
       "name": "Beans Music",
       "repo": "XIaodou0416/Beans-Music",
       "sizeBytes": 8761833,
-      "stars": 0,
+      "stars": 504,
       "summary": "网易云/QQ/酷狗聚合音乐播放器，未签名需自签",
       "updatedAt": "2026-09-06",
       "version": "1.6.6"
@@ -4135,7 +4135,7 @@
       "name": "oneAnime",
       "repo": "Predidit/oneAnime",
       "sizeBytes": 23888609,
-      "stars": 0,
+      "stars": 2175,
       "summary": "带弹幕的 anime1 第三方追番客户端，未签名需自签",
       "updatedAt": "2026-08-27",
       "version": "1.4.7"
@@ -4151,7 +4151,7 @@
       "name": "daisy",
       "repo": "niuhuan/daisy",
       "sizeBytes": 21541440,
-      "stars": 0,
+      "stars": 1709,
       "summary": "动漫之家漫画与轻小说客户端，未签名需自签",
       "updatedAt": "2025-05-17",
       "version": "0.1.28"
@@ -4167,7 +4167,7 @@
       "name": "CyMusic",
       "repo": "gyc-12/Cymusic",
       "sizeBytes": 14020703,
-      "stars": 0,
+      "stars": 1609,
       "summary": "自定义音源音乐播放器，不内置音源需自行导入",
       "updatedAt": "2026-03-06",
       "version": "1.2.0"
@@ -4183,7 +4183,7 @@
       "name": "AppIndex（TrollStore专用）",
       "repo": "NSAntoine/AppIndex",
       "sizeBytes": 871661,
-      "stars": 0,
+      "stars": 204,
       "summary": "【TrollStore专用】查看与备份已安装应用，普通签名装不了",
       "updatedAt": "2023-04-04",
       "version": "1.0"
@@ -4199,7 +4199,7 @@
       "name": "Geranium（TrollStore专用）",
       "repo": "c22dev/Geranium",
       "sizeBytes": 6141159,
-      "stars": 0,
+      "stars": 766,
       "summary": "【TrollStore专用】定位模拟/守护进程管理/清理，普通签名装不了",
       "updatedAt": "2026-07-04",
       "version": "1.1.4"
@@ -4215,7 +4215,7 @@
       "name": "BatteryInfo（TrollStore专用）",
       "repo": "DevelopCubeLab/BatteryInfo",
       "sizeBytes": 346882,
-      "stars": 0,
+      "stars": 425,
       "summary": "【TrollStore专用】查看与记录电池信息，普通签名装不了",
       "updatedAt": "2025-07-09",
       "version": "1.2.2"
@@ -4231,7 +4231,7 @@
       "name": "Dopamine（TrollStore专用）",
       "repo": "opa334/Dopamine",
       "sizeBytes": 55422988,
-      "stars": 0,
+      "stars": 7887,
       "summary": "【TrollStore专用】iOS 15–26.0.1 半不完美越狱工具，普通签名装不了",
       "updatedAt": "2026-11-03",
       "version": "3.0.13"
@@ -4247,7 +4247,7 @@
       "name": "TrollStar",
       "repo": "34306/TrollStar",
       "sizeBytes": 1155049,
-      "stars": 0,
+      "stars": 271,
       "summary": "iOS 16.0–16.6.1 用 kfd 安装 TrollStore，需自签",
       "updatedAt": "2024-01-22",
       "version": "1.2"
@@ -4263,9 +4263,9 @@
       "name": "TrollMisaka（TrollStore专用）",
       "repo": "straight-tamago/TrollMisaka",
       "sizeBytes": 956947,
-      "stars": 0,
+      "stars": 129,
       "summary": "【TrollStore专用】TrollStore 安装器（2.0 Beta），普通签名装不了",
-      "updatedAt": "2024-01-21",
+      "updatedAt": "2024-01-18",
       "version": "2.0-Beta"
     },
     {
@@ -4279,7 +4279,7 @@
       "name": "DarkSpeed",
       "repo": "huami1314/DarkSpeed",
       "sizeBytes": 951557,
-      "stars": 0,
+      "stars": 57,
       "summary": "状态栏实时网速 HUD",
       "updatedAt": "2026-08-08",
       "version": "1.0-1"
@@ -4295,25 +4295,25 @@
       "name": "mond",
       "repo": "rooootdev/mond",
       "sizeBytes": 3417624,
-      "stars": 0,
+      "stars": 734,
       "summary": "MobileGestalt 编辑与系统定制，实验性有变砖风险",
       "updatedAt": "2026-11-11",
-      "version": "3.1"
+      "version": "3_1"
     },
     {
       "bundleId": "com.yoroin.globalrefresh",
       "category": "工具",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/Yoroin/GlobalRefresh-PiP/releases/download/v1.1.3/GlobalRefresh_1.1.3_2026123106_standard.ipa",
+      "downloadUrl": "https://github.com/Yoroin/GlobalRefresh-PiP/releases/download/v1.1.3/GlobalRefresh_1.1.3fix_2027010109_widgets.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/Yoroin/GlobalRefresh-PiP/master/assets/app-icon.png",
       "minOS": "15.0",
       "name": "全局高刷",
       "repo": "Yoroin/GlobalRefresh-PiP",
-      "sizeBytes": 8216036,
+      "sizeBytes": 8879775,
       "stars": 539,
       "summary": "全局高刷悬浮窗 · 基于画中画辅助解锁 ProMotion 120Hz",
-      "updatedAt": "2026-12-31",
+      "updatedAt": "2026-12-30",
       "version": "1.1.3"
     },
     {
@@ -4327,7 +4327,7 @@
       "name": "爱啪思道",
       "repo": "Lakr233/Asspp",
       "sizeBytes": 16458246,
-      "stars": 6132,
+      "stars": 6131,
       "summary": "Asspp · 多账号 App Store 助手，可下载指定版本 IPA",
       "updatedAt": "2026-10-20",
       "version": "4.2.2"
@@ -4346,7 +4346,7 @@
       "stars": 483,
       "summary": "多源音乐聚合播放器（SwiftUI）",
       "updatedAt": "2026-03-12",
-      "version": "2.3.0"
+      "version": "歌一刀2.3.0"
     },
     {
       "bundleId": null,
@@ -4407,7 +4407,7 @@
       "name": "iTorrent",
       "repo": "XITRIX/iTorrent",
       "sizeBytes": 25073464,
-      "stars": 3493,
+      "stars": 3495,
       "summary": "iOS 种子下载客户端",
       "updatedAt": "2026-12-01",
       "version": "2.3.0-1"
@@ -4471,9 +4471,9 @@
       "name": "Bangumi",
       "repo": "czy0729/Bangumi",
       "sizeBytes": 30154735,
-      "stars": 6392,
+      "stars": 6393,
       "summary": "bgm.tv第三方客户端，追番/收藏/发现",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-02",
       "version": "8.42.4"
     },
     {
@@ -4489,7 +4489,7 @@
       "sizeBytes": 47674697,
       "stars": 34,
       "summary": "多漏洞iOS定制工具箱：分辨率/主题/字体/壁纸",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-18",
       "version": "1.2"
     },
     {
@@ -4505,7 +4505,7 @@
       "sizeBytes": 17834362,
       "stars": 226,
       "summary": "LLM驱动AI文字冒险/互动小说前端（iOS 26+）",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-25",
       "version": "0.7.14"
     },
     {
@@ -4537,24 +4537,24 @@
       "sizeBytes": 50003343,
       "stars": 1244,
       "summary": "原生SwiftUI Reddit第三方客户端",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2024-06-24",
       "version": "1.1.5"
     },
     {
       "bundleId": "io.github.shibten.solbe",
       "category": "其他",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/shibten/SOLBE/releases/download/v1.2.2/SOLBE-v1.2.2.ipa",
+      "downloadUrl": "https://github.com/shibten/SOLBE/releases/download/v1.2.3/SOLBE-v1.2.3.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/shibten/SOLBE/main/ios/SOLBEApp/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
       "minOS": "26.0",
       "name": "SOLBE",
       "repo": "shibten/SOLBE",
-      "sizeBytes": 13875999,
-      "stars": 612,
+      "sizeBytes": 13878275,
+      "stars": 617,
       "summary": "照片大光圈虚化+胶片模拟（iOS 26+）",
       "updatedAt": "2027-01-02",
-      "version": "1.2.2"
+      "version": "1.2.3"
     },
     {
       "bundleId": "io.github.reefbarman.iplay5",
@@ -4569,7 +4569,7 @@
       "sizeBytes": 6127358,
       "stars": 19,
       "summary": "开源PS5远程游玩客户端（iOS 17+）",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-11-27",
       "version": "0.14.6"
     },
     {
@@ -4585,23 +4585,23 @@
       "sizeBytes": 614768,
       "stars": 269,
       "summary": "IPA源管理器，配合LiveContainer下载安装",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2025-12-08",
       "version": "1.2"
     },
     {
       "bundleId": "com.certlium.crumb",
       "category": "工具",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/boierito/Crumb/releases/latest/download/Crumb-Release.ipa",
+      "downloadUrl": "https://github.com/boierito/Crumb/releases/download/v2.0.3/Crumb-Debug.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/boierito/Crumb/main/Crumb/Assets/Assets.xcassets/AppIcon.appiconset/Light.png",
       "minOS": "16.4",
       "name": "Crumb",
       "repo": "boierito/Crumb",
-      "sizeBytes": 42111737,
+      "sizeBytes": 43085772,
       "stars": 87,
       "summary": "App Store下载器与历史版本选择器",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-11-22",
       "version": "2.0.3"
     },
     {
@@ -4617,14 +4617,14 @@
       "sizeBytes": 8569237,
       "stars": 46,
       "summary": "iPhone/iPad桌面模式（实验性，iOS 17+）",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-29",
       "version": "1.0.1"
     },
     {
       "bundleId": "com.navis.app.navis",
       "category": "影音",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://downloads.porthorion.com/navis/releases/v1.5.6/navis-v1.5.6-ios-sideload.ipa",
+      "downloadUrl": "https://github.com/Porthorion/Navis/releases/download/v1.5.6/navis-v1.5.6-ios-sideload.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/Porthorion/Navis/main/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_1024.png",
       "minOS": "16.0",
@@ -4633,24 +4633,24 @@
       "sizeBytes": 14642194,
       "stars": 24,
       "summary": "Navidrome/Subsonic音乐播放器",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-30",
       "version": "1.5.6"
     },
     {
       "bundleId": "app.yorin.ios",
       "category": "阅读",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/yorinapp/yorin-ios/releases/download/v0.23.7-100/Yorin.ipa",
+      "downloadUrl": "https://github.com/yorinapp/yorin-ios/releases/download/v0.23.7-100/app.yorin.ios.friends.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/yorinapp/yorin-ios/main/.github/assets/logo.png",
       "minOS": "17.0",
       "name": "Yorin",
       "repo": "yorinapp/yorin-ios",
-      "sizeBytes": 64293759,
+      "sizeBytes": 70562418,
       "stars": 6,
       "summary": "漫画/动画/影视一体阅读播放（需自加扩展源）",
-      "updatedAt": "2027-01-02",
-      "version": "0.23.7"
+      "updatedAt": "2027-01-01",
+      "version": "0.23.7-100"
     },
     {
       "bundleId": "com.simohypers.limusic",
@@ -4663,9 +4663,9 @@
       "name": "Limusic",
       "repo": "exlgame/limusic-ios",
       "sizeBytes": 31406007,
-      "stars": 10,
+      "stars": 11,
       "summary": "YouTube Music第三方客户端，后台/离线/歌词",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-24",
       "version": "0.3.1"
     },
     {
@@ -4679,9 +4679,9 @@
       "name": "Robrix",
       "repo": "project-robius/robrix",
       "sizeBytes": 85308978,
-      "stars": 557,
+      "stars": 558,
       "summary": "跨平台Matrix聊天客户端（beta）",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-30",
       "version": "1.0.0-beta.9"
     },
     {
@@ -4697,7 +4697,7 @@
       "sizeBytes": 8232319,
       "stars": 1849,
       "summary": "Lemmy/Piefed联邦社区客户端",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-09-13",
       "version": "2.49.1"
     },
     {
@@ -4713,7 +4713,7 @@
       "sizeBytes": 27135355,
       "stars": 191,
       "summary": "VRChat好友在线状态监控",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-22",
       "version": "1.1.7"
     },
     {
@@ -4729,7 +4729,7 @@
       "sizeBytes": 24861123,
       "stars": 79,
       "summary": "SoundCloud开源客户端",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-29",
       "version": "2.1.1"
     },
     {
@@ -4745,24 +4745,24 @@
       "sizeBytes": 3027285,
       "stars": 189,
       "summary": "iOS沙盒越权检测与IPA审查工具",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-23",
       "version": "1.4.2"
     },
     {
       "bundleId": "com.lichaofan.dshmobile",
       "category": "工具",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/Clarklevis1995/dsh-mobile/releases/download/v1.9.3/Whaleness-iOS-v1.9.3-build53-adhoc.ipa",
+      "downloadUrl": "https://github.com/Clarklevis1995/dsh-mobile/releases/download/v1.10.0/Whaleness-iOS-v1.10.0-build54-adhoc.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/Clarklevis1995/dsh-mobile/main/DeepSeekHarnessMobile/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-dark.png",
       "minOS": "16.0",
       "name": "Whaleness",
       "repo": "Clarklevis1995/dsh-mobile",
-      "sizeBytes": 44370256,
-      "stars": 911,
+      "sizeBytes": 44534206,
+      "stars": 910,
       "summary": "DeepSeek Harness原生移动端客户端",
       "updatedAt": "2027-01-02",
-      "version": "1.9.3"
+      "version": "1.10.0"
     },
     {
       "bundleId": "com.huamurui.ZhihuMinusMinus",
@@ -4777,7 +4777,7 @@
       "sizeBytes": 15361147,
       "stars": 903,
       "summary": "轻量第三方知乎客户端",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-16",
       "version": "0.10.3"
     },
     {
@@ -4793,7 +4793,7 @@
       "sizeBytes": 61328513,
       "stars": 56,
       "summary": "SwiftUI原生哔哩哔哩第三方客户端",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2027-01-01",
       "version": "1.1.1-rc2"
     },
     {
@@ -4809,7 +4809,7 @@
       "sizeBytes": 26056935,
       "stars": 69,
       "summary": "开源导航，实时路况/离线地图",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-26",
       "version": "0.9.2"
     },
     {
@@ -4825,7 +4825,7 @@
       "sizeBytes": 5586600,
       "stars": 116,
       "summary": "隐私浏览器，广告拦截+WebExtensions",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-25",
       "version": "1.0.5.1"
     },
     {
@@ -4841,7 +4841,7 @@
       "sizeBytes": 18475866,
       "stars": 3,
       "summary": "音乐播放器，在线播放/下载/歌单（恢复版仓库）",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2024-07-16",
       "version": "1.15.11"
     },
     {
@@ -4855,9 +4855,9 @@
       "name": "Kirikiroid2",
       "repo": "zeas2/Kirikiroid2",
       "sizeBytes": 30824542,
-      "stars": 2992,
+      "stars": 2995,
       "summary": "Kirikiri2视觉小说引擎模拟器",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2018-07-10",
       "version": "1.3.9"
     },
     {
@@ -4873,24 +4873,24 @@
       "sizeBytes": 14485799,
       "stars": 37,
       "summary": "多漫画源阅读器",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-12-28",
       "version": "5.7.0"
     },
     {
       "bundleId": "com.orz12.PiliPalaX",
       "category": "影音",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/orz12/PiliPalaX/releases/download/1.1.2-beta%2B187/Pili-1.1.2-beta.ipa",
+      "downloadUrl": "https://github.com/orz12/PiliPalaX/releases/download/1.1.0%2B175/Pili-1.1.0%2B175.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/orz12/PiliPalaX/main/ios/Runner/Assets.xcassets/AppIcon.appiconset/1024.png",
       "minOS": "14.0",
       "name": "PiliPalaX",
       "repo": "orz12/PiliPalaX",
-      "sizeBytes": 19877549,
-      "stars": 3352,
+      "sizeBytes": 19763205,
+      "stars": 3351,
       "summary": "哔哩哔哩第三方客户端",
-      "updatedAt": "2027-01-02",
-      "version": "1.1.2-beta+187"
+      "updatedAt": "2024-12-22",
+      "version": "1.1.0+175"
     },
     {
       "bundleId": "dev.mineek.muffinstore",
@@ -4903,9 +4903,9 @@
       "name": "MuffinStore（TrollStore专用）",
       "repo": "mineek/MuffinStore",
       "sizeBytes": 126091,
-      "stars": 809,
+      "stars": 810,
       "summary": "【TrollStore专用】降级/安装旧版App Store应用，需TrollStore安装，普通签名装不了",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-07-12",
       "version": "1.3"
     },
     {
@@ -4921,7 +4921,7 @@
       "sizeBytes": 3130839,
       "stars": 714,
       "summary": "免越狱App降级工具（已EoL，功能可能失效）",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-07-27",
       "version": "1.3.1"
     },
     {
@@ -4937,7 +4937,7 @@
       "sizeBytes": 9034290,
       "stars": 314,
       "summary": "网盘/短视频链接本地解析下载",
-      "updatedAt": "2027-01-02",
+      "updatedAt": "2026-11-14",
       "version": "1.4.2"
     },
     {
@@ -4953,8 +4953,8 @@
       "sizeBytes": 13591314,
       "stars": 512,
       "summary": "免越狱系统定制（iOS 26.2 beta1及以下）",
-      "updatedAt": "2027-01-02",
-      "version": "3.1.3"
+      "updatedAt": "2026-02-25",
+      "version": "EnsWilde3.1.3"
     },
     {
       "bundleId": null,
@@ -4992,17 +4992,17 @@
       "bundleId": null,
       "category": "其他",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/U-Said/DuPanel-releases/releases/download/v5.27/DuPanel-iOS.ipa",
+      "downloadUrl": "https://github.com/U-Said/DuPanel-releases/releases/download/v2.26.1/DuPanel-iOS.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/laimao570/laimao-source/main/data/icons/dupanel-releases.png",
       "minOS": null,
       "name": "DuPanel-releases",
       "repo": "U-Said/DuPanel-releases",
-      "sizeBytes": 26616204,
+      "sizeBytes": 26604279,
       "stars": 1,
       "summary": "Downloads of DuPanel — dual-pane file manager for Windows, macOS, Linux, Android",
-      "updatedAt": "2027-01-01",
-      "version": "5.27"
+      "updatedAt": "2026-12-31",
+      "version": "2.26.1"
     },
     {
       "bundleId": null,
@@ -5024,17 +5024,17 @@
       "bundleId": null,
       "category": "影音",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/un1dea/Swiftlili/releases/download/v2.2.5/Swiftlili-2.2.5-iOS.ipa",
+      "downloadUrl": "https://github.com/un1dea/Swiftlili/releases/download/v2.3.0/Swiftlili-2.3.0-iOS.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/un1dea/Swiftlili/master/docs/icon.png",
       "minOS": null,
       "name": "Swiftlili",
       "repo": "un1dea/Swiftlili",
-      "sizeBytes": 10991395,
+      "sizeBytes": 11080844,
       "stars": 17,
       "summary": "非官方第三方哔哩哔哩原生客户端 B站第三方客户端：macOS / iPhone / iPad，液态玻璃风格 An unofficial native Bilib",
-      "updatedAt": "2027-01-01",
-      "version": "2.2.5"
+      "updatedAt": "2027-01-02",
+      "version": "2.3.0"
     },
     {
       "bundleId": null,
@@ -5056,17 +5056,17 @@
       "bundleId": null,
       "category": "影音",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/decoder-dev/PrivateMusic2/releases/download/v3.31.1/PrivateMusic-3.31.1-iphone-unsigned.ipa",
+      "downloadUrl": "https://github.com/decoder-dev/PrivateMusic2/releases/download/v3.31.0/PrivateMusic-3.31.0-iphone-unsigned.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/decoder-dev/PrivateMusic2/main/PrivateMusic/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
       "minOS": null,
       "name": "PrivateMusic2",
       "repo": "decoder-dev/PrivateMusic2",
-      "sizeBytes": 19185125,
+      "sizeBytes": 19151558,
       "stars": 2,
       "summary": "Unofficial VK Music client for iPhone. SwiftUI, offline listening, synced lyrics",
-      "updatedAt": "2026-12-30",
-      "version": "3.31.1"
+      "updatedAt": "2026-10-26",
+      "version": "3.31.0"
     },
     {
       "bundleId": null,
@@ -5239,7 +5239,7 @@
       "name": "heybox-ios",
       "repo": "dzt4y8b8mm-rgb/heybox-ios",
       "sizeBytes": 2876985,
-      "stars": 5,
+      "stars": 6,
       "summary": "盒签 · 十三个平台（小黑盒 / 哔哩哔哩 / 米游社 / 库街区 / 百度贴吧 / 微博 / 杉果 / 什么值得买 / 森空岛 / 网易云音乐 / 天翼云盘 ",
       "updatedAt": "2026-12-30",
       "version": "0.28.3"
@@ -5344,17 +5344,17 @@
       "bundleId": null,
       "category": "签名与容器",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/gorlev/Preen/releases/download/v0.6.1/Preen-iOS-0.6.1.ipa",
+      "downloadUrl": "https://github.com/gorlev/Preen/releases/download/v0.7.0/Preen-iOS-0.7.0.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/gorlev/Preen/main/site/assets/icon-1024.png",
       "minOS": null,
       "name": "Preen",
       "repo": "gorlev/Preen",
-      "sizeBytes": 10982006,
+      "sizeBytes": 11855849,
       "stars": 2,
       "summary": "Sign and install iOS, iPadOS and tvOS apps from your Mac — with a free Apple ID ",
-      "updatedAt": "2027-01-01",
-      "version": "0.6.1"
+      "updatedAt": "2027-01-02",
+      "version": "0.7.0"
     },
     {
       "bundleId": null,
@@ -5439,17 +5439,17 @@
     {
       "bundleId": "com.openplayx.client",
       "category": "影音",
-      "downloadUrl": "https://github.com/openplayx/openplayx/releases/download/v1.2.8/openplayx-1.2.8-ios-sideload-0dd935db53.ipa",
+      "downloadUrl": "https://github.com/openplayx/openplayx/releases/download/v1.2.9/openplayx-1.2.9-ios-sideload-003596c5c7.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/openplayx/openplayx/main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
       "minOS": "15.0",
       "name": "OpenPlayX",
       "repo": "openplayx/openplayx",
-      "sizeBytes": 60828545,
+      "sizeBytes": 61163466,
       "stars": 15,
       "summary": "跨设备媒体库，续看你的影音内容",
       "updatedAt": "2027-01-02",
-      "version": "1.2.8"
+      "version": "1.2.9"
     },
     {
       "bundleId": "io.hengelinux.app",
@@ -5646,17 +5646,17 @@
       "bundleId": null,
       "category": "签名与容器",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/finalflasher/sonora-ios/releases/download/v3.3.3/Sonora.ipa",
+      "downloadUrl": "https://github.com/finalflasher/sonora-ios/releases/download/v3.3.4/Sonora.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/finalflasher/sonora-ios/main/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
       "minOS": null,
       "name": "sonora-ios",
       "repo": "finalflasher/sonora-ios",
-      "sizeBytes": 1602263,
+      "sizeBytes": 1675366,
       "stars": 0,
       "summary": "Sonora — Apple Music UI + Ad-Free YouTube Music iOS App (SwiftUI / SideStore IPA",
       "updatedAt": "2027-01-02",
-      "version": "3.3.3"
+      "version": "3.3.4"
     },
     {
       "bundleId": null,
@@ -5742,17 +5742,17 @@
       "bundleId": null,
       "category": "签名与容器",
       "collectedAt": "2027-01-02",
-      "downloadUrl": "https://github.com/useruserdev/happwn/releases/download/v1.0.9/happwn-1.0.9.ipa",
+      "downloadUrl": "https://github.com/useruserdev/happwn/releases/download/v1.0.5/happwn-1.0.5.ipa",
       "featured": false,
       "iconUrl": "https://raw.githubusercontent.com/useruserdev/happwn/main/ios/happwn/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
       "minOS": null,
       "name": "happwn",
       "repo": "useruserdev/happwn",
-      "sizeBytes": 1076740,
+      "sizeBytes": 1087383,
       "stars": 11,
       "summary": "Happ decrypt for iOS — decrypt happ:// links (crypt, crypt2, crypt3, crypt4, cry",
-      "updatedAt": "2026-06-03",
-      "version": "1.0.9"
+      "updatedAt": "2026-06-02",
+      "version": "1.0.5"
     },
     {
       "bundleId": null,
